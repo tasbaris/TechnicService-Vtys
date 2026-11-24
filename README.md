@@ -1,85 +1,97 @@
 # Teknik Servis ve Cihaz Tamir Takibi
 
-İki geliştiricinin aynı ASP.NET Core MVC projesinde çalışacağı teknik servis uygulaması.
+Teknik servis işletmelerinde müşteri, cihaz ve onarım süreçlerini tek uygulamada takip etmek amacıyla geliştirilen bir ASP.NET Core MVC projesidir. Servis kabulünden cihazın müşteriye teslimine kadar yapılan işlemlerin, kullanılan parçaların ve servis geçmişinin kayıt altında tutulmasını hedefler.
 
-## Birinci günün kapsamı
+## Proje kapsamı
 
-- .NET 10 MVC başlangıç projesi: `TechnicalService`.
-- PostgreSQL 17: her geliştiricinin bilgisayarında bağımsız yerel sunucu.
-- Razor/Bootstrap şablonu hazırdır; özel frontend ekranları henüz geliştirilmedi.
-- EF Core/Npgsql bağlantısı, Identity, iş tabloları ve migration ikinci gün yapılacak.
-- Ayrı REST API veya JWT kullanılmayacak.
+- **Müşteri ve cihaz yönetimi:** Müşteri bilgileri, müşteriye bağlı cihazlar ve servis geçmişi.
+- **Servis takibi:** Servis kaydı açma, teknisyen atama, arıza tespiti, durum değişiklikleri ve teslim.
+- **İşçilik ve parça kullanımı:** Yapılan işlemler, kullanılan parçalar ve servis toplamının hesaplanması.
+- **Stok yönetimi:** Yedek parçalar, stok girişleri, hareket geçmişi ve kritik stok takibi.
+- **Raporlama:** Açık servisler, teknisyen iş yükü, kritik stok, müşteri geçmişi ve aylık servis tutarları.
+- **Yetkilendirme:** Yönetici, servis danışmanı ve teknisyen rollerine göre erişim.
 
-## Çalıştırma — Mac ve Windows
+Temel akış: **Müşteri → Cihaz → Servis kaydı → Teknisyen atama → Arıza tespiti → İşçilik/parça → Tamamlama → Teslim**.
 
-1. .NET **10.0.401 SDK** (Mac Apple Silicon: Arm64, Windows: işlemciye uygun sürüm), Git ve VS Code/C# Dev Kit kurulu olmalı.
-2. Depoyu aldıktan sonra kök klasörde çalıştır:
+Proje geliştirme aşamasındadır. Depoda MVC başlangıç yapısı ve yerel veritabanı hazırlık scripti bulunmaktadır; yukarıdaki iş modülleri henüz uygulanmamıştır.
+
+## Teknolojiler
+
+| Bileşen | Teknoloji |
+| --- | --- |
+| Uygulama | ASP.NET Core MVC, .NET 10 |
+| Arayüz | Razor Views, Bootstrap |
+| Veritabanı | PostgreSQL 17 |
+| Planlanan veri erişimi | Entity Framework Core 10, Npgsql 10 |
+| Planlanan kullanıcı yönetimi | ASP.NET Core Identity, cookie tabanlı oturum |
+
+Uygulama tek MVC projesi olarak tasarlanmıştır. Veri erişimi ve kullanıcı yönetimi entegrasyonları henüz eklenmemiştir.
+
+## Kurulum ve çalıştırma
+
+Gereksinimler: .NET 10.0.401 SDK, Git ve veritabanı hazırlığı için PostgreSQL 17. `global.json`, aynı SDK özellik bandındaki sonraki yama sürümlerine de izin verir.
 
 ```sh
-dotnet --version
+git clone https://github.com/tasbaris/TechnicService-Vtys.git
+cd TechnicService-Vtys
 dotnet restore TechnicalService/TechnicalService.csproj
 dotnet build TechnicalService/TechnicalService.csproj --no-restore
 dotnet run --project TechnicalService --launch-profile http
 ```
 
-Tarayıcı: http://localhost:5080 . Durdurmak için terminalde Ctrl+C.
-5080 doluysa `dotnet run --project TechnicalService --launch-profile http --urls http://localhost:5081` kullan.
-Bu aşamada ana sayfanın açılması veritabanına bağlanıldığı anlamına gelmez.
-`global.json`, 10.0.401 SDK ve aynı özellik bandındaki sonraki yama sürümlerini kabul eder.
-
-## PostgreSQL 17 hazırlığı
-
-Mac'te mevcut Homebrew kurulumu için önce kontrol et:
+Uygulamaya [localhost:5080](http://localhost:5080) adresinden erişilebilir. Durdurmak için terminalde `Ctrl+C` kullanılır. Port doluysa:
 
 ```sh
-brew services list
-pg_isready -h localhost -p 5432
-psql -h localhost -p 5432 -d postgres
+dotnet run --project TechnicalService --launch-profile http --urls http://localhost:5081
 ```
 
-Sunucu çalışmıyorsa `brew services start postgresql@17` kullan. Mevcut veri dizinini silme veya tekrar `initdb` çalıştırma.
-Windows'ta PostgreSQL 17 kurulumunu yap; hizmetin çalıştığını doğrula. SQL Shell (psql) ile `localhost`, port `5432`, veritabanı `postgres` ve kurulumda belirlediğin yönetici hesabıyla bağlan.
+Mevcut MVC başlangıç uygulaması veritabanı bağlantısı olmadan çalışır.
 
-Proje kökünden, yerel yönetici hesabıyla:
+## Yerel veritabanı hazırlığı
+
+PostgreSQL sunucusunun `localhost:5432` üzerinde çalıştığından emin olun. Homebrew ile kurulmuş macOS ortamında:
+
+```sh
+brew services start postgresql@17
+pg_isready -h localhost -p 5432
+```
+
+Windows'ta PostgreSQL 17 hizmetini başlatın. Ardından proje kökünde, yerel PostgreSQL yönetici hesabınızla hazırlık scriptini çalıştırın:
 
 ```sh
 psql -h localhost -p 5432 -d postgres -U YEREL_YONETICI -f scripts/setup-local-db.sql
 ```
 
-`YEREL_YONETICI` yerine kendi PostgreSQL yönetici adını yaz (Homebrew kurulumunda çoğunlukla macOS kullanıcı adı; Windows kurulumunda çoğunlukla `postgres`). Mevcut bir proje rolü/veritabanı varsa script bunları değiştirmez; sahipliği kontrol et.
-psql içinde parolayı gizli istemle belirle:
+`YEREL_YONETICI` yerine kendi PostgreSQL yönetici adınızı yazın. Script, mevcut değillerse `technical_service_dev_owner` rolünü ve `technical_service_dev` veritabanını oluşturur; mevcut nesneleri değiştirmez.
+
+Yönetici hesabıyla açılmış bir `psql` oturumunda proje kullanıcısının parolasını belirleyin:
 
 ```text
 \password technical_service_dev_owner
 ```
 
-Bağlantıyı kontrol et:
+Bağlantıyı doğrulamak için:
 
 ```sh
 psql -h localhost -p 5432 -U technical_service_dev_owner -d technical_service_dev -W -c "SELECT current_database(), current_user;"
 ```
 
-Bu rol yerel geliştirme/migration sahibidir. Sınırlı uygulama ve raporlama rolleri planın 15. gününde ayrılacak. Uygulama henüz bu role bağlanmaz.
+Bu rol yerel geliştirme ve migration işlemleri için ayrılmıştır. Script iş tablolarını oluşturmaz.
 
-## Parolalar
+## Yapılandırma
 
-Parolaları `appsettings.json`, SQL, README veya Git'e yazma. Projenin User Secrets kimliği hazırdır. Mac ortamında `ConnectionStrings:DefaultConnection` yerel User Secrets’a kaydedildi; EF bağlantısı ikinci gün uygulanacak. Windows geliştiricisi kendi yerel bağlantısını User Secrets’a eklemeli. User Secrets geliştirme içindir ve şifreli bir kasa değildir. Her geliştirici kendi bağlantısını ayrı tutar.
+Yerel bağlantı bilgileri için projede .NET User Secrets kimliği tanımlıdır. Bağlantı anahtarı `ConnectionStrings:DefaultConnection` olarak ayrılmıştır; uygulama henüz bu ayarı kullanmaz. Parolalar ve kişisel bağlantı bilgileri kaynak koda veya Git deposuna eklenmemelidir.
 
-## Ortak Git çalışması
+## Proje yapısı
 
-Ortak depo: https://github.com/tasbaris/TechnicService-Vtys . Yerel `origin` bu adrese bağlıdır. Arkadaşın `git clone https://github.com/tasbaris/TechnicService-Vtys.git` ile projeyi alabilir; gerekiyorsa depo sahibinden erişim almalıdır.
-Kod, migration ve tekrarlanabilir örnek veri yükleyici paylaşılır; yerel veritabanı dosyaları ve parolalar paylaşılmaz. Frontend geliştiricisi backend'in oluşturduğu migration'ları uygular, yeni migration oluşturmaz.
-
-Görevler ve zorunlu teslim kriterleri: https://trello.com/b/i9MKr6Nc
-
-## Birinci gün kabul kontrolü
-
-- [x] PostgreSQL'e gerçek bağlantı ve `technical_service_dev` / proje rolü doğrulandı.
-- [x] MVC build başarılı (0 hata / 0 uyarı); localhost:5080 ana sayfası HTTP 200 döndürüyor.
-- [ ] Kullanıcının tarayıcısında ana sayfa kontrol edildi.
-- [x] Ortak uzak Git deposu origin olarak bağlandı.
-- [ ] Arkadaşın depoyu alabildi.
-- [ ] Windows bilgisayarda uygulama çalıştırıldı.
-- [ ] Rol/ekran/form sözleşmesi iki geliştirici tarafından gözden geçirildi.
-
-Bu kontrollerin tümü yapılmadan Trello'daki birinci gün kartı tamamlandı sayılmaz.
+```text
+TechnicalService/
+  Controllers/       MVC controller dosyaları
+  Models/            Model sınıfları
+  Views/             Razor görünümleri
+  wwwroot/           Statik dosyalar ve arayüz kütüphaneleri
+  Program.cs         Uygulama başlangıcı
+scripts/
+  setup-local-db.sql Yerel veritabanı hazırlığı
+global.json          .NET SDK sürüm seçimi
+```
