@@ -13,7 +13,7 @@ Teknik servis işletmelerinde müşteri, cihaz ve onarım süreçlerini tek uygu
 
 Temel akış: **Müşteri → Cihaz → Servis kaydı → Teknisyen atama → Arıza tespiti → İşçilik/parça → Tamamlama → Teslim**.
 
-**Mevcut geliştirme durumu (Gün 2):** EF Core 10 + Npgsql 10 veri erişim katmanı, ASP.NET Core Identity entegrasyonu, 3NF uyumlu 9 iş tablosu + 7 Identity tablosu, ilk migration (`20261129201325_InitialCreate`), idempotent SQL şema çıktısı (`scripts/migrations/001-initial-schema.sql`), idempotent örnek veri yükleyici (`--seed`) ve PostgreSQL kısıt doğrulama scripti (`scripts/verify-day2-constraints.sql`) tamamlanmış ve canlı PostgreSQL 17 üzerinde doğrulanmıştır. İş modülü controller/ekranları sonraki günlerde eklenecektir.
+**Mevcut geliştirme durumu (Gün 2–3):** EF Core 10 + Npgsql 10 veri erişim katmanı, 3NF uyumlu 9 iş tablosu + 7 Identity tablosu, ilk migration (`20261129201325_InitialCreate`), idempotent SQL şema çıktısı (`scripts/migrations/001-initial-schema.sql`), idempotent örnek veri yükleyici (`--seed`) ve PostgreSQL kısıt doğrulama scripti (`scripts/verify-day2-constraints.sql`) tamamlanmıştır. Gün 3 kapsamında ASP.NET Core Identity giriş/çıkış ve erişim reddi akışı (`/Account/Login`, `/Account/Logout`, `/Account/AccessDenied`), yönetici kullanıcı yönetimi (`/Users`), anlık pasif kullanıcı ve `SecurityStamp` çerez doğrulaması (`OnValidatePrincipal`) ile 10 senaryolu uçtan uca canlı doğrulama scripti (`scripts/verify-day3-auth.sh`) eklenip doğrulanmıştır. Müşteri, cihaz, servis, stok ve rapor ekranları sonraki günlerde eklenecektir.
 
 ## Teknolojiler
 
@@ -176,25 +176,41 @@ dotnet run --project TechnicalService --launch-profile http --urls http://localh
 TechnicalService/
   Constants/
     RoleNames.cs                    Rol sabitleri (Admin, Advisor, Technician)
-  Controllers/                      MVC controller dosyaları
+  Controllers/
+    AccountController.cs            Giriş (/Account/Login), çıkış (/Account/Logout) ve erişim reddi (403)
+    HomeController.cs               Oturum korumalı ana sayfa controller'ı
+    UsersController.cs              Yalnızca Admin erişimli kullanıcı yönetimi (/Users)
   Data/
     ApplicationDbContext.cs         EF Core + Identity DbContext
     DatabaseSeeder.cs               İdempotent örnek veri yükleyici (--seed)
+    IdentityInitializer.cs          Başlangıç rolleri ve geliştirme hesapları hazırlayıcısı
     Configurations/                 Fluent API tablo, FK, indeks ve CHECK tanımları
     Migrations/                     EF Core şema migration dosyaları
   Models/
     Entities/                       9 iş tablosu varlık sınıfları
     Enums/                          ServiceStatus ve StockMovementType
     Identity/                       ApplicationUser sınıfı
-  Views/                            Razor görünümleri
+  Services/
+    Common/                         Ortak servis sonuç modelleri (ServiceResult)
+    Users/                          Kullanıcı yönetimi servis arayüzü ve uygulaması
+  ViewModels/
+    Account/                        Giriş ekranı ViewModel sınıfı
+    Users/                          Kullanıcı listeleme, oluşturma ve rol atama ViewModel sınıfları
+  Views/
+    Account/                        Giriş (Login) ve 403 Erişim Reddedildi (AccessDenied) görünümleri
+    Home/                           Ana sayfa görünümleri
+    Shared/                         Ortak yerleşim ve doğrulama kısmi görünümleri
+    Users/                          Yönetici kullanıcı listesi (Index) ve oluşturma (Create) görünümleri
   wwwroot/                          Statik dosyalar ve arayüz kütüphaneleri
-  Program.cs                        Uygulama başlangıcı, DbContext ve Identity kurulumu
+  Program.cs                        Uygulama başlangıcı, DbContext, Identity ve anlık çerez doğrulaması
 docs/
   er-diagram-and-normalization.md   ER diyagramı, 1NF–3NF normalizasyon ve kısıt matrisi
   day-2-verification.md             Gün 2 canlı PostgreSQL ve uygulama doğrulama kanıtları
+  day-3-verification.md             Gün 3 kimlik doğrulama, yetkilendirme ve kullanıcı yönetimi kanıtları
 scripts/
   setup-local-db.sql                Yerel PostgreSQL rol ve veritabanı hazırlığı
   verify-day2-constraints.sql       K3/K4 kısıt, rollback ve stok mutabakat doğrulaması
+  verify-day3-auth.sh               10 senaryolu canlı kimlik doğrulama, rol, antiforgery ve pasif kullanıcı testi
   migrations/
     001-initial-schema.sql          İdempotent PostgreSQL şema oluşturma SQL çıktısı
 global.json                         .NET SDK sürüm seçimi

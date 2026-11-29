@@ -1,13 +1,8 @@
-using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
-using TechnicalService.Constants;
 using TechnicalService.Models.Entities;
 using TechnicalService.Models.Enums;
-using TechnicalService.Models.Identity;
 
 namespace TechnicalService.Data;
 
@@ -16,47 +11,13 @@ public static class DatabaseSeeder
     public static async Task SeedAsync(IServiceProvider serviceProvider)
     {
         var context = serviceProvider.GetRequiredService<ApplicationDbContext>();
-        var roleManager = serviceProvider.GetRequiredService<RoleManager<IdentityRole>>();
-        var userManager = serviceProvider.GetRequiredService<UserManager<ApplicationUser>>();
-        var configuration = serviceProvider.GetRequiredService<IConfiguration>();
-        var environment = serviceProvider.GetRequiredService<IHostEnvironment>();
         var loggerFactory = serviceProvider.GetRequiredService<ILoggerFactory>();
         var logger = loggerFactory.CreateLogger(typeof(DatabaseSeeder));
 
         await PrintTableCountsAsync(context, "BEFORE SEED");
 
-        await SeedRolesAsync(roleManager);
-
-        var configuredPassword = configuration["Seed:DefaultPassword"];
-        var defaultPassword = !string.IsNullOrWhiteSpace(configuredPassword)
-            ? configuredPassword
-            : environment.IsDevelopment()
-                ? "DevPass123!"
-                : throw new InvalidOperationException(
-                    "Development dışındaki ortamlarda Seed:DefaultPassword yapılandırılmalıdır.");
-        var adminUser = await EnsureUserAsync(
-            userManager,
-            "admin@technicalservice.local",
-            "Barış",
-            "Yönetici",
-            RoleNames.Admin,
-            defaultPassword);
-
-        var advisorUser = await EnsureUserAsync(
-            userManager,
-            "danisman@technicalservice.local",
-            "Ayşe",
-            "Danışman",
-            RoleNames.Advisor,
-            defaultPassword);
-
-        var technicianUser = await EnsureUserAsync(
-            userManager,
-            "teknisyen@technicalservice.local",
-            "Mehmet",
-            "Teknisyen",
-            RoleNames.Technician,
-            defaultPassword);
+        var (adminUser, advisorUser, technicianUser) =
+            await IdentityInitializer.EnsureRolesAndDevUsersAsync(serviceProvider);
 
         var operationTypes = await SeedOperationTypesAsync(context);
         var spareParts = await SeedSparePartsAsync(context, adminUser.Id);
@@ -78,65 +39,6 @@ public static class DatabaseSeeder
 
         await PrintTableCountsAsync(context, "AFTER SEED");
         logger.LogInformation("Database seeding completed successfully.");
-    }
-
-    private static async Task SeedRolesAsync(RoleManager<IdentityRole> roleManager)
-    {
-        foreach (var roleName in RoleNames.All)
-        {
-            if (!await roleManager.RoleExistsAsync(roleName))
-            {
-                var result = await roleManager.CreateAsync(new IdentityRole(roleName));
-                if (!result.Succeeded)
-                {
-                    var errors = string.Join("; ", result.Errors.Select(e => e.Description));
-                    throw new InvalidOperationException($"Failed to create role '{roleName}': {errors}");
-                }
-            }
-        }
-    }
-
-    private static async Task<ApplicationUser> EnsureUserAsync(
-        UserManager<ApplicationUser> userManager,
-        string email,
-        string firstName,
-        string lastName,
-        string roleName,
-        string password)
-    {
-        var user = await userManager.FindByEmailAsync(email);
-        if (user is null)
-        {
-            user = new ApplicationUser
-            {
-                UserName = email,
-                Email = email,
-                EmailConfirmed = true,
-                FirstName = firstName,
-                LastName = lastName,
-                IsActive = true,
-                CreatedAt = DateTime.UtcNow
-            };
-
-            var createResult = await userManager.CreateAsync(user, password);
-            if (!createResult.Succeeded)
-            {
-                var errors = string.Join("; ", createResult.Errors.Select(e => e.Description));
-                throw new InvalidOperationException($"Failed to create seed user '{email}': {errors}");
-            }
-        }
-
-        if (!await userManager.IsInRoleAsync(user, roleName))
-        {
-            var roleResult = await userManager.AddToRoleAsync(user, roleName);
-            if (!roleResult.Succeeded)
-            {
-                var errors = string.Join("; ", roleResult.Errors.Select(e => e.Description));
-                throw new InvalidOperationException($"Failed to assign role '{roleName}' to '{email}': {errors}");
-            }
-        }
-
-        return user;
     }
 
     private static async Task<Dictionary<string, OperationType>> SeedOperationTypesAsync(ApplicationDbContext context)

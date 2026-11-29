@@ -1,7 +1,9 @@
+using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using TechnicalService.Data;
 using TechnicalService.Models.Identity;
+using TechnicalService.Services.Users;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -26,20 +28,49 @@ builder.Services
         options.Password.RequireLowercase = true;
         options.Password.RequireUppercase = true;
         options.Password.RequireNonAlphanumeric = true;
+        options.Lockout.AllowedForNewUsers = true;
+        options.Lockout.MaxFailedAccessAttempts = 5;
+        options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(15);
     })
     .AddEntityFrameworkStores<ApplicationDbContext>()
     .AddDefaultTokenProviders();
+
+builder.Services.Configure<SecurityStampValidatorOptions>(options =>
+{
+    options.ValidationInterval = TimeSpan.Zero;
+});
 
 builder.Services.ConfigureApplicationCookie(options =>
 {
     options.Cookie.Name = "TechnicalService.Auth";
     options.Cookie.HttpOnly = true;
+    options.Cookie.SameSite = SameSiteMode.Lax;
+    options.Cookie.SecurePolicy = builder.Environment.IsDevelopment()
+        ? CookieSecurePolicy.SameAsRequest
+        : CookieSecurePolicy.Always;
     options.LoginPath = "/Account/Login";
     options.AccessDeniedPath = "/Account/AccessDenied";
     options.SlidingExpiration = true;
     options.ExpireTimeSpan = TimeSpan.FromHours(8);
+    options.Events.OnValidatePrincipal = async context =>
+    {
+        await SecurityStampValidator.ValidatePrincipalAsync(context);
+        if (context.Principal?.Identity?.IsAuthenticated != true)
+        {
+            return;
+        }
+
+        var userManager = context.HttpContext.RequestServices.GetRequiredService<UserManager<ApplicationUser>>();
+        var user = await userManager.GetUserAsync(context.Principal);
+        if (user is null || !user.IsActive)
+        {
+            context.RejectPrincipal();
+            await context.HttpContext.SignOutAsync(IdentityConstants.ApplicationScheme);
+        }
+    };
 });
 
+builder.Services.AddScoped<IUserManagementService, UserManagementService>();
 builder.Services.AddControllersWithViews();
 
 var app = builder.Build();
@@ -57,10 +88,21 @@ if (args.Contains("--seed", StringComparer.OrdinalIgnoreCase))
     return;
 }
 
-if (app.Environment.IsDevelopment() && app.Configuration.GetValue<bool>("SeedSampleDataOnStartup"))
+if (app.Environment.IsDevelopment() && !EF.IsDesignTime)
 {
     using var scope = app.Services.CreateScope();
-    await DatabaseSeeder.SeedAsync(scope.ServiceProvider);
+    if (app.Configuration.GetValue<bool>("SeedSampleDataOnStartup"))
+    {
+        await DatabaseSeeder.SeedAsync(scope.ServiceProvider);
+    }
+    else
+    {
+        var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+        if (await db.Database.CanConnectAsync() && (await db.Database.GetAppliedMigrationsAsync()).Any())
+        {
+            await IdentityInitializer.EnsureRolesAndDevUsersAsync(scope.ServiceProvider);
+        }
+    }
 }
 
 if (!app.Environment.IsDevelopment())

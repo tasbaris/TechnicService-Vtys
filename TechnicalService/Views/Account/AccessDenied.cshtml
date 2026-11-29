@@ -1,0 +1,39 @@
+@{
+    ViewData["Title"] = "Erişim Reddedildi";
+    var returnUrl = ViewData["ReturnUrl"] as string;
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-12 col-md-8 col-lg-6">
+        <div class="card border-danger shadow-sm">
+            <div class="card-body p-4 text-center">
+                <span class="badge text-bg-danger fs-6 mb-3">403</span>
+                <h1 class="h4 card-title mb-3">403 — Erişim Reddedildi</h1>
+                <p class="text-muted mb-3">
+                    Bu sayfayı görüntülemek veya bu işlemi gerçekleştirmek için gerekli yetkiye sahip değilsiniz.
+                </p>
+
+                @if (!string.IsNullOrWhiteSpace(returnUrl))
+                {
+                    <p class="small text-secondary mb-4">
+                        İstenen adres: <code>@returnUrl</code>
+                    </p>
+                }
+
+                <div class="d-flex justify-content-center gap-2 flex-wrap">
+                    <a asp-controller="Home" asp-action="Index" class="btn btn-primary">Ana Sayfa</a>
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                            <button type="submit" class="btn btn-outline-danger">Çıkış Yap</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <a asp-controller="Account" asp-action="Login" class="btn btn-outline-secondary">Giriş Yap</a>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

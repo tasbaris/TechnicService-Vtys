@@ -1,0 +1,106 @@
+@model IReadOnlyList<TechnicalService.ViewModels.Users.UserListItemViewModel>
+@using TechnicalService.Constants
+@{
+    ViewData["Title"] = "Kullanıcı Yönetimi";
+    var successMessage = TempData["SuccessMessage"] as string;
+    var errorMessage = TempData["ErrorMessage"] as string;
+    var currentUserId = ViewData["CurrentUserId"] as string;
+}
+
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+    <div>
+        <h1 class="h3 mb-1">Kullanıcı Yönetimi</h1>
+        <p class="text-muted small mb-0">Sistem kullanıcılarını görüntüleyin, rol atayın veya hesap durumunu yönetin.</p>
+    </div>
+    <div class="d-flex gap-2">
+        <a asp-controller="Users" asp-action="Create" class="btn btn-primary">Yeni Kullanıcı Oluştur</a>
+        <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+            <button type="submit" class="btn btn-outline-secondary">Çıkış Yap</button>
+        </form>
+    </div>
+</div>
+
+@if (!string.IsNullOrWhiteSpace(successMessage))
+{
+    <div class="alert alert-success" role="status">@successMessage</div>
+}
+
+@if (!string.IsNullOrWhiteSpace(errorMessage))
+{
+    <div class="alert alert-danger" role="alert">@errorMessage</div>
+}
+
+<div class="card shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th scope="col">Ad Soyad</th>
+                    <th scope="col">E-posta</th>
+                    <th scope="col">Mevcut Rol</th>
+                    <th scope="col">Durum</th>
+                    <th scope="col">Rol Atama</th>
+                    <th scope="col" class="text-end">Hesap İşlemi</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var user in Model)
+                {
+                    var isCurrentUser = string.Equals(user.Id, currentUserId, StringComparison.Ordinal);
+                    <tr>
+                        <td>
+                            <span class="fw-semibold">@user.FullName</span>
+                            @if (isCurrentUser)
+                            {
+                                <span class="badge text-bg-info ms-1">Siz</span>
+                            }
+                        </td>
+                        <td>@user.Email</td>
+                        <td>@user.RoleDisplayName</td>
+                        <td>
+                            @if (user.IsActive)
+                            {
+                                <span class="badge text-bg-success">Aktif</span>
+                            }
+                            else
+                            {
+                                <span class="badge text-bg-secondary">Pasif</span>
+                            }
+                        </td>
+                        <td>
+                            <form asp-controller="Users" asp-action="AssignRole" method="post" class="d-flex gap-2 align-items-center">
+                                <input type="hidden" name="UserId" value="@user.Id" />
+                                <select name="Role"
+                                        class="form-select form-select-sm"
+                                        aria-label="@user.FullName için rol seçimi"
+                                        autocomplete="off">
+                                    @foreach (var role in RoleNames.All)
+                                    {
+                                        <option value="@role" selected="@(string.Equals(role, user.Role, StringComparison.Ordinal))">
+                                            @RoleNames.GetDisplayName(role)
+                                        </option>
+                                    }
+                                </select>
+                                <button type="submit" class="btn btn-sm btn-outline-primary text-nowrap">Rolü Kaydet</button>
+                            </form>
+                        </td>
+                        <td class="text-end">
+                            @if (user.IsActive)
+                            {
+                                <form asp-controller="Users" asp-action="Deactivate" asp-route-id="@user.Id" method="post" class="d-inline">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">Pasifleştir</button>
+                                </form>
+                            }
+                            else
+                            {
+                                <form asp-controller="Users" asp-action="Activate" asp-route-id="@user.Id" method="post" class="d-inline">
+                                    <button type="submit" class="btn btn-sm btn-outline-success">Aktifleştir</button>
+                                </form>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
