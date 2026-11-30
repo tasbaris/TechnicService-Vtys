@@ -6,6 +6,7 @@
     var action = ViewContext.RouteData.Values["action"] as string;
     var onHome = controller == "Home" && action == "Index";
     var onUsers = controller == "Users";
+    var canManageUsers = signedIn && User.IsInRole(RoleNames.Admin);
     var accountName = User.FindFirst(System.Security.Claims.ClaimTypes.GivenName)?.Value;
     if (string.IsNullOrWhiteSpace(accountName))
     {
@@ -47,7 +48,12 @@
                         }
                     </div>
                     <form asp-controller="Account" asp-action="Logout" method="post">
-                        <button type="submit" class="btn btn-outline-secondary btn-sm account-logout">Çıkış yap</button>
+                        <button type="submit" class="btn btn-outline-secondary btn-sm account-logout">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                <path d="M10 4H5v16h5m0-8h10m-4-4 4 4-4 4" />
+                            </svg>
+                            Çıkış yap
+                        </button>
                     </form>
                 </div>
             }
@@ -64,7 +70,7 @@
                             Ana Sayfa
                         </a>
                     </li>
-                    @if (User.IsInRole(RoleNames.Admin))
+                    @if (canManageUsers)
                     {
                         <li>
                             <a asp-controller="Users" asp-action="Index" aria-current="@(onUsers ? (action == "Index" ? "page" : "location") : null)">
