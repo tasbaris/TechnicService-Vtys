@@ -11,7 +11,7 @@
             <a asp-controller="Users" asp-action="Index" class="btn btn-outline-secondary btn-sm">Listeye Dön</a>
         </div>
 
-        <div class="card shadow-sm">
+        <div class="card">
             <div class="card-body p-4">
                 <form asp-controller="Users" asp-action="Create" method="post">
                     @if (ViewData.ModelState.TryGetValue(string.Empty, out var modelErrors) && modelErrors.Errors.Count > 0)

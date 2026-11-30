@@ -1,47 +1,88 @@
-﻿<!DOCTYPE html>
-<html lang="en">
+@using TechnicalService.Constants
+@{
+    var signedIn = User.Identity?.IsAuthenticated == true;
+    var role = RoleNames.All.FirstOrDefault(User.IsInRole);
+    var controller = ViewContext.RouteData.Values["controller"] as string;
+    var action = ViewContext.RouteData.Values["action"] as string;
+    var onHome = controller == "Home" && action == "Index";
+    var onUsers = controller == "Users";
+    var accountName = User.FindFirst(System.Security.Claims.ClaimTypes.GivenName)?.Value;
+    if (string.IsNullOrWhiteSpace(accountName))
+    {
+        accountName = string.IsNullOrWhiteSpace(User.Identity?.Name) ? "Hesabım" : User.Identity.Name;
+    }
+
+    var accountInitial = accountName.Trim()[..1].ToUpper(System.Globalization.CultureInfo.GetCultureInfo("tr-TR"));
+}
+
+<!DOCTYPE html>
+<html lang="tr">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - TechnicalService</title>
-    <script type="importmap"></script>
+    <title>@ViewData["Title"] | Teknik Servis</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&amp;display=swap" />
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/TechnicalService.styles.css" asp-append-version="true" />
 </head>
 <body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">TechnicalService</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-                        </li>
-                    </ul>
+    <a class="skip-link" href="#main-content">İçeriğe geç</a>
+    <header class="app-header">
+        <div class="container app-header-row">
+            <a class="app-brand" asp-controller="Home" asp-action="Index">
+                <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <path d="M14.5 6.5a5 5 0 0 0-6.6 6.6l-4.4 4.4a2.1 2.1 0 0 0 3 3l4.4-4.4a5 5 0 0 0 6.6-6.6l-3 3-3-3 3-3Z" />
+                </svg></span>
+                <span>Teknik Servis</span>
+            </a>
+            @if (signedIn)
+            {
+                <div class="app-account">
+                    <span class="person-avatar" aria-hidden="true">@accountInitial</span>
+                    <div class="app-account-identity">
+                        <span class="app-account-name">@accountName</span>
+                        @if (role is not null)
+                        {
+                            <span class="app-account-role">@RoleNames.GetDisplayName(role)</span>
+                        }
+                    </div>
+                    <form asp-controller="Account" asp-action="Logout" method="post">
+                        <button type="submit" class="btn btn-outline-secondary btn-sm account-logout">Çıkış yap</button>
+                    </form>
                 </div>
-            </div>
-        </nav>
-    </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
-    </div>
-
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - TechnicalService - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+            }
         </div>
-    </footer>
+        @if (signedIn)
+        {
+            <nav class="app-nav" aria-label="Ana menü">
+                <ul class="container app-nav-items">
+                    <li>
+                        <a asp-controller="Home" asp-action="Index" aria-current="@(onHome ? "page" : null)">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                <path d="m3 10 9-7 9 7v10H3V10Zm6 10v-7h6v7" />
+                            </svg>
+                            Ana Sayfa
+                        </a>
+                    </li>
+                    @if (User.IsInRole(RoleNames.Admin))
+                    {
+                        <li>
+                            <a asp-controller="Users" asp-action="Index" aria-current="@(onUsers ? (action == "Index" ? "page" : "location") : null)">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                    <circle cx="9" cy="7" r="3" /><path d="M3 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m2-16a3 3 0 0 1 0 6m4 10v-2a4 4 0 0 0-3-4" />
+                                </svg>
+                                Kullanıcılar
+                            </a>
+                        </li>
+                    }
+                </ul>
+            </nav>
+        }
+    </header>
+    <main id="main-content" class="container app-main" tabindex="-1">
+        <partial name="_Notifications" />
+        @RenderBody()
+    </main>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>

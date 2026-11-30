@@ -1,8 +1,53 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+@using TechnicalService.Constants
+@{
+    ViewData["Title"] = "Ana sayfa";
+    var isAdmin = User.IsInRole(RoleNames.Admin);
+    var pendingModule = User.IsInRole(RoleNames.Advisor) ? "Müşteri ve servis kabul" :
+        User.IsInRole(RoleNames.Technician) ? "Atanan servis kayıtları" : null;
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<section class="workspace-intro" aria-labelledby="workspace-title">
+    <div>
+        <h1 id="workspace-title" class="page-title">Teknik servis çalışma alanı</h1>
+        @if (isAdmin)
+        {
+            <p>Ekip hesaplarını ve uygulama erişimini tek yerden yönetin.</p>
+        }
+        else if (pendingModule is not null)
+        {
+            <p><strong>@pendingModule</strong> ekranı henüz kullanıma açılmadı.</p>
+        }
+        else
+        {
+            <p>Hesabınıza açık bir iş modülü bulunmuyor.</p>
+        }
+    </div>
+    <svg class="workspace-mark" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="15" y="15" width="66" height="66" rx="18" />
+        <path d="M54 31a14 14 0 0 0-17 18L25 61a6 6 0 0 0 9 9l12-12a14 14 0 0 0 18-17l-9 9-8-8 7-11Z" />
+        <path d="M67 22v10m-5-5h10M68 63v10m-5-5h10" />
+    </svg>
+</section>
+
+@if (isAdmin)
+{
+    <section class="workspace-actions" aria-labelledby="workspace-actions">
+        <h2 id="workspace-actions">Yönetim işlemleri</h2>
+        <div class="workspace-links">
+            <a class="workspace-link" asp-controller="Users" asp-action="Index">
+                <span class="workspace-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m2-15a3 3 0 0 1 0 6m4 9v-2a4 4 0 0 0-3-4"/></svg>
+                </span>
+                <span><strong>Kullanıcı yönetimi</strong><small>Ekip üyelerini, rolleri ve hesap durumlarını görüntüleyin.</small></span>
+                <span class="workspace-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="workspace-link" asp-controller="Users" asp-action="Create">
+                <span class="workspace-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m4-15v8m-4-4h8"/></svg>
+                </span>
+                <span><strong>Yeni kullanıcı</strong><small>Ekibe bir hesap ekleyin ve rolünü belirleyin.</small></span>
+                <span class="workspace-arrow" aria-hidden="true">→</span>
+            </a>
+        </div>
+    </section>
+}

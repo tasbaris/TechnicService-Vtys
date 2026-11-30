@@ -1,0 +1,9 @@
+@model TechnicalService.ViewModels.Shared.EmptyListViewModel
+
+<div class="empty-list">
+    <p class="empty-list-title">@Model.Title</p>
+    @if (!string.IsNullOrWhiteSpace(Model.Description))
+    {
+        <p class="empty-list-description">@Model.Description</p>
+    }
+</div>

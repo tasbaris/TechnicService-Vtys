@@ -1,106 +1,98 @@
 @model IReadOnlyList<TechnicalService.ViewModels.Users.UserListItemViewModel>
 @using TechnicalService.Constants
+@using TechnicalService.ViewModels.Shared
 @{
-    ViewData["Title"] = "Kullanıcı Yönetimi";
-    var successMessage = TempData["SuccessMessage"] as string;
-    var errorMessage = TempData["ErrorMessage"] as string;
+    ViewData["Title"] = "Kullanıcı yönetimi";
     var currentUserId = ViewData["CurrentUserId"] as string;
+    var activeCount = Model.Count(user => user.IsActive);
 }
 
-<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+<header class="page-heading">
     <div>
-        <h1 class="h3 mb-1">Kullanıcı Yönetimi</h1>
-        <p class="text-muted small mb-0">Sistem kullanıcılarını görüntüleyin, rol atayın veya hesap durumunu yönetin.</p>
+        <h1 class="page-title">Kullanıcı yönetimi</h1>
+        <p class="page-description">Ekip üyelerinin rollerini ve uygulama erişimini yönetin.</p>
     </div>
-    <div class="d-flex gap-2">
-        <a asp-controller="Users" asp-action="Create" class="btn btn-primary">Yeni Kullanıcı Oluştur</a>
-        <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
-            <button type="submit" class="btn btn-outline-secondary">Çıkış Yap</button>
-        </form>
-    </div>
-</div>
+    <a asp-controller="Users" asp-action="Create" class="btn btn-primary action-button">
+        <span aria-hidden="true">+</span> Yeni kullanıcı
+    </a>
+</header>
 
-@if (!string.IsNullOrWhiteSpace(successMessage))
+@if (Model.Count == 0)
 {
-    <div class="alert alert-success" role="status">@successMessage</div>
+    <partial name="_EmptyList" model='new EmptyListViewModel("Henüz kullanıcı yok", "Başlamak için yeni bir kullanıcı oluşturun.")' />
 }
-
-@if (!string.IsNullOrWhiteSpace(errorMessage))
+else
 {
-    <div class="alert alert-danger" role="alert">@errorMessage</div>
-}
-
-<div class="card shadow-sm">
-    <div class="table-responsive">
-        <table class="table table-hover align-middle mb-0">
-            <thead class="table-light">
-                <tr>
-                    <th scope="col">Ad Soyad</th>
-                    <th scope="col">E-posta</th>
-                    <th scope="col">Mevcut Rol</th>
-                    <th scope="col">Durum</th>
-                    <th scope="col">Rol Atama</th>
-                    <th scope="col" class="text-end">Hesap İşlemi</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach (var user in Model)
-                {
-                    var isCurrentUser = string.Equals(user.Id, currentUserId, StringComparison.Ordinal);
-                    <tr>
-                        <td>
-                            <span class="fw-semibold">@user.FullName</span>
-                            @if (isCurrentUser)
-                            {
-                                <span class="badge text-bg-info ms-1">Siz</span>
-                            }
-                        </td>
-                        <td>@user.Email</td>
-                        <td>@user.RoleDisplayName</td>
-                        <td>
-                            @if (user.IsActive)
-                            {
-                                <span class="badge text-bg-success">Aktif</span>
-                            }
-                            else
-                            {
-                                <span class="badge text-bg-secondary">Pasif</span>
-                            }
-                        </td>
-                        <td>
-                            <form asp-controller="Users" asp-action="AssignRole" method="post" class="d-flex gap-2 align-items-center">
-                                <input type="hidden" name="UserId" value="@user.Id" />
-                                <select name="Role"
-                                        class="form-select form-select-sm"
-                                        aria-label="@user.FullName için rol seçimi"
-                                        autocomplete="off">
-                                    @foreach (var role in RoleNames.All)
-                                    {
-                                        <option value="@role" selected="@(string.Equals(role, user.Role, StringComparison.Ordinal))">
-                                            @RoleNames.GetDisplayName(role)
-                                        </option>
-                                    }
-                                </select>
-                                <button type="submit" class="btn btn-sm btn-outline-primary text-nowrap">Rolü Kaydet</button>
-                            </form>
-                        </td>
-                        <td class="text-end">
-                            @if (user.IsActive)
-                            {
-                                <form asp-controller="Users" asp-action="Deactivate" asp-route-id="@user.Id" method="post" class="d-inline">
-                                    <button type="submit" class="btn btn-sm btn-outline-danger">Pasifleştir</button>
-                                </form>
-                            }
-                            else
-                            {
-                                <form asp-controller="Users" asp-action="Activate" asp-route-id="@user.Id" method="post" class="d-inline">
-                                    <button type="submit" class="btn btn-sm btn-outline-success">Aktifleştir</button>
-                                </form>
-                            }
-                        </td>
+    <div class="directory">
+        <div class="directory-summary">
+            <h2>Ekip üyeleri <span>@Model.Count</span></h2>
+            <p>@activeCount aktif · @(Model.Count - activeCount) pasif</p>
+        </div>
+        <div class="table-responsive" tabindex="0" role="region" aria-label="Ekip üyeleri tablosu">
+            <table class="table directory-table" role="table">
+                <thead role="rowgroup">
+                    <tr role="row">
+                        <th scope="col" role="columnheader">Kullanıcı</th>
+                        <th scope="col" role="columnheader">Rol</th>
+                        <th scope="col" role="columnheader">Durum</th>
+                        <th scope="col" role="columnheader">Rolü düzenle</th>
+                        <th scope="col" role="columnheader" class="text-end">Hesap erişimi</th>
                     </tr>
-                }
-            </tbody>
-        </table>
+                </thead>
+                <tbody role="rowgroup">
+                    @foreach (var user in Model)
+                    {
+                        var isCurrentUser = string.Equals(user.Id, currentUserId, StringComparison.Ordinal);
+                        var initials = string.Concat(user.FirstName.Trim().Take(1).Concat(user.LastName.Trim().Take(1))).ToUpper(System.Globalization.CultureInfo.GetCultureInfo("tr-TR"));
+                        <tr role="row">
+                            <th scope="row" role="rowheader">
+                                <div class="person">
+                                    <span class="person-avatar" aria-hidden="true">@initials</span>
+                                    <span>
+                                        <span class="person-name">@user.FullName @if (isCurrentUser) { <span class="self-label">Siz</span> }</span>
+                                        <span class="person-email">@user.Email</span>
+                                    </span>
+                                </div>
+                            </th>
+                            <td role="cell" class="directory-role">@user.RoleDisplayName</td>
+                            <td role="cell" class="directory-status"><span class="account-status @(user.IsActive ? "account-status-active" : "")">@(user.IsActive ? "Aktif" : "Pasif")</span></td>
+                            <td role="cell" class="directory-editor">
+                                @if (isCurrentUser)
+                                {
+                                    <span class="protected-account">Kendi hesabınız</span>
+                                }
+                                else
+                                {
+                                    <form asp-controller="Users" asp-action="AssignRole" method="post" class="role-form">
+                                        <input type="hidden" name="UserId" value="@user.Id" />
+                                        <select name="Role" class="form-select form-select-sm" aria-label="@user.FullName için yeni rol">
+                                            @foreach (var role in RoleNames.All)
+                                            {
+                                                <option value="@role" selected="@(string.Equals(role, user.Role, StringComparison.Ordinal))">@RoleNames.GetDisplayName(role)</option>
+                                            }
+                                        </select>
+                                        <button type="submit" class="btn btn-outline-primary btn-sm" aria-label="@user.FullName için rolü kaydet">Kaydet</button>
+                                    </form>
+                                }
+                            </td>
+                            <td role="cell" class="text-end directory-access @(isCurrentUser && user.IsActive ? "directory-access-protected" : "")">
+                                @if (isCurrentUser && user.IsActive)
+                                {
+                                    <span class="protected-account" aria-label="Oturumunuz açık">—</span>
+                                }
+                                else
+                                {
+                                    var accountAction = user.IsActive ? "Deactivate" : "Activate";
+                                    var actionLabel = user.IsActive ? "Pasifleştir" : "Aktifleştir";
+                                    <form asp-controller="Users" asp-action="@accountAction" asp-route-id="@user.Id" method="post">
+                                        <button type="submit" class="btn btn-sm access-button" aria-label="@user.FullName — @actionLabel">@actionLabel</button>
+                                    </form>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
     </div>
-</div>
+}
