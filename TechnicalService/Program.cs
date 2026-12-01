@@ -3,6 +3,8 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using TechnicalService.Data;
 using TechnicalService.Models.Identity;
+using TechnicalService.Services.Customers;
+using TechnicalService.Services.Devices;
 using TechnicalService.Services.Users;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -71,6 +73,8 @@ builder.Services.ConfigureApplicationCookie(options =>
 });
 
 builder.Services.AddScoped<IUserManagementService, UserManagementService>();
+builder.Services.AddScoped<ICustomerService, CustomerService>();
+builder.Services.AddScoped<IDeviceService, DeviceService>();
 builder.Services.AddControllersWithViews();
 
 var app = builder.Build();

@@ -13,7 +13,7 @@ Teknik servis işletmelerinde müşteri, cihaz ve onarım süreçlerini tek uygu
 
 Temel akış: **Müşteri → Cihaz → Servis kaydı → Teknisyen atama → Arıza tespiti → İşçilik/parça → Tamamlama → Teslim**.
 
-**Mevcut geliştirme durumu (Gün 2–3):** EF Core 10 + Npgsql 10 veri erişim katmanı, 3NF uyumlu 9 iş tablosu + 7 Identity tablosu, ilk migration (`20261129201325_InitialCreate`), idempotent SQL şema çıktısı (`scripts/migrations/001-initial-schema.sql`), idempotent örnek veri yükleyici (`--seed`) ve PostgreSQL kısıt doğrulama scripti (`scripts/verify-day2-constraints.sql`) tamamlanmıştır. Gün 3 kapsamında ASP.NET Core Identity giriş/çıkış ve erişim reddi akışı (`/Account/Login`, `/Account/Logout`, `/Account/AccessDenied`), yönetici kullanıcı yönetimi (`/Users`), anlık pasif kullanıcı ve `SecurityStamp` çerez doğrulaması (`OnValidatePrincipal`) ile 10 senaryolu uçtan uca canlı doğrulama scripti (`scripts/verify-day3-auth.sh`) eklenip doğrulanmıştır. Müşteri, cihaz, servis, stok ve rapor ekranları sonraki günlerde eklenecektir.
+**Mevcut geliştirme durumu (Gün 2–5):** EF Core 10 + Npgsql 10 veri erişim katmanı, 3NF uyumlu 9 iş tablosu + 7 Identity tablosu, ilk migration (`20261129201325_InitialCreate`), idempotent SQL şema çıktısı (`scripts/migrations/001-initial-schema.sql`), idempotent örnek veri yükleyici (`--seed`) ve PostgreSQL kısıt doğrulama scripti (`scripts/verify-day2-constraints.sql`) tamamlanmıştır. Gün 3 kapsamında ASP.NET Core Identity giriş/çıkış ve erişim reddi akışı (`/Account/Login`, `/Account/Logout`, `/Account/AccessDenied`), yönetici kullanıcı yönetimi (`/Users`), anlık pasif kullanıcı ve `SecurityStamp` çerez doğrulaması (`OnValidatePrincipal`) ile 10 senaryolu canlı doğrulama scripti (`scripts/verify-day3-auth.sh`) eklenip doğrulanmıştır. Gün 4 **Backend** kapsamında Müşteri Yönetimi katmanı (`CustomersController`, `ICustomerService`/`CustomerService`, `ViewModels/Customers`) ve 11 senaryolu görünümsüz doğrulama scripti (`scripts/verify-day4-customers.sh`), Gün 5 **Backend** kapsamında ise Cihaz Yönetimi katmanı (`DevicesController`, `IDeviceService`/`DeviceService`, `ViewModels/Devices`) ve 11 senaryolu görünümsüz doğrulama scripti (`scripts/verify-day5-devices.sh`) tamamlanıp doğrulanmıştır; müşteri ve cihaz Razor görünümleri (`Views/Customers`, `Views/Devices`) Frontend kapsamında ayrıca geliştirilecektir. Servis, stok ve rapor modülleri sonraki günlerde eklenecektir.
 
 ## Teknolojiler
 
@@ -176,8 +176,11 @@ dotnet run --project TechnicalService --launch-profile http --urls http://localh
 TechnicalService/
   Constants/
     RoleNames.cs                    Rol sabitleri (Admin, Advisor, Technician)
+    ServiceStatusNames.cs           Servis durumu Türkçe görünen ad eşlemeleri
   Controllers/
     AccountController.cs            Giriş (/Account/Login), çıkış (/Account/Logout) ve erişim reddi (403)
+    CustomersController.cs          Admin/Advisor erişimli müşteri yönetimi (/Customers)
+    DevicesController.cs            Admin/Advisor erişimli cihaz yönetimi (/Devices)
     HomeController.cs               Oturum korumalı ana sayfa controller'ı
     UsersController.cs              Yalnızca Admin erişimli kullanıcı yönetimi (/Users)
   Data/
@@ -192,9 +195,14 @@ TechnicalService/
     Identity/                       ApplicationUser sınıfı
   Services/
     Common/                         Ortak servis sonuç modelleri (ServiceResult)
+    Customers/                      Müşteri yönetimi servis arayüzü ve uygulaması
+    Devices/                        Cihaz yönetimi servis arayüzü ve uygulaması
     Users/                          Kullanıcı yönetimi servis arayüzü ve uygulaması
   ViewModels/
     Account/                        Giriş ekranı ViewModel sınıfı
+    Customers/                      Müşteri listeleme, detay, oluşturma ve düzenleme ViewModel sınıfları
+    Devices/                        Cihaz listeleme, detay, oluşturma ve düzenleme ViewModel sınıfları
+    Shared/                         Ortak yardımcı ViewModel sınıfları (EmptyListViewModel)
     Users/                          Kullanıcı listeleme, oluşturma ve rol atama ViewModel sınıfları
   Views/
     Account/                        Giriş (Login) ve 403 Erişim Reddedildi (AccessDenied) görünümleri
@@ -207,10 +215,14 @@ docs/
   er-diagram-and-normalization.md   ER diyagramı, 1NF–3NF normalizasyon ve kısıt matrisi
   day-2-verification.md             Gün 2 canlı PostgreSQL ve uygulama doğrulama kanıtları
   day-3-verification.md             Gün 3 kimlik doğrulama, yetkilendirme ve kullanıcı yönetimi kanıtları
+  day-4-verification.md             Gün 4 müşteri yönetimi backend doğrulama kanıtları ve frontend sözleşmesi
+  day-5-verification.md             Gün 5 cihaz yönetimi backend doğrulama kanıtları ve frontend sözleşmesi
 scripts/
   setup-local-db.sql                Yerel PostgreSQL rol ve veritabanı hazırlığı
   verify-day2-constraints.sql       K3/K4 kısıt, rollback ve stok mutabakat doğrulaması
   verify-day3-auth.sh               10 senaryolu canlı kimlik doğrulama, rol, antiforgery ve pasif kullanıcı testi
+  verify-day4-customers.sh          11 senaryolu görünümsüz müşteri yönetimi backend doğrulama testi
+  verify-day5-devices.sh            11 senaryolu görünümsüz cihaz yönetimi backend doğrulama testi
   migrations/
     001-initial-schema.sql          İdempotent PostgreSQL şema oluşturma SQL çıktısı
 global.json                         .NET SDK sürüm seçimi

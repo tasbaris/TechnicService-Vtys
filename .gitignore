@@ -5,7 +5,7 @@
 
 # dotenv files
 .env
-
+TeknikServis.md
 # User-specific files
 *.rsuser
 *.suo
