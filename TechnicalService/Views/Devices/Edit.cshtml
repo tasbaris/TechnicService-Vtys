@@ -1,0 +1,61 @@
+@model TechnicalService.ViewModels.Devices.EditDeviceViewModel
+@{
+    ViewData["Title"] = "Cihazı düzenle";
+
+}
+<div class="user-create">
+    <a class="form-back" asp-action="Details" asp-route-id="@Model.Id"><span aria-hidden="true">←</span> Kayda dön</a>
+    <header class="identity-heading"><h1 class="page-title">Cihazı düzenle</h1></header>
+    <form asp-action="Edit" asp-route-id="@Model.Id" method="post" class="identity-form">
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger identity-errors" role="alert" tabindex="-1"></div>
+        <input asp-for="Id" type="hidden" />
+        <div class="identity-field">
+            <label asp-for="CustomerId" class="form-label"></label>
+            @if (Model.HasServiceHistory)
+            {
+                <input type="hidden" name="CustomerId" value="@Model.CustomerId" />
+                <p class="field-hint">@(Model.AvailableCustomers.FirstOrDefault(c => c.Id == Model.CustomerId)?.DisplayText ?? "Mevcut müşteri") · Servis geçmişi nedeniyle müşteri değiştirilemez.</p>
+            }
+            else
+            {
+                <select asp-for="CustomerId" class="form-select" aria-describedby="customer-error" required>
+                    <option value="">Müşteri seçin</option>
+                    @foreach (var customer in Model.AvailableCustomers)
+                    {
+                        <option value="@customer.Id">@customer.DisplayText</option>
+                    }
+                </select>
+            }
+            <span asp-validation-for="CustomerId" id="customer-error" class="field-message" aria-live="polite"></span>
+        </div>
+        <div class="identity-fields">
+            <div class="identity-field">
+                <label asp-for="DeviceType" class="form-label"></label>
+                <input asp-for="DeviceType" class="form-control" autocomplete="off" aria-describedby="DeviceType-error" />
+                <span asp-validation-for="DeviceType" id="DeviceType-error" class="field-message" aria-live="polite"></span>
+            </div>
+            <div class="identity-field">
+                <label asp-for="Brand" class="form-label"></label>
+                <input asp-for="Brand" class="form-control" autocomplete="off" aria-describedby="Brand-error" />
+                <span asp-validation-for="Brand" id="Brand-error" class="field-message" aria-live="polite"></span>
+            </div>
+            <div class="identity-field">
+                <label asp-for="Model" class="form-label"></label>
+                <input asp-for="Model" class="form-control" autocomplete="off" aria-describedby="Model-error" />
+                <span asp-validation-for="Model" id="Model-error" class="field-message" aria-live="polite"></span>
+            </div>
+            <div class="identity-field">
+                <label asp-for="SerialNumber" class="form-label"></label>
+                <input asp-for="SerialNumber" class="form-control" autocomplete="off" aria-describedby="SerialNumber-error" />
+                <span asp-validation-for="SerialNumber" id="SerialNumber-error" class="field-message" aria-live="polite"></span>
+            </div>
+        </div>
+        <div class="identity-actions">
+            <button type="submit" class="btn btn-primary action-button">Değişiklikleri kaydet</button>
+            <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-outline-secondary action-button">İptal</a>
+        </div>
+    </form>
+</div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

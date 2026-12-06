@@ -1,0 +1,19 @@
+@model (int Id, bool Active, string Name)
+@if (Model.Active)
+{
+    <details class="record-deactivation">
+        <summary>Pasifleştir</summary>
+        <div>
+            <p><strong>@Model.Name</strong> kaydı pasifleştirilsin mi?</p>
+            <form asp-action="Deactivate" asp-route-id="@Model.Id" method="post">
+                <button class="btn btn-outline-danger btn-sm" type="submit">Pasifleştirmeyi onayla</button>
+            </form>
+        </div>
+    </details>
+}
+else
+{
+    <form asp-action="Activate" asp-route-id="@Model.Id" method="post">
+        <button class="btn btn-outline-primary" type="submit">Aktifleştir</button>
+    </form>
+}

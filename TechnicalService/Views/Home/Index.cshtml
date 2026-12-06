@@ -2,16 +2,16 @@
 @{
     ViewData["Title"] = "Ana sayfa";
     var isAdmin = User.IsInRole(RoleNames.Admin);
-    var pendingModule = User.IsInRole(RoleNames.Advisor) ? "Müşteri ve servis kabul" :
-        User.IsInRole(RoleNames.Technician) ? "Atanan servis kayıtları" : null;
+    var isAdvisor = User.IsInRole(RoleNames.Advisor);
+    var pendingModule = User.IsInRole(RoleNames.Technician) ? "Atanan servis kayıtları" : null;
 }
 
 <section class="workspace-intro" aria-labelledby="workspace-title">
     <div>
         <h1 id="workspace-title" class="page-title">Teknik servis çalışma alanı</h1>
-        @if (isAdmin)
+        @if (isAdmin || isAdvisor)
         {
-            <p>Ekip hesaplarını ve uygulama erişimini tek yerden yönetin.</p>
+            <p>Müşteri kayıtlarını ve servise getirilen cihazları yönetin.</p>
         }
         else if (pendingModule is not null)
         {
@@ -47,6 +47,23 @@
                 </span>
                 <span><strong>Yeni kullanıcı</strong><small>Ekibe bir hesap ekleyin ve rolünü belirleyin.</small></span>
                 <span class="workspace-arrow" aria-hidden="true">→</span>
+            </a>
+        </div>
+    </section>
+}
+
+@if (isAdmin || isAdvisor)
+{
+    <section class="workspace-actions" aria-labelledby="records-actions">
+        <h2 id="records-actions">Müşteri ve cihaz kayıtları</h2>
+        <div class="workspace-links">
+            <a class="workspace-link" asp-controller="Customers" asp-action="Index">
+                <span class="workspace-icon" aria-hidden="true">→</span>
+                <span><strong>Müşteriler</strong><small>Müşterileri ve onlara bağlı cihazları görüntüleyin.</small></span>
+            </a>
+            <a class="workspace-link" asp-controller="Devices" asp-action="Index">
+                <span class="workspace-icon" aria-hidden="true">→</span>
+                <span><strong>Cihazlar</strong><small>Marka, model ve seri numarasıyla cihaz kayıtlarına ulaşın.</small></span>
             </a>
         </div>
     </section>

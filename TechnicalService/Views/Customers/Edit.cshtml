@@ -1,0 +1,42 @@
+@model TechnicalService.ViewModels.Customers.EditCustomerViewModel
+@{
+    ViewData["Title"] = "Müşteriyi düzenle";
+
+}
+<div class="user-create">
+    <a class="form-back" asp-action="Details" asp-route-id="@Model.Id"><span aria-hidden="true">←</span> Kayda dön</a>
+    <header class="identity-heading"><h1 class="page-title">Müşteriyi düzenle</h1></header>
+    <form asp-action="Edit" asp-route-id="@Model.Id" method="post" class="identity-form">
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger identity-errors" role="alert" tabindex="-1"></div>
+        <input asp-for="Id" type="hidden" />
+        <div class="identity-fields">
+            <div class="identity-field">
+                <label asp-for="FirstName" class="form-label"></label>
+                <input asp-for="FirstName" class="form-control" autocomplete="given-name" aria-describedby="FirstName-error" />
+                <span asp-validation-for="FirstName" id="FirstName-error" class="field-message" aria-live="polite"></span>
+            </div>
+            <div class="identity-field">
+                <label asp-for="LastName" class="form-label"></label>
+                <input asp-for="LastName" class="form-control" autocomplete="family-name" aria-describedby="LastName-error" />
+                <span asp-validation-for="LastName" id="LastName-error" class="field-message" aria-live="polite"></span>
+            </div>
+            <div class="identity-field">
+                <label asp-for="Phone" class="form-label"></label>
+                <input asp-for="Phone" type="tel" class="form-control" autocomplete="tel" aria-describedby="Phone-error" />
+                <span asp-validation-for="Phone" id="Phone-error" class="field-message" aria-live="polite"></span>
+            </div>
+            <div class="identity-field">
+                <label asp-for="Email" class="form-label"></label>
+                <input asp-for="Email" type="email" class="form-control" autocomplete="email" aria-describedby="Email-error" />
+                <span asp-validation-for="Email" id="Email-error" class="field-message" aria-live="polite"></span>
+            </div>
+        </div>
+        <div class="identity-actions">
+            <button type="submit" class="btn btn-primary action-button">Değişiklikleri kaydet</button>
+            <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-outline-secondary action-button">İptal</a>
+        </div>
+    </form>
+</div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

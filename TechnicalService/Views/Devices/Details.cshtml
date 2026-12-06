@@ -1,0 +1,48 @@
+@model TechnicalService.ViewModels.Devices.DeviceDetailViewModel
+@using TechnicalService.ViewModels.Shared
+@{
+    var deviceName = $"{Model.Brand} {Model.Model}";
+    ViewData["Title"] = deviceName;
+}
+<a asp-action="Index" class="form-back"><span aria-hidden="true">←</span> Cihazlar</a>
+<header class="page-heading">
+    <div>
+        <h1 class="page-title">@deviceName</h1>
+        <p class="page-description">@Model.DeviceType <partial name="_RecordStatus" model="Model.IsActive" /></p>
+    </div>
+    <div class="record-actions">
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-primary">Düzenle</a>
+        <partial name="_RecordActivation" model="(Model.Id, Model.IsActive, deviceName)" />
+    </div>
+</header>
+<dl class="record-facts">
+    <div><dt>Müşteri</dt><dd><a asp-controller="Customers" asp-action="Details" asp-route-id="@Model.CustomerId">@Model.CustomerFullName</a></dd></div>
+    <div><dt>Seri numarası</dt><dd>@(Model.SerialNumber ?? "—")</dd></div>
+    <div><dt>Servis kayıtları</dt><dd>@Model.TotalServiceOrderCount toplam · @Model.OpenServiceOrderCount açık</dd></div>
+</dl>
+<section class="record-section" aria-labelledby="service-history">
+    <div class="page-heading"><h2 id="service-history">Servis geçmişi</h2></div>
+    @if (Model.ServiceOrders.Count == 0)
+    {
+        <partial name="_EmptyList" model='new EmptyListViewModel("Bu cihaz için servis kaydı yok")' />
+    }
+    else
+    {
+        <div class="table-responsive" tabindex="0" role="region" aria-label="Servis geçmişi">
+            <table class="table record-table">
+                <thead><tr><th scope="col">Servis no</th><th scope="col">Şikâyet</th><th scope="col">Durum</th><th scope="col">Açılış</th></tr></thead>
+                <tbody>
+                @foreach (var order in Model.ServiceOrders)
+                {
+                    <tr>
+                        <th scope="row">@order.ServiceNumber</th>
+                        <td>@order.Complaint</td>
+                        <td>@order.StatusDisplayName</td>
+                        <td><time datetime="@order.OpenedAt.ToString("O")">@order.OpenedAt.ToString("dd.MM.yyyy")</time></td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>

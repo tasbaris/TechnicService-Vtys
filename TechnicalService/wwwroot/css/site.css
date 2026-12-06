@@ -876,3 +876,113 @@
         flex-direction: column;
     }
 }
+
+
+.record-filters,
+.record-actions,
+.record-pagination {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .75rem;
+}
+
+.record-filters {
+    align-items: end;
+    margin-bottom: 1.25rem;
+    padding: 1rem;
+    background: var(--surface-subtle);
+    border: 1px solid var(--line);
+    border-radius: .75rem;
+}
+
+.record-filters .identity-field:first-of-type {
+    flex: 1 1 15rem;
+}
+
+.record-filters :is(.btn, .form-select) {
+    min-height: 2.875rem;
+}
+
+.record-pagination {
+    justify-content: center;
+    margin-top: 1.25rem;
+    font-size: .875rem;
+}
+
+.record-table {
+    margin: 0;
+    min-width: 32rem;
+    vertical-align: middle;
+    font-size: .9rem;
+}
+
+.record-table > :not(caption) > * > * {
+    padding: .8rem 1rem;
+    overflow-wrap: anywhere;
+}
+
+.record-table thead th {
+    background: var(--surface-subtle);
+    color: var(--muted-text);
+}
+
+.record-table a,
+.record-facts a {
+    color: var(--accent);
+    text-underline-offset: .2em;
+}
+
+.record-facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    gap: 1rem;
+    padding: 1.125rem;
+    background: var(--surface-subtle);
+    border: 1px solid var(--line);
+    border-radius: .75rem;
+    overflow-wrap: anywhere;
+}
+
+.record-facts dt {
+    color: var(--muted-text);
+    font-size: .875rem;
+    font-weight: 500;
+}
+
+.record-facts dd {
+    margin: .25rem 0 0;
+}
+
+.record-section {
+    margin-top: 2rem;
+}
+
+.record-section h2 {
+    margin: 0;
+    color: var(--accent);
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.record-count {
+    color: var(--muted-text);
+    font-size: .875rem;
+}
+
+.record-deactivation summary {
+    padding: .375rem .75rem;
+    color: var(--bs-danger-text-emphasis);
+    cursor: pointer;
+}
+
+.record-deactivation > div {
+    margin-top: .375rem;
+    padding: .75rem;
+    border: 1px solid var(--line);
+    border-radius: .5rem;
+}
+
+.record-deactivation p {
+    margin-bottom: .5rem;
+}

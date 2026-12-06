@@ -1,0 +1,16 @@
+@model (string Controller, string? Query, bool? Active, int? Customer, int Page, int TotalPages, int PageSize)
+<nav class="record-pagination" aria-label="Sayfalama">
+    @if (Model.Page > 1)
+    {
+        <a class="btn btn-outline-secondary btn-sm" asp-controller="@Model.Controller" asp-action="Index"
+           asp-route-q="@Model.Query" asp-route-isActive="@Model.Active" asp-route-customerId="@Model.Customer"
+           asp-route-page="@(Model.Page - 1)" asp-route-pageSize="@Model.PageSize">Önceki</a>
+    }
+    <span>Sayfa @Model.Page / @Model.TotalPages</span>
+    @if (Model.Page < Model.TotalPages)
+    {
+        <a class="btn btn-outline-secondary btn-sm" asp-controller="@Model.Controller" asp-action="Index"
+           asp-route-q="@Model.Query" asp-route-isActive="@Model.Active" asp-route-customerId="@Model.Customer"
+           asp-route-page="@(Model.Page + 1)" asp-route-pageSize="@Model.PageSize">Sonraki</a>
+    }
+</nav>

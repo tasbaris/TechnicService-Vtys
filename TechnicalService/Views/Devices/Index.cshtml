@@ -1,0 +1,67 @@
+@model TechnicalService.ViewModels.Devices.DeviceListViewModel
+@using TechnicalService.ViewModels.Shared
+@{
+    ViewData["Title"] = "Cihazlar";
+    var scopedCustomer = Model.CustomerIdFilter.HasValue && Model.CustomerFilterName is not null;
+}
+<header class="page-heading">
+    <div>
+        <h1 class="page-title">Cihazlar</h1>
+        <p class="page-description">@(Model.CustomerFilterName ?? "Kayıtlı cihazları ve bağlı oldukları müşterileri görüntüleyin.")</p>
+    </div>
+    <a asp-action="Create" asp-route-customerId="@(scopedCustomer ? Model.CustomerIdFilter : null)" class="btn btn-primary action-button">+ Yeni cihaz</a>
+</header>
+<form asp-action="Index" method="get" class="record-filters" role="search">
+    @if (Model.CustomerIdFilter.HasValue)
+    {
+        <input type="hidden" name="customerId" value="@Model.CustomerIdFilter" />
+    }
+    <input type="hidden" name="pageSize" value="@Model.PageSize" />
+    <div class="identity-field">
+        <label for="record-search" class="form-label">Ara</label>
+        <input id="record-search" type="search" name="q" value="@Model.SearchTerm" class="form-control" placeholder="Marka, model, seri no" />
+    </div>
+    <div class="identity-field">
+        <label for="record-status" class="form-label">Durum</label>
+        <select id="record-status" name="isActive" class="form-select">
+            <option value="">Tümü</option>
+            <option value="true" selected="@(Model.IsActiveFilter == true)">Aktif</option>
+            <option value="false" selected="@(Model.IsActiveFilter == false)">Pasif</option>
+        </select>
+    </div>
+    <button type="submit" class="btn btn-primary">Filtrele</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Temizle</a>
+</form>
+@if (Model.Items.Count == 0)
+{
+    <partial name="_EmptyList" model='new EmptyListViewModel("Cihaz bulunamadı", "Arama veya filtreleri değiştirerek yeniden deneyin.")' />
+}
+else
+{
+    <section class="directory" aria-label="Cihazlar">
+        <div class="directory-summary"><h2>Cihazlar <span>@Model.TotalCount</span></h2></div>
+        <div class="table-responsive" tabindex="0" role="region" aria-label="Cihaz listesi">
+            <table class="table record-table">
+                <thead><tr><th scope="col">Cihaz</th><th scope="col">Müşteri</th><th scope="col">Durum</th><th scope="col">Servis</th></tr></thead>
+                <tbody>
+                @foreach (var item in Model.Items)
+                {
+                    <tr>
+                        <th scope="row">
+                            <a asp-action="Details" asp-route-id="@item.Id">@item.Brand @item.Model</a>
+                            <span class="person-email">@item.DeviceType · @(item.SerialNumber ?? "Seri numarası yok")</span>
+                        </th>
+                        <td><a asp-controller="Customers" asp-action="Details" asp-route-id="@item.CustomerId">@item.CustomerFullName</a></td>
+                        <td><partial name="_RecordStatus" model="item.IsActive" /></td>
+                        <td>@item.ServiceOrderCount</td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </section>
+}
+@if (Model.TotalPages > 1 || Model.HasPreviousPage)
+{
+    <partial name="_RecordPagination" model='("Devices", Model.SearchTerm, Model.IsActiveFilter, Model.CustomerIdFilter, Model.CurrentPage, Model.TotalPages, Model.PageSize)' />
+}

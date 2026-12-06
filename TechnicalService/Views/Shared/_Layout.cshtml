@@ -6,6 +6,7 @@
     var action = ViewContext.RouteData.Values["action"] as string;
     var onHome = controller == "Home" && action == "Index";
     var onUsers = controller == "Users";
+    var canManageRecords = signedIn && (User.IsInRole(RoleNames.Admin) || User.IsInRole(RoleNames.Advisor));
     var canManageUsers = signedIn && User.IsInRole(RoleNames.Admin);
     var accountName = User.FindFirst(System.Security.Claims.ClaimTypes.GivenName)?.Value;
     if (string.IsNullOrWhiteSpace(accountName))
@@ -70,6 +71,11 @@
                             Ana Sayfa
                         </a>
                     </li>
+                    @if (canManageRecords)
+                    {
+                        <li><a asp-controller="Customers" asp-action="Index" aria-current="@(controller == "Customers" ? (action == "Index" ? "page" : "location") : null)">Müşteriler</a></li>
+                        <li><a asp-controller="Devices" asp-action="Index" aria-current="@(controller == "Devices" ? (action == "Index" ? "page" : "location") : null)">Cihazlar</a></li>
+                    }
                     @if (canManageUsers)
                     {
                         <li>

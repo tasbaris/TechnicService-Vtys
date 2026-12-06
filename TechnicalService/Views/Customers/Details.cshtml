@@ -1,0 +1,57 @@
+@model TechnicalService.ViewModels.Customers.CustomerDetailViewModel
+@using TechnicalService.ViewModels.Shared
+@{
+    ViewData["Title"] = Model.FullName;
+}
+<a asp-action="Index" class="form-back"><span aria-hidden="true">←</span> Müşteriler</a>
+<header class="page-heading">
+    <div>
+        <h1 class="page-title">@Model.FullName</h1>
+        <p class="page-description">Müşteri kaydı <partial name="_RecordStatus" model="Model.IsActive" /></p>
+    </div>
+    <div class="record-actions">
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-primary">Düzenle</a>
+        <partial name="_RecordActivation" model="(Model.Id, Model.IsActive, Model.FullName)" />
+    </div>
+</header>
+<dl class="record-facts">
+    <div><dt>Telefon</dt><dd>@Model.Phone</dd></div>
+    <div><dt>E-posta</dt><dd>@(Model.Email ?? "—")</dd></div>
+    <div><dt>Servis kayıtları</dt><dd>@Model.TotalServiceOrderCount toplam · @Model.OpenServiceOrderCount açık</dd></div>
+</dl>
+<section class="record-section" aria-labelledby="customer-devices">
+    <div class="page-heading">
+        <h2 id="customer-devices">Bağlı cihazlar <span class="record-count">@Model.Devices.Count</span></h2>
+        @if (Model.IsActive)
+        {
+            <a asp-controller="Devices" asp-action="Create" asp-route-customerId="@Model.Id" class="btn btn-primary">+ Cihaz ekle</a>
+        }
+        else
+        {
+            <p class="field-hint">Pasif müşteriye cihaz eklenemez.</p>
+        }
+    </div>
+    @if (Model.Devices.Count == 0)
+    {
+        <partial name="_EmptyList" model='new EmptyListViewModel("Bağlı cihaz yok")' />
+    }
+    else
+    {
+        <div class="table-responsive" tabindex="0" role="region" aria-label="Bağlı cihazlar">
+            <table class="table record-table">
+                <thead><tr><th scope="col">Cihaz</th><th scope="col">Seri numarası</th><th scope="col">Durum</th><th scope="col">Servis</th></tr></thead>
+                <tbody>
+                @foreach (var device in Model.Devices)
+                {
+                    <tr>
+                        <th scope="row"><a asp-controller="Devices" asp-action="Details" asp-route-id="@device.Id">@device.Brand @device.Model</a><span class="person-email">@device.DeviceType</span></th>
+                        <td>@(device.SerialNumber ?? "—")</td>
+                        <td><partial name="_RecordStatus" model="device.IsActive" /></td>
+                        <td>@device.ServiceOrderCount</td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>
