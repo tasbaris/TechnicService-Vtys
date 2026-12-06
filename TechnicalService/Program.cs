@@ -75,6 +75,7 @@ builder.Services.ConfigureApplicationCookie(options =>
 builder.Services.AddScoped<IUserManagementService, UserManagementService>();
 builder.Services.AddScoped<ICustomerService, CustomerService>();
 builder.Services.AddScoped<IDeviceService, DeviceService>();
+builder.Services.AddScoped<TechnicalService.Services.ServiceOrders.ServiceOrderService>();
 builder.Services.AddControllersWithViews();
 
 var app = builder.Build();
