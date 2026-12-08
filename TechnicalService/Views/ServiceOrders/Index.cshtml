@@ -1,0 +1,47 @@
+@model TechnicalService.ViewModels.ServiceOrders.ServiceOrderListViewModel
+@using TechnicalService.Constants
+@using TechnicalService.ViewModels.Shared
+@{
+    ViewData["Title"] = "Servis kayıtları";
+}
+
+<header class="page-heading">
+    <h1 class="page-title">Servis kayıtları</h1>
+    @if (User.IsInRole(RoleNames.Admin) || User.IsInRole(RoleNames.Advisor))
+    {
+        <a asp-action="Create" class="btn btn-primary action-button">+ Servis aç</a>
+    }
+</header>
+
+@if (!ViewData.ModelState.IsValid)
+{
+    <div asp-validation-summary="All" class="alert alert-danger" role="alert"></div>
+    <a asp-action="Index" class="btn btn-outline-secondary">Filtreleri temizle</a>
+}
+else if (Model.Items.Count == 0)
+{
+    <partial name="_EmptyList" model='new EmptyListViewModel("Servis kaydı bulunamadı")' />
+}
+else
+{
+    <div class="table-responsive directory" tabindex="0" role="region" aria-label="Servis kayıtları">
+        <table class="table record-table">
+            <thead><tr><th scope="col">Servis no</th><th scope="col">Müşteri</th><th scope="col">Cihaz</th><th scope="col">Durum</th></tr></thead>
+            <tbody>
+            @foreach (var order in Model.Items)
+            {
+                <tr>
+                    <th scope="row">@order.ServiceNumber</th>
+                    <td>@order.CustomerName</td>
+                    <td>@order.DeviceName</td>
+                    <td>@ServiceStatusNames.GetDisplayName(order.Status)</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+}
+@if (!string.IsNullOrWhiteSpace(Model.Filter.ServiceNumber))
+{
+    <p class="mt-3"><a asp-action="Index">Tüm servis kayıtlarına dön</a></p>
+}
