@@ -39,7 +39,7 @@
                 @foreach (var order in Model.ServiceOrders)
                 {
                     <tr>
-                        <th scope="row">@order.ServiceNumber</th>
+                        <th scope="row"><a asp-controller="ServiceOrders" asp-action="Details" asp-route-id="@order.Id">@order.ServiceNumber</a></th>
                         <td>@order.Complaint</td>
                         <td>@order.StatusDisplayName</td>
                         <td><time datetime="@order.OpenedAt.ToString("O")">@order.OpenedAt.ToString("dd.MM.yyyy")</time></td>

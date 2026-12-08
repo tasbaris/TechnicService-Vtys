@@ -71,6 +71,10 @@
                             Ana Sayfa
                         </a>
                     </li>
+                    @if (canManageRecords || User.IsInRole(RoleNames.Technician))
+                    {
+                        <li><a asp-controller="ServiceOrders" asp-action="Index" aria-current="@(controller == "ServiceOrders" ? (action == "Index" ? "page" : "location") : null)">Servis kayıtları</a></li>
+                    }
                     @if (canManageRecords)
                     {
                         <li><a asp-controller="Customers" asp-action="Index" aria-current="@(controller == "Customers" ? (action == "Index" ? "page" : "location") : null)">Müşteriler</a></li>

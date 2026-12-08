@@ -34,3 +34,32 @@ public sealed class ServiceOrderListViewModel
 }
 public sealed record ServiceOrderListItem(int Id, string ServiceNumber, string CustomerName,
     string DeviceName, string? TechnicianName, ServiceStatus Status, DateTime OpenedAt);
+
+public sealed class ServiceOrderDetailViewModel
+{
+    public int Id { get; init; }
+    public string ServiceNumber { get; init; } = "";
+    public string CustomerName { get; init; } = "";
+    public int CustomerId { get; init; }
+    public string DeviceName { get; init; } = "";
+    public int DeviceId { get; init; }
+    public string? SerialNumber { get; init; }
+    public string Complaint { get; init; } = "";
+    public string? Diagnosis { get; init; }
+    public ServiceStatus Status { get; init; }
+    public DateTime OpenedAt { get; init; }
+    public string? TechnicianId { get; init; }
+    public string? TechnicianName { get; init; }
+    public bool IsAssignable { get; init; }
+    public IReadOnlyList<TechnicianOption> AvailableTechnicians { get; set; } = [];
+    public IReadOnlyList<ServiceOrderOperationItem> Operations { get; init; } = [];
+}
+
+public sealed record TechnicianOption(string Id, string Name);
+public sealed record ServiceOrderOperationItem(string Name, string Description, DateTime CreatedAt);
+
+public sealed class AssignTechnicianViewModel
+{
+    [Required(ErrorMessage = "Teknisyen seçin.")]
+    public string TechnicianId { get; set; } = "";
+}

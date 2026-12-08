@@ -1,3 +1,5 @@
+using TechnicalService.Constants;
+using TechnicalService.Models.Identity;
 using Microsoft.EntityFrameworkCore;
 using TechnicalService.Data;
 using TechnicalService.Models.Entities;
@@ -70,4 +72,80 @@ public sealed class ServiceOrderService(ApplicationDbContext db)
                 s.Device.Brand + " " + s.Device.Model, s.Technician == null ? null : s.Technician.FirstName + " " + s.Technician.LastName, s.Status, s.OpenedAt)).ToListAsync(ct);
         return new ServiceOrderListViewModel { Filter = filter, TotalCount = count, Items = items };
     }
+
+    public async Task<ServiceOrderDetailViewModel?> GetDetailsAsync(int id, string? technicianId, CancellationToken ct)
+    {
+        var detail = await db.ServiceOrders.AsNoTracking()
+            .Where(order => order.Id == id && (technicianId == null || order.TechnicianId == technicianId))
+            .Select(order => new ServiceOrderDetailViewModel
+            {
+                Id = order.Id,
+                ServiceNumber = order.ServiceNumber,
+                CustomerId = order.Device.CustomerId,
+                CustomerName = order.Device.Customer.FirstName + " " + order.Device.Customer.LastName,
+                DeviceId = order.DeviceId,
+                DeviceName = order.Device.Brand + " " + order.Device.Model,
+                SerialNumber = order.Device.SerialNumber,
+                Complaint = order.Complaint,
+                Diagnosis = order.Diagnosis,
+                Status = order.Status,
+                OpenedAt = order.OpenedAt,
+                TechnicianId = order.TechnicianId,
+                TechnicianName = order.Technician == null ? null : order.Technician.FirstName + " " + order.Technician.LastName,
+                Operations = order.ServiceOperations.OrderByDescending(operation => operation.CreatedAt)
+                    .ThenByDescending(operation => operation.Id)
+                    .Select(operation => new ServiceOrderOperationItem(operation.OperationType.Name, operation.Description, operation.CreatedAt))
+                    .ToList(),
+                IsAssignable = order.Status != ServiceStatus.Completed
+                    && order.Status != ServiceStatus.Delivered && order.Status != ServiceStatus.Cancelled
+            }).SingleOrDefaultAsync(ct);
+
+        if (detail is { IsAssignable: true } && technicianId is null)
+        {
+            detail.AvailableTechnicians = await ActiveTechnicians().OrderBy(user => user.FirstName)
+                .ThenBy(user => user.LastName).ThenBy(user => user.Id)
+                .Select(user => new TechnicianOption(user.Id, user.FirstName + " " + user.LastName))
+                .ToListAsync(ct);
+        }
+
+        return detail;
+    }
+
+    public async Task<ServiceResult> AssignTechnicianAsync(int id, string technicianId, CancellationToken ct)
+    {
+        var order = await db.ServiceOrders.SingleOrDefaultAsync(order => order.Id == id, ct);
+        if (order is null)
+        {
+            return ServiceResult.NotFound("Servis kaydı bulunamadı.");
+        }
+
+        if (order.Status is ServiceStatus.Completed or ServiceStatus.Delivered or ServiceStatus.Cancelled)
+        {
+            return ServiceResult.Fail("Tamamlanan, teslim edilen veya iptal edilen servise teknisyen atanamaz.");
+        }
+
+        if (!await ActiveTechnicians().AnyAsync(user => user.Id == technicianId, ct))
+        {
+            return ServiceResult.Fail("Aktif bir teknisyen seçin.");
+        }
+
+        order.TechnicianId = technicianId;
+        try
+        {
+            await db.SaveChangesAsync(ct);
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            return ServiceResult.Fail("Servis kaydı değişti. Güncel bilgileri kontrol edip tekrar deneyin.");
+        }
+
+        return ServiceResult.Success();
+    }
+
+    private IQueryable<ApplicationUser> ActiveTechnicians() =>
+        from user in db.Users
+        join userRole in db.UserRoles on user.Id equals userRole.UserId
+        join role in db.Roles on userRole.RoleId equals role.Id
+        where user.IsActive && role.NormalizedName == RoleNames.Technician.ToUpperInvariant()
+        select user;
 }

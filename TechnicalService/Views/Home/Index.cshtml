@@ -3,7 +3,7 @@
     ViewData["Title"] = "Ana sayfa";
     var isAdmin = User.IsInRole(RoleNames.Admin);
     var isAdvisor = User.IsInRole(RoleNames.Advisor);
-    var pendingModule = User.IsInRole(RoleNames.Technician) ? "Atanan servis kayıtları" : null;
+    var isTechnician = User.IsInRole(RoleNames.Technician);
 }
 
 <section class="workspace-intro" aria-labelledby="workspace-title">
@@ -13,9 +13,10 @@
         {
             <p>Müşteri kayıtlarını ve servise getirilen cihazları yönetin.</p>
         }
-        else if (pendingModule is not null)
+        else if (isTechnician)
         {
-            <p><strong>@pendingModule</strong> ekranı henüz kullanıma açılmadı.</p>
+            <p>Size atanan servisleri görüntüleyin.</p>
+            <a asp-controller="ServiceOrders" asp-action="Index" class="btn btn-primary action-button mt-3">Servis kayıtları</a>
         }
         else
         {

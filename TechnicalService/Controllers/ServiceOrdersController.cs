@@ -47,4 +47,45 @@ public sealed class ServiceOrdersController(ServiceOrderService service) : Contr
         await service.PopulateAsync(input, ct);
         return View(input);
     }
+
+    [HttpGet]
+    public async Task<IActionResult> Details(int id, CancellationToken ct)
+    {
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (string.IsNullOrEmpty(userId))
+        {
+            return Forbid();
+        }
+
+        var unrestricted = User.IsInRole(RoleNames.Admin) || User.IsInRole(RoleNames.Advisor);
+        var detail = await service.GetDetailsAsync(id, unrestricted ? null : userId, ct);
+        return detail is null ? NotFound() : View(detail);
+    }
+
+    [HttpPost, ValidateAntiForgeryToken, Authorize(Roles = "Admin,Advisor")]
+    public async Task<IActionResult> AssignTechnician(int id, AssignTechnicianViewModel input, CancellationToken ct)
+    {
+        if (!ModelState.IsValid)
+        {
+            TempData["ErrorMessage"] = "Teknisyen seçin.";
+            return RedirectToAction(nameof(Details), new { id });
+        }
+
+        var result = await service.AssignTechnicianAsync(id, input.TechnicianId, ct);
+        if (result.IsNotFound)
+        {
+            return NotFound();
+        }
+
+        if (result.Succeeded)
+        {
+            TempData["SuccessMessage"] = "Teknisyen ataması kaydedildi.";
+        }
+        else
+        {
+            TempData["ErrorMessage"] = result.ErrorMessage;
+        }
+
+        return RedirectToAction(nameof(Details), new { id });
+    }
 }

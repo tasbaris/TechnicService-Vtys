@@ -986,3 +986,47 @@
 .record-deactivation p {
     margin-bottom: .5rem;
 }
+
+.service-list-table {
+    min-width: 48rem;
+}
+
+.service-list-table time {
+    white-space: nowrap;
+}
+
+.service-assignment {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: .75rem;
+    margin-top: .875rem;
+}
+
+.service-assignment .identity-field {
+    flex: 0 1 22rem;
+}
+
+.service-text {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+p.service-text {
+    margin-block: .625rem 1.25rem;
+}
+
+.service-status-cancelled {
+    background: #faedec;
+    color: #842d25;
+}
+
+.service-status-waiting {
+    background: #fff3db;
+    color: #694900;
+}
+
+.service-status-working {
+    background: #eaf1f5;
+    color: var(--accent);
+}
