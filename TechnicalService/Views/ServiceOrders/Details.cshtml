@@ -1,0 +1,112 @@
+@model TechnicalService.ViewModels.ServiceOrders.ServiceOrderDetailViewModel
+@using TechnicalService.Constants
+@using TechnicalService.ViewModels.Shared
+@{
+    ViewData["Title"] = Model.ServiceNumber;
+    var canAssign = User.IsInRole(RoleNames.Admin) || User.IsInRole(RoleNames.Advisor);
+    var timeZone = TimeZoneInfo.FindSystemTimeZoneById("Europe/Istanbul");
+}
+
+<a asp-action="Index" class="form-back"><span aria-hidden="true">←</span> Servis kayıtları</a>
+<header class="page-heading">
+    <div>
+        <h1 class="page-title">@Model.ServiceNumber</h1>
+        <p class="page-description"><partial name="_ServiceStatus" model="Model.Status" /> · <time datetime="@Model.OpenedAt.ToString("O")">@TimeZoneInfo.ConvertTimeFromUtc(Model.OpenedAt, timeZone).ToString("dd.MM.yyyy HH:mm")</time></p>
+    </div>
+</header>
+<dl class="record-facts">
+    <div>
+        <dt>Müşteri</dt>
+        <dd>
+            @if (canAssign)
+            {
+                <a asp-controller="Customers" asp-action="Details" asp-route-id="@Model.CustomerId">@Model.CustomerName</a>
+            }
+            else
+            {
+                @Model.CustomerName
+            }
+        </dd>
+    </div>
+    <div>
+        <dt>Cihaz</dt>
+        <dd>
+            @if (canAssign)
+            {
+                <a asp-controller="Devices" asp-action="Details" asp-route-id="@Model.DeviceId">@Model.DeviceName</a>
+            }
+            else
+            {
+                @Model.DeviceName
+            }
+            @if (!string.IsNullOrWhiteSpace(Model.SerialNumber))
+            {
+                <span class="person-email">Seri no: @Model.SerialNumber</span>
+            }
+        </dd>
+    </div>
+    <div><dt>Teknisyen</dt><dd>@(Model.TechnicianName ?? "Atanmadı")</dd></div>
+</dl>
+
+@if (canAssign && Model.IsAssignable)
+{
+    <section class="record-section" aria-labelledby="assign-title">
+        <h2 id="assign-title">Teknisyen atama</h2>
+        @if (Model.AvailableTechnicians.Count == 0)
+        {
+            <p class="page-description">Atama yapılabilecek aktif teknisyen bulunamadı.</p>
+        }
+        else
+        {
+            <form asp-action="AssignTechnician" asp-route-id="@Model.Id" method="post" class="service-assignment">
+                <div class="identity-field">
+                    <label for="technician-id" class="form-label">Teknisyen</label>
+                    <select id="technician-id" name="TechnicianId" class="form-select" required>
+                        <option value="">Teknisyen seçin</option>
+                        @foreach (var technician in Model.AvailableTechnicians)
+                        {
+                            <option value="@technician.Id" selected="@(Model.TechnicianId == technician.Id)">@technician.Name</option>
+                        }
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary action-button">Atamayı kaydet</button>
+            </form>
+        }
+    </section>
+}
+
+<section class="record-section" aria-labelledby="complaint-title">
+    <h2 id="complaint-title">Müşteri şikâyeti</h2>
+    <p class="service-text">@Model.Complaint</p>
+    @if (!string.IsNullOrWhiteSpace(Model.Diagnosis))
+    {
+        <h2>Arıza tespiti</h2>
+        <p class="service-text">@Model.Diagnosis</p>
+    }
+</section>
+
+<section class="record-section" aria-labelledby="operations-title">
+    <div class="page-heading"><h2 id="operations-title">Servis işlemleri</h2></div>
+    @if (Model.Operations.Count == 0)
+    {
+        <partial name="_EmptyList" model='new EmptyListViewModel("Henüz işlem kaydı yok")' />
+    }
+    else
+    {
+        <div class="table-responsive" tabindex="0" role="region" aria-label="Servis işlemleri">
+            <table class="table record-table">
+                <thead><tr><th scope="col">İşlem</th><th scope="col">Açıklama</th><th scope="col">Tarih</th></tr></thead>
+                <tbody>
+                @foreach (var operation in Model.Operations)
+                {
+                    <tr>
+                        <th scope="row">@operation.Name</th>
+                        <td class="service-text">@operation.Description</td>
+                        <td><time datetime="@operation.CreatedAt.ToString("O")">@TimeZoneInfo.ConvertTimeFromUtc(operation.CreatedAt, timeZone).ToString("dd.MM.yyyy HH:mm")</time></td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>

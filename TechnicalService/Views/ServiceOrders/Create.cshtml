@@ -1,0 +1,62 @@
+@model TechnicalService.ViewModels.ServiceOrders.CreateServiceOrderViewModel
+@{
+    ViewData["Title"] = "Servis aç";
+    var selectedDevice = Model.AvailableDevices.FirstOrDefault(device => device.Id == Model.DeviceId);
+}
+
+<div class="user-create">
+    @if (selectedDevice is not null)
+    {
+        <a asp-controller="Devices" asp-action="Details" asp-route-id="@selectedDevice.Id" class="form-back"><span aria-hidden="true">←</span> Cihaz detayına dön</a>
+    }
+    else
+    {
+        <a asp-controller="Devices" asp-action="Index" class="form-back"><span aria-hidden="true">←</span> Cihazlar</a>
+    }
+    <header class="identity-heading">
+        <h1 class="page-title">Servis aç</h1>
+        <p>Cihazı kontrol edin ve müşterinin bildirdiği şikâyeti kaydedin.</p>
+    </header>
+
+    @if (Model.AvailableDevices.Count == 0)
+    {
+        <div class="alert alert-warning" role="status">Servis açılabilecek aktif müşteri ve cihaz kaydı bulunamadı.</div>
+    }
+
+    <form asp-controller="ServiceOrders" asp-action="Create" method="post" class="identity-form">
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger identity-errors" role="alert" tabindex="-1"></div>
+        <div class="identity-field">
+            <label asp-for="DeviceId" class="form-label">Müşteri ve cihaz</label>
+            <select asp-for="DeviceId" class="form-select" aria-describedby="service-device-error" required>
+                <option value="">Cihaz seçin</option>
+                @foreach (var device in Model.AvailableDevices)
+                {
+                    <option value="@device.Id">@device.DisplayText</option>
+                }
+            </select>
+            <span asp-validation-for="DeviceId" id="service-device-error" class="field-message" aria-live="polite"></span>
+        </div>
+        <div class="identity-field">
+            <label asp-for="Complaint" class="form-label">Müşteri şikâyeti</label>
+            <textarea asp-for="Complaint" class="form-control" rows="5" maxlength="2000"
+                      aria-describedby="service-complaint-help service-complaint-error" required></textarea>
+            <p id="service-complaint-help" class="field-hint">En fazla 2.000 karakter.</p>
+            <span asp-validation-for="Complaint" id="service-complaint-error" class="field-message" aria-live="polite"></span>
+        </div>
+        <div class="identity-actions">
+            <button type="submit" class="btn btn-primary action-button" disabled="@(Model.AvailableDevices.Count == 0)">Servis kaydını oluştur</button>
+            @if (selectedDevice is not null)
+            {
+                <a asp-controller="Devices" asp-action="Details" asp-route-id="@selectedDevice.Id" class="btn btn-outline-secondary action-button">İptal</a>
+            }
+            else
+            {
+                <a asp-controller="Devices" asp-action="Index" class="btn btn-outline-secondary action-button">İptal</a>
+            }
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

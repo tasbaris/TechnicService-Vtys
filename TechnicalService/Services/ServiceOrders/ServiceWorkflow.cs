@@ -27,12 +27,12 @@ public sealed partial class ServiceOrderService
     {
         var order = await db.ServiceOrders.AsNoTracking().Include(s => s.Device).ThenInclude(d => d.Customer)
             .Include(s => s.ServiceOperations).ThenInclude(o => o.OperationType)
-            .Include(s => s.PartUsages).Include(s => s.StatusHistories).SingleOrDefaultAsync(s => s.Id == id, ct);
+            .Include(s => s.Technician).Include(s => s.PartUsages).Include(s => s.StatusHistories).SingleOrDefaultAsync(s => s.Id == id, ct);
         if (order is null || !Accessible(order, user)) return null;
         var canEdit = Open(order);
         var model = new ServiceOrderDetailViewModel
         {
-            Id = id, ServiceNumber = order.ServiceNumber, CustomerName = order.Device.Customer.FirstName + " " + order.Device.Customer.LastName,
+            Id = id, CustomerId = order.Device.CustomerId, DeviceId = order.DeviceId, SerialNumber = order.Device.SerialNumber, TechnicianName = order.Technician == null ? null : order.Technician.FirstName + " " + order.Technician.LastName, ServiceNumber = order.ServiceNumber, CustomerName = order.Device.Customer.FirstName + " " + order.Device.Customer.LastName,
             DeviceName = order.Device.Brand + " " + order.Device.Model, Complaint = order.Complaint, Diagnosis = order.Diagnosis,
             TechnicianId = order.TechnicianId, Status = order.Status, OpenedAt = order.OpenedAt, CanAssign = canEdit && Manager(user),
             DiagnosisForm = new() { Diagnosis = order.Diagnosis ?? "" },

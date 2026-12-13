@@ -1,3 +1,5 @@
+using TechnicalService.Constants;
+using TechnicalService.Models.Identity;
 using Microsoft.EntityFrameworkCore;
 using TechnicalService.Data;
 using TechnicalService.Models.Entities;
@@ -70,4 +72,5 @@ public sealed partial class ServiceOrderService(ApplicationDbContext db)
                 s.Device.Brand + " " + s.Device.Model, s.Technician == null ? null : s.Technician.FirstName + " " + s.Technician.LastName, s.Status, s.OpenedAt)).ToListAsync(ct);
         return new ServiceOrderListViewModel { Filter = filter, TotalCount = count, Items = items };
     }
+
 }

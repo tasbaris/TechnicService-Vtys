@@ -29,6 +29,12 @@ public sealed record StatusHistoryItem(ServiceStatus? PreviousStatus, ServiceSta
 public sealed class ServiceOrderDetailViewModel
 {
     public int Id { get; set; }
+    public int CustomerId { get; set; }
+    public int DeviceId { get; set; }
+    public string? SerialNumber { get; set; }
+    public string? TechnicianName { get; set; }
+    public bool IsAssignable => CanAssign;
+    public IReadOnlyList<TechnicianOption> AvailableTechnicians => Technicians;
     public string ServiceNumber { get; set; } = "";
     public string CustomerName { get; set; } = "";
     public string DeviceName { get; set; } = "";

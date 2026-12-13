@@ -1,0 +1,13 @@
+@model TechnicalService.Models.Enums.ServiceStatus
+@using TechnicalService.Constants
+@using TechnicalService.Models.Enums
+@{
+    var variant = Model switch {
+        ServiceStatus.Completed or ServiceStatus.Delivered => "account-status-active",
+        ServiceStatus.Cancelled => "service-status-cancelled",
+        ServiceStatus.WaitingForPart => "service-status-waiting",
+        ServiceStatus.Inspecting or ServiceStatus.Repairing => "service-status-working",
+        _ => ""
+    };
+}
+<span class="account-status @variant">@ServiceStatusNames.GetDisplayName(Model)</span>

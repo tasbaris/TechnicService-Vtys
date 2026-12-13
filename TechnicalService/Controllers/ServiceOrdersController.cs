@@ -86,7 +86,7 @@ public sealed class ServiceOrdersController(ServiceOrderService service) : Contr
                 TempData["SuccessMessage"] = "Servis güncellendi.";
                 return RedirectToAction(nameof(Details), new { id });
             }
-            ModelState.AddModelError(result.FieldName is null ? "" : prefix + "." + result.FieldName, result.ErrorMessage!);
+            ModelState.AddModelError(result.FieldName is null ? "" : (prefix.Length == 0 ? "" : prefix + ".") + result.FieldName, result.ErrorMessage!);
         }
         if (input is AssignTechnicianInput assignment) model.Assignment = assignment;
         if (input is DiagnosisInput diagnosis) model.DiagnosisForm = diagnosis;
@@ -94,4 +94,7 @@ public sealed class ServiceOrdersController(ServiceOrderService service) : Contr
         if (input is ChangeStatusInput transition) model.Transition = transition;
         return View("Details", model);
     }
+    [HttpPost, ValidateAntiForgeryToken, Authorize(Roles = "Admin,Advisor")]
+    public Task<IActionResult> AssignTechnician(int id, AssignTechnicianInput input, CancellationToken ct) =>
+        HandleAsync(id, input, "", () => service.AssignAsync(id, input, User, ct), ct);
 }

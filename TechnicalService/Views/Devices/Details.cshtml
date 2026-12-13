@@ -11,6 +11,10 @@
         <p class="page-description">@Model.DeviceType <partial name="_RecordStatus" model="Model.IsActive" /></p>
     </div>
     <div class="record-actions">
+        @if (Model.IsActive && Model.CustomerIsActive)
+        {
+            <a asp-controller="ServiceOrders" asp-action="Create" asp-route-deviceId="@Model.Id" class="btn btn-primary action-button">+ Servis aç</a>
+        }
         <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-primary">Düzenle</a>
         <partial name="_RecordActivation" model="(Model.Id, Model.IsActive, deviceName)" />
     </div>
@@ -35,7 +39,7 @@
                 @foreach (var order in Model.ServiceOrders)
                 {
                     <tr>
-                        <th scope="row">@order.ServiceNumber</th>
+                        <th scope="row"><a asp-controller="ServiceOrders" asp-action="Details" asp-route-id="@order.Id">@order.ServiceNumber</a></th>
                         <td>@order.Complaint</td>
                         <td>@order.StatusDisplayName</td>
                         <td><time datetime="@order.OpenedAt.ToString("O")">@order.OpenedAt.ToString("dd.MM.yyyy")</time></td>
