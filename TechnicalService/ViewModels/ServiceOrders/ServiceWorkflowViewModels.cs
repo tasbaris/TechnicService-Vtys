@@ -1,0 +1,53 @@
+using System.ComponentModel.DataAnnotations;
+using TechnicalService.Models.Enums;
+namespace TechnicalService.ViewModels.ServiceOrders;
+
+public sealed class AssignTechnicianInput
+{
+    [Required] public string TechnicianId { get; set; } = "";
+}
+public sealed class DiagnosisInput
+{
+    [Required, StringLength(4000)] public string Diagnosis { get; set; } = "";
+}
+public sealed class AddOperationInput
+{
+    [Range(1, int.MaxValue)] public int OperationTypeId { get; set; }
+    [Required, StringLength(1000)] public string Description { get; set; } = "";
+    [Range(typeof(decimal), "0", "9999999999.99")]
+    public decimal? AppliedLaborPrice { get; set; }
+}
+public sealed class ChangeStatusInput
+{
+    [EnumDataType(typeof(ServiceStatus))] public ServiceStatus Status { get; set; }
+    [StringLength(1000)] public string? Note { get; set; }
+}
+public sealed record TechnicianOption(string Id, string Name);
+public sealed record OperationOption(int Id, string Name, decimal DefaultLaborPrice);
+public sealed record LaborItem(string Name, string Description, decimal Price, DateTime CreatedAt);
+public sealed record StatusHistoryItem(ServiceStatus? PreviousStatus, ServiceStatus NewStatus, string ChangedByUserId, DateTime ChangedAt, string? Note);
+public sealed class ServiceOrderDetailViewModel
+{
+    public int Id { get; set; }
+    public string ServiceNumber { get; set; } = "";
+    public string CustomerName { get; set; } = "";
+    public string DeviceName { get; set; } = "";
+    public string Complaint { get; set; } = "";
+    public string? Diagnosis { get; set; }
+    public string? TechnicianId { get; set; }
+    public ServiceStatus Status { get; set; }
+    public DateTime OpenedAt { get; set; }
+    public bool CanAssign { get; set; }
+    public IReadOnlyList<TechnicianOption> Technicians { get; set; } = [];
+    public IReadOnlyList<OperationOption> OperationTypes { get; set; } = [];
+    public IReadOnlyList<LaborItem> Operations { get; set; } = [];
+    public IReadOnlyList<StatusHistoryItem> History { get; set; } = [];
+    public IReadOnlyList<ServiceStatus> AllowedStatuses { get; set; } = [];
+    public decimal LaborTotal { get; set; }
+    public decimal PartsTotal { get; set; }
+    public decimal Total => LaborTotal + PartsTotal;
+    public AssignTechnicianInput Assignment { get; set; } = new();
+    public DiagnosisInput DiagnosisForm { get; set; } = new();
+    public AddOperationInput Operation { get; set; } = new();
+    public ChangeStatusInput Transition { get; set; } = new();
+}

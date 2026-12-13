@@ -6,7 +6,7 @@ using TechnicalService.Services.Common;
 using TechnicalService.ViewModels.ServiceOrders;
 namespace TechnicalService.Services.ServiceOrders;
 
-public sealed class ServiceOrderService(ApplicationDbContext db)
+public sealed partial class ServiceOrderService(ApplicationDbContext db)
 {
     public async Task PopulateAsync(CreateServiceOrderViewModel model, CancellationToken ct = default)
     {

@@ -47,4 +47,51 @@ public sealed class ServiceOrdersController(ServiceOrderService service) : Contr
         await service.PopulateAsync(input, ct);
         return View(input);
     }
+
+    [HttpGet]
+    public async Task<IActionResult> Details(int id, CancellationToken ct)
+    {
+        var model = await service.DetailAsync(id, User, ct);
+        return model is null ? NotFound() : View(model);
+    }
+
+    [HttpPost, ValidateAntiForgeryToken, Authorize(Roles = "Admin,Advisor")]
+    public Task<IActionResult> Assign(int id, [Bind(Prefix = "Assignment")] AssignTechnicianInput input, CancellationToken ct) =>
+        HandleAsync(id, input, "Assignment", () => service.AssignAsync(id, input, User, ct), ct);
+
+    [HttpPost, ValidateAntiForgeryToken]
+    public Task<IActionResult> Diagnose(int id, [Bind(Prefix = "DiagnosisForm")] DiagnosisInput input, CancellationToken ct) =>
+        HandleAsync(id, input, "DiagnosisForm", () => service.DiagnoseAsync(id, input, User, ct), ct);
+
+    [HttpPost, ValidateAntiForgeryToken]
+    public Task<IActionResult> AddOperation(int id, [Bind(Prefix = "Operation")] AddOperationInput input, CancellationToken ct) =>
+        HandleAsync(id, input, "Operation", () => service.AddOperationAsync(id, input, User, ct), ct);
+
+    [HttpPost, ValidateAntiForgeryToken]
+    public Task<IActionResult> ChangeStatus(int id, [Bind(Prefix = "Transition")] ChangeStatusInput input, CancellationToken ct) =>
+        HandleAsync(id, input, "Transition", () => service.ChangeStatusAsync(id, input, User, ct), ct);
+
+    private async Task<IActionResult> HandleAsync(int id, object input, string prefix,
+        Func<Task<TechnicalService.Services.Common.ServiceResult>> action, CancellationToken ct)
+    {
+        // Check record access even for invalid input, before returning any detail metadata.
+        var model = await service.DetailAsync(id, User, ct);
+        if (model is null) return NotFound();
+        if (ModelState.IsValid)
+        {
+            var result = await action();
+            if (result.IsNotFound) return NotFound();
+            if (result.Succeeded)
+            {
+                TempData["SuccessMessage"] = "Servis güncellendi.";
+                return RedirectToAction(nameof(Details), new { id });
+            }
+            ModelState.AddModelError(result.FieldName is null ? "" : prefix + "." + result.FieldName, result.ErrorMessage!);
+        }
+        if (input is AssignTechnicianInput assignment) model.Assignment = assignment;
+        if (input is DiagnosisInput diagnosis) model.DiagnosisForm = diagnosis;
+        if (input is AddOperationInput operation) model.Operation = operation;
+        if (input is ChangeStatusInput transition) model.Transition = transition;
+        return View("Details", model);
+    }
 }
