@@ -1,0 +1,57 @@
+@model TechnicalService.ViewModels.SpareParts.SparePartInput
+@{
+    var partId = ViewData["PartId"] as int?;
+    ViewData["Title"] = partId.HasValue ? "Parçayı düzenle" : "Yeni parça";
+}
+<div class="user-create">
+    <a class="form-back" asp-action="@(partId.HasValue ? "Details" : "Index")" asp-route-id="@partId">
+        <span aria-hidden="true">←</span> Parça ve stok
+    </a>
+    <header class="identity-heading">
+        <h1 class="page-title">@ViewData["Title"]</h1>
+        <p>Parça bilgilerini, güncel birim fiyatı ve kritik stok eşiğini kaydedin.</p>
+    </header>
+    <form asp-action="@(partId.HasValue ? "Edit" : "Create")" asp-route-id="@partId" method="post" class="identity-form">
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger identity-errors" role="alert" tabindex="-1"></div>
+        <div class="identity-fields">
+            <div class="identity-field">
+                <label asp-for="PartCode" class="form-label">Parça kodu</label>
+                <input asp-for="PartCode" class="form-control" maxlength="50" aria-describedby="part-code-error" required />
+                <span asp-validation-for="PartCode" id="part-code-error" class="field-message" aria-live="polite"></span>
+            </div>
+            <div class="identity-field">
+                <label asp-for="Name" class="form-label">Parça adı</label>
+                <input asp-for="Name" class="form-control" maxlength="200" aria-describedby="part-name-error" required />
+                <span asp-validation-for="Name" id="part-name-error" class="field-message" aria-live="polite"></span>
+            </div>
+            <div class="identity-field">
+                <label asp-for="UnitPrice" class="form-label">Birim fiyat (₺)</label>
+                <input asp-for="UnitPrice" type="number" min="0" max="9999999999.99" step="0.01"
+                       class="form-control" aria-describedby="unit-price-error" required />
+                <span asp-validation-for="UnitPrice" id="unit-price-error" class="field-message" aria-live="polite"></span>
+            </div>
+            <div class="identity-field">
+                <label asp-for="CriticalStockThreshold" class="form-label">Kritik stok eşiği (adet)</label>
+                <input asp-for="CriticalStockThreshold" type="number" min="0" step="1"
+                       class="form-control" aria-describedby="threshold-help threshold-error" required />
+                <p id="threshold-help" class="field-hint">Stok bu değere eşit veya daha düşükse kritik olarak işaretlenir.</p>
+                <span asp-validation-for="CriticalStockThreshold" id="threshold-error" class="field-message" aria-live="polite"></span>
+            </div>
+        </div>
+        @if (partId.HasValue)
+        {
+            <div class="form-check">
+                <input asp-for="IsActive" class="form-check-input" />
+                <label asp-for="IsActive" class="form-check-label">Aktif parça</label>
+            </div>
+        }
+        <p class="field-hint">Stok miktarını parça detayındaki stok girişi formundan artırabilirsiniz.</p>
+        <div class="identity-actions">
+            <button type="submit" class="btn btn-primary action-button">@(partId.HasValue ? "Değişiklikleri kaydet" : "Parçayı oluştur")</button>
+            <a asp-action="@(partId.HasValue ? "Details" : "Index")" asp-route-id="@partId" class="btn btn-outline-secondary">İptal</a>
+        </div>
+    </form>
+</div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -76,6 +76,7 @@ builder.Services.AddScoped<IUserManagementService, UserManagementService>();
 builder.Services.AddScoped<ICustomerService, CustomerService>();
 builder.Services.AddScoped<IDeviceService, DeviceService>();
 builder.Services.AddScoped<TechnicalService.Services.ServiceOrders.ServiceOrderService>();
+builder.Services.AddScoped<TechnicalService.Services.SpareParts.SparePartService>();
 builder.Services.AddControllersWithViews();
 
 var app = builder.Build();

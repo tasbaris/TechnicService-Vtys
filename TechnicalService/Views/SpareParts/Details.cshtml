@@ -1,0 +1,90 @@
+@model TechnicalService.ViewModels.SpareParts.SparePartDetailViewModel
+@using TechnicalService.Models.Enums
+@using TechnicalService.ViewModels.Shared
+@{
+    ViewData["Title"] = Model.Part.Name;
+    var currency = System.Globalization.CultureInfo.GetCultureInfo("tr-TR");
+    var timeZone = TimeZoneInfo.FindSystemTimeZoneById("Europe/Istanbul");
+}
+<a asp-action="Index" class="form-back"><span aria-hidden="true">←</span> Parça ve stok</a>
+<header class="page-heading">
+    <div>
+        <h1 class="page-title">@Model.Part.Name</h1>
+        <p class="page-description">@Model.Part.PartCode · <partial name="_RecordStatus" model="Model.Part.IsActive" /></p>
+    </div>
+    <a asp-action="Edit" asp-route-id="@Model.Part.Id" class="btn btn-outline-primary action-button">Düzenle</a>
+</header>
+<dl class="record-facts">
+    <div>
+        <dt>Mevcut stok</dt>
+        <dd class="inventory-stock"><strong>@Model.Part.StockQuantity adet</strong>
+            @if (Model.Part.IsCritical)
+            {
+                <span class="account-status service-status-waiting">Kritik stok</span>
+            }
+        </dd>
+    </div>
+    <div><dt>Kritik stok eşiği</dt><dd>@Model.Part.CriticalStockThreshold adet</dd></div>
+    <div><dt>Birim fiyat</dt><dd>@Model.Part.UnitPrice.ToString("C2", currency)</dd></div>
+</dl>
+
+<section class="record-section" aria-labelledby="stock-entry-title">
+    <h2 id="stock-entry-title">Stok girişi</h2>
+    @if (Model.Part.IsActive)
+    {
+        <form asp-action="StockIn" asp-route-id="@Model.Part.Id" method="post" class="identity-form service-work-form">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger identity-errors" role="alert" tabindex="-1"></div>
+            <div class="identity-field">
+                <label asp-for="Entry.Quantity" class="form-label">Giriş miktarı (adet)</label>
+                <input asp-for="Entry.Quantity" type="number" min="1" step="1" class="form-control"
+                       aria-describedby="stock-quantity-error" required />
+                <span asp-validation-for="Entry.Quantity" id="stock-quantity-error" class="field-message" aria-live="polite"></span>
+            </div>
+            <div class="identity-field">
+                <label asp-for="Entry.Note" class="form-label">Not (isteğe bağlı)</label>
+                <textarea asp-for="Entry.Note" class="form-control" rows="3" maxlength="500" aria-describedby="stock-note-error"></textarea>
+                <span asp-validation-for="Entry.Note" id="stock-note-error" class="field-message" aria-live="polite"></span>
+            </div>
+            <div>
+                <button type="submit" class="btn btn-primary action-button">Stok girişini kaydet</button>
+            </div>
+        </form>
+    }
+    else
+    {
+        <p class="page-description">Pasif parçaya stok girişi yapılamaz.</p>
+        <div asp-validation-summary="All" class="alert alert-danger identity-errors" role="alert" tabindex="-1"></div>
+    }
+</section>
+
+<section class="record-section" aria-labelledby="movements-title">
+    <div class="page-heading"><h2 id="movements-title">Stok hareketleri</h2></div>
+    @if (Model.Movements.Count == 0)
+    {
+        <partial name="_EmptyList" model='new EmptyListViewModel("Henüz stok hareketi yok.")' />
+    }
+    else
+    {
+        <div class="table-responsive" tabindex="0" role="region" aria-label="Stok hareketleri tablosu">
+            <table class="table record-table inventory-table">
+                <thead><tr><th scope="col">Tarih</th><th scope="col">Hareket</th><th scope="col" class="text-end">Miktar</th><th scope="col">İşlemi yapan</th><th scope="col">Not</th></tr></thead>
+                <tbody>
+                @foreach (var movement in Model.Movements)
+                {
+                    <tr>
+                        <td><time datetime="@movement.CreatedAt.ToString("O")">@TimeZoneInfo.ConvertTimeFromUtc(movement.CreatedAt, timeZone).ToString("dd.MM.yyyy HH:mm")</time></td>
+                        <th scope="row">@(movement.MovementType == StockMovementType.StockIn ? "Stok girişi" : "Parça kullanımı")</th>
+                        <td class="text-end @(movement.QuantityChange > 0 ? "inventory-positive" : "inventory-negative")">@(movement.QuantityChange.ToString("+0;-0;0"))</td>
+                        <td>@movement.PerformedByName</td>
+                        <td class="service-text">@(movement.Note ?? "—")</td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

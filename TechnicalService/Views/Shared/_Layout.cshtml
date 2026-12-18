@@ -82,6 +82,7 @@
                     }
                     @if (canManageUsers)
                     {
+                        <li><a asp-controller="SpareParts" asp-action="Index" aria-current="@(controller == "SpareParts" ? (action == "Index" ? "page" : "location") : null)">Parça ve stok</a></li>
                         <li>
                             <a asp-controller="Users" asp-action="Index" aria-current="@(onUsers ? (action == "Index" ? "page" : "location") : null)">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">

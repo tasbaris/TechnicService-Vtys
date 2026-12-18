@@ -1,0 +1,65 @@
+@model IReadOnlyList<TechnicalService.ViewModels.SpareParts.SparePartListItem>
+@using TechnicalService.ViewModels.Shared
+@{
+    ViewData["Title"] = "Parça ve stok";
+    var currency = System.Globalization.CultureInfo.GetCultureInfo("tr-TR");
+    var criticalCount = Model.Count(part => part.IsCritical);
+}
+<header class="page-heading">
+    <div>
+        <h1 class="page-title">Parça ve stok</h1>
+        <p class="page-description">Yedek parçalar, birim fiyatlar ve stok durumu.</p>
+    </div>
+    <a asp-action="Create" class="btn btn-primary action-button">+ Yeni parça</a>
+</header>
+
+@if (Model.Count == 0)
+{
+    <partial name="_EmptyList" model='new EmptyListViewModel("Henüz parça kaydı yok.", "İlk parçayı oluşturabilirsiniz.")' />
+}
+else
+{
+    <section class="directory" aria-label="Yedek parça listesi">
+        <div class="directory-summary">
+            <h2>Parçalar <span>@Model.Count</span></h2>
+            <p>@criticalCount kritik stokta</p>
+        </div>
+        <div class="table-responsive" tabindex="0" role="region" aria-label="Parça ve stok tablosu">
+            <table class="table record-table inventory-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Parça</th>
+                        <th scope="col" class="text-end">Birim fiyat</th>
+                        <th scope="col" class="text-end">Stok</th>
+                        <th scope="col" class="text-end">Kritik eşik</th>
+                        <th scope="col">Durum</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var part in Model)
+                {
+                    <tr>
+                        <th scope="row">
+                            <a asp-action="Details" asp-route-id="@part.Id">@part.Name</a>
+                            <span class="person-email">@part.PartCode</span>
+                        </th>
+                        <td class="text-end labor-price">@part.UnitPrice.ToString("C2", currency)</td>
+                        <td class="text-end">@part.StockQuantity</td>
+                        <td class="text-end">@part.CriticalStockThreshold</td>
+                        <td>
+                            @if (part.IsCritical)
+                            {
+                                <span class="account-status service-status-waiting">Kritik stok</span>
+                            }
+                            else
+                            {
+                                <partial name="_RecordStatus" model="part.IsActive" />
+                            }
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </section>
+}

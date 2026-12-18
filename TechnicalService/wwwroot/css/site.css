@@ -1064,3 +1064,84 @@ p.service-text {
     white-space: nowrap;
     font-variant-numeric: tabular-nums;
 }
+
+
+.service-history {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-block: 1px solid var(--line);
+}
+
+.service-history-entry {
+    display: grid;
+    grid-template-columns: minmax(10rem, 13rem) minmax(0, 1fr);
+    gap: 1rem 1.5rem;
+    padding: 1rem .75rem;
+}
+
+.service-history-entry + .service-history-entry {
+    border-top: 1px solid var(--line);
+}
+
+.service-history-meta {
+    display: grid;
+    align-content: start;
+    gap: .3rem;
+    color: var(--muted-text);
+    font-size: .875rem;
+}
+
+.service-history-meta time {
+    font-variant-numeric: tabular-nums;
+}
+
+.service-history-transition {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+
+.service-history-content .service-text {
+    margin: .5rem 0 0;
+}
+
+@media (max-width: 575.98px) {
+    .service-history-entry {
+        grid-template-columns: minmax(0, 1fr);
+        gap: .5rem;
+    }
+}
+
+.inventory-table {
+    min-width: 42rem;
+}
+
+.inventory-table time {
+    white-space: nowrap;
+}
+
+.inventory-stock {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem;
+}
+
+.inventory-stock strong {
+    color: var(--accent);
+    font-size: 1.25rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.inventory-positive {
+    color: #21634a !important;
+    font-weight: 600;
+}
+
+.inventory-negative {
+    color: #842d25 !important;
+    font-weight: 600;
+}
