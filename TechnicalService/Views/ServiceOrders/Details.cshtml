@@ -83,6 +83,47 @@
     </section>
 }
 
+<section class="record-section" aria-labelledby="status-title">
+    <h2 id="status-title">Servis durumu</h2>
+    @if (Model.AllowedStatuses.Count > 0)
+    {
+        <form asp-action="ChangeStatus" asp-route-id="@Model.Id" method="post"
+              class="identity-form service-work-form" data-service-status-form data-cancel-status="@ServiceStatus.Cancelled">
+            <div class="identity-field">
+                <label asp-for="Transition.Status" class="form-label">Yeni durum</label>
+                <select asp-for="Transition.Status" class="form-select" data-service-status aria-describedby="transition-status-error" required>
+                    <option value="">Durum seçin</option>
+                    @foreach (var status in Model.AllowedStatuses)
+                    {
+                        <option value="@status">@ServiceStatusNames.GetDisplayName(status)</option>
+                    }
+                </select>
+                <span asp-validation-for="Transition.Status" id="transition-status-error" class="field-message" aria-live="polite"></span>
+            </div>
+            <div class="identity-field">
+                <label asp-for="Transition.Note" class="form-label">Not / iptal gerekçesi</label>
+                <textarea asp-for="Transition.Note" rows="3" maxlength="1000" class="form-control"
+                          data-service-status-note aria-describedby="transition-note-help transition-note-error"></textarea>
+                <p id="transition-note-help" class="field-hint">İptal işlemi için gerekçe zorunludur. Diğer durum geçişlerinde not isteğe bağlıdır.</p>
+                <span asp-validation-for="Transition.Note" id="transition-note-error" class="field-message" aria-live="polite"></span>
+            </div>
+            <div>
+                <button type="submit" class="btn btn-primary action-button" data-service-status-submit>Durum değişikliğini onayla</button>
+            </div>
+        </form>
+    }
+    else
+    {
+        <p class="page-description">@(canEdit ? "Şu anda uygulanabilecek bir durum değişikliği bulunmuyor." : "Bu servis kaydı kapalı.")</p>
+        @if (canEdit)
+        {
+            <span asp-validation-for="Transition.Status" class="field-message"></span>
+            <span asp-validation-for="Transition.Note" class="field-message"></span>
+        }
+    }
+</section>
+
+
 <section class="record-section" aria-labelledby="complaint-title">
     <h2 id="complaint-title">Müşteri şikâyeti</h2>
     <p class="service-text">@Model.Complaint</p>
@@ -185,6 +226,43 @@
         </div>
     }
 </section>
+
+<section class="record-section" aria-labelledby="history-title">
+    <div class="page-heading"><h2 id="history-title">Durum geçmişi</h2></div>
+    @if (Model.History.Count == 0)
+    {
+        <partial name="_EmptyList" model='new EmptyListViewModel("Henüz durum geçmişi yok")' />
+    }
+    else
+    {
+        <ol class="service-history">
+            @foreach (var entry in Model.History)
+            {
+                <li class="service-history-entry">
+                    <div class="service-history-meta">
+                        <time datetime="@entry.ChangedAt.ToString("O")">@TimeZoneInfo.ConvertTimeFromUtc(entry.ChangedAt, timeZone).ToString("dd.MM.yyyy HH:mm")</time>
+                        <span>@(string.IsNullOrWhiteSpace(entry.ChangedByName) ? "Kullanıcı adı mevcut değil" : entry.ChangedByName)</span>
+                    </div>
+                    <div class="service-history-content">
+                        <div class="service-history-transition">
+                            @if (entry.PreviousStatus.HasValue)
+                            {
+                                <partial name="_ServiceStatus" model="entry.PreviousStatus.Value" />
+                                <span aria-hidden="true">→</span><span class="visually-hidden">durumundan</span>
+                            }
+                            <partial name="_ServiceStatus" model="entry.NewStatus" />
+                        </div>
+                        @if (!string.IsNullOrWhiteSpace(entry.Note))
+                        {
+                            <p class="service-text">@entry.Note</p>
+                        }
+                    </div>
+                </li>
+            }
+        </ol>
+    }
+</section>
+
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />

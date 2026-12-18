@@ -19,13 +19,16 @@ public sealed class AddOperationInput
 }
 public sealed class ChangeStatusInput
 {
-    [EnumDataType(typeof(ServiceStatus))] public ServiceStatus Status { get; set; }
-    [StringLength(1000)] public string? Note { get; set; }
+    [EnumDataType(typeof(ServiceStatus), ErrorMessage = "Geçerli bir durum seçin.")] public ServiceStatus Status { get; set; }
+    [StringLength(1000, ErrorMessage = "Not en fazla 1000 karakter olabilir.")] public string? Note { get; set; }
 }
 public sealed record TechnicianOption(string Id, string Name);
 public sealed record OperationOption(int Id, string Name, decimal DefaultLaborPrice);
 public sealed record LaborItem(string Name, string Description, decimal Price, DateTime CreatedAt);
-public sealed record StatusHistoryItem(ServiceStatus? PreviousStatus, ServiceStatus NewStatus, string ChangedByUserId, DateTime ChangedAt, string? Note);
+public sealed record StatusHistoryItem(ServiceStatus? PreviousStatus, ServiceStatus NewStatus, string ChangedByUserId, DateTime ChangedAt, string? Note)
+{
+    public string? ChangedByName { get; init; }
+}
 public sealed class ServiceOrderDetailViewModel
 {
     public int Id { get; set; }

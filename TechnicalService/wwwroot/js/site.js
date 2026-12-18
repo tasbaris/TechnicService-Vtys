@@ -15,3 +15,49 @@ document.querySelectorAll("[data-password-toggle]").forEach(button => {
 
 const serverError = document.querySelector(".identity-errors.validation-summary-errors, .identity-form .input-validation-error");
 serverError?.focus();
+
+
+const statusForm = document.querySelector("[data-service-status-form]");
+if (statusForm) {
+    const status = statusForm.querySelector("[data-service-status]");
+    const note = statusForm.querySelector("[data-service-status-note]");
+    const submit = statusForm.querySelector("[data-service-status-submit]");
+    const isCancellation = () => status.value === statusForm.dataset.cancelStatus;
+
+    const updateStatusAction = () => {
+        const cancelling = isCancellation();
+        note.required = cancelling;
+        submit.classList.toggle("btn-primary", !cancelling);
+        submit.classList.toggle("btn-outline-danger", cancelling);
+        submit.textContent = cancelling ? "İptali onayla" : "Durum değişikliğini onayla";
+    };
+
+    status.addEventListener("change", updateStatusAction);
+    updateStatusAction();
+
+    statusForm.addEventListener("submit", event => {
+        if (!statusForm.checkValidity()) {
+            event.preventDefault();
+            statusForm.reportValidity();
+            return;
+        }
+
+        if (isCancellation() && !note.value.trim()) {
+            event.preventDefault();
+            note.setCustomValidity("İptal gerekçesi girin.");
+            note.reportValidity();
+            return;
+        }
+
+        const message = isCancellation()
+            ? "Bu servis kaydını iptal etmek istediğinizden emin misiniz?"
+            : "Servis durumunu " + status.selectedOptions[0].textContent.trim() + " olarak değiştirmek istiyor musunuz?";
+
+        if (!window.confirm(message)) {
+            event.preventDefault();
+        }
+    });
+
+    note.addEventListener("input", () => note.setCustomValidity(""));
+    status.addEventListener("change", () => note.setCustomValidity(""));
+}

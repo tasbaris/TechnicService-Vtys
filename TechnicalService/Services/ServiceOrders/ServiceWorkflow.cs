@@ -27,7 +27,7 @@ public sealed partial class ServiceOrderService
     {
         var order = await db.ServiceOrders.AsNoTracking().Include(s => s.Device).ThenInclude(d => d.Customer)
             .Include(s => s.ServiceOperations).ThenInclude(o => o.OperationType)
-            .Include(s => s.Technician).Include(s => s.PartUsages).Include(s => s.StatusHistories).SingleOrDefaultAsync(s => s.Id == id, ct);
+            .Include(s => s.Technician).Include(s => s.PartUsages).Include(s => s.StatusHistories).ThenInclude(h => h.ChangedByUser).SingleOrDefaultAsync(s => s.Id == id, ct);
         if (order is null || !Accessible(order, user)) return null;
         var canEdit = Open(order);
         var model = new ServiceOrderDetailViewModel
@@ -38,7 +38,10 @@ public sealed partial class ServiceOrderService
             Assignment = new() { TechnicianId = order.TechnicianId ?? "" },
             DiagnosisForm = new() { Diagnosis = order.Diagnosis ?? "" },
             Operations = order.ServiceOperations.OrderBy(o => o.CreatedAt).ThenBy(o => o.Id).Select(o => new LaborItem(o.OperationType.Name, o.Description, o.AppliedLaborPrice, o.CreatedAt)).ToList(),
-            History = order.StatusHistories.OrderBy(h => h.ChangedAt).ThenBy(h => h.Id).Select(h => new StatusHistoryItem(h.PreviousStatus, h.NewStatus, h.ChangedByUserId, h.ChangedAt, h.Note)).ToList(),
+            History = order.StatusHistories.OrderBy(h => h.ChangedAt).ThenBy(h => h.Id).Select(h => new StatusHistoryItem(h.PreviousStatus, h.NewStatus, h.ChangedByUserId, h.ChangedAt, h.Note)
+            {
+                ChangedByName = (h.ChangedByUser.FirstName + " " + h.ChangedByUser.LastName).Trim()
+            }).ToList(),
             LaborTotal = order.ServiceOperations.Sum(o => o.AppliedLaborPrice), PartsTotal = order.PartUsages.Sum(p => p.Quantity * p.UnitPriceAtUsage)
         };
         if (canEdit)
