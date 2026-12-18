@@ -35,6 +35,7 @@ public sealed partial class ServiceOrderService
             Id = id, CustomerId = order.Device.CustomerId, DeviceId = order.DeviceId, SerialNumber = order.Device.SerialNumber, TechnicianName = order.Technician == null ? null : order.Technician.FirstName + " " + order.Technician.LastName, ServiceNumber = order.ServiceNumber, CustomerName = order.Device.Customer.FirstName + " " + order.Device.Customer.LastName,
             DeviceName = order.Device.Brand + " " + order.Device.Model, Complaint = order.Complaint, Diagnosis = order.Diagnosis,
             TechnicianId = order.TechnicianId, Status = order.Status, OpenedAt = order.OpenedAt, CanAssign = canEdit && Manager(user),
+            Assignment = new() { TechnicianId = order.TechnicianId ?? "" },
             DiagnosisForm = new() { Diagnosis = order.Diagnosis ?? "" },
             Operations = order.ServiceOperations.OrderBy(o => o.CreatedAt).ThenBy(o => o.Id).Select(o => new LaborItem(o.OperationType.Name, o.Description, o.AppliedLaborPrice, o.CreatedAt)).ToList(),
             History = order.StatusHistories.OrderBy(h => h.ChangedAt).ThenBy(h => h.Id).Select(h => new StatusHistoryItem(h.PreviousStatus, h.NewStatus, h.ChangedByUserId, h.ChangedAt, h.Note)).ToList(),

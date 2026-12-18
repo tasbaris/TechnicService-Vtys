@@ -13,6 +13,5 @@ document.querySelectorAll("[data-password-toggle]").forEach(button => {
     });
 });
 
-const failedForm = document.querySelector(".identity-form");
-const serverError = failedForm?.querySelector(".validation-summary-errors, .input-validation-error");
+const serverError = document.querySelector(".identity-errors.validation-summary-errors, .identity-form .input-validation-error");
 serverError?.focus();

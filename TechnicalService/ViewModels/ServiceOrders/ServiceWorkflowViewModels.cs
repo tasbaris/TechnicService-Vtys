@@ -4,17 +4,17 @@ namespace TechnicalService.ViewModels.ServiceOrders;
 
 public sealed class AssignTechnicianInput
 {
-    [Required] public string TechnicianId { get; set; } = "";
+    [Required(ErrorMessage = "Teknisyen seçin.")] public string TechnicianId { get; set; } = "";
 }
 public sealed class DiagnosisInput
 {
-    [Required, StringLength(4000)] public string Diagnosis { get; set; } = "";
+    [Required(ErrorMessage = "Arıza tespiti girin."), StringLength(4000, ErrorMessage = "Arıza tespiti en fazla 4000 karakter olabilir.")] public string Diagnosis { get; set; } = "";
 }
 public sealed class AddOperationInput
 {
-    [Range(1, int.MaxValue)] public int OperationTypeId { get; set; }
-    [Required, StringLength(1000)] public string Description { get; set; } = "";
-    [Range(typeof(decimal), "0", "9999999999.99")]
+    [Range(1, int.MaxValue, ErrorMessage = "İşlem türü seçin.")] public int OperationTypeId { get; set; }
+    [Required(ErrorMessage = "İşlem açıklamasını girin."), StringLength(1000, ErrorMessage = "Açıklama en fazla 1000 karakter olabilir.")] public string Description { get; set; } = "";
+    [Range(typeof(decimal), "0", "9999999999.99", ParseLimitsInInvariantCulture = true, ErrorMessage = "Geçerli, negatif olmayan bir işçilik ücreti girin.")]
     public decimal? AppliedLaborPrice { get; set; }
 }
 public sealed class ChangeStatusInput

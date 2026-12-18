@@ -1,9 +1,13 @@
 @model TechnicalService.ViewModels.ServiceOrders.ServiceOrderDetailViewModel
 @using TechnicalService.Constants
+@using TechnicalService.Models.Enums
 @using TechnicalService.ViewModels.Shared
 @{
     ViewData["Title"] = Model.ServiceNumber;
     var canAssign = User.IsInRole(RoleNames.Admin) || User.IsInRole(RoleNames.Advisor);
+    var canEdit = Model.Status is ServiceStatus.Accepted or ServiceStatus.Inspecting
+        or ServiceStatus.WaitingForPart or ServiceStatus.Repairing;
+    var currencyCulture = System.Globalization.CultureInfo.GetCultureInfo("tr-TR");
     var timeZone = TimeZoneInfo.FindSystemTimeZoneById("Europe/Istanbul");
 }
 
@@ -48,6 +52,8 @@
     <div><dt>Teknisyen</dt><dd>@(Model.TechnicianName ?? "Atanmadı")</dd></div>
 </dl>
 
+<div asp-validation-summary="@(canEdit ? Microsoft.AspNetCore.Mvc.Rendering.ValidationSummary.ModelOnly : Microsoft.AspNetCore.Mvc.Rendering.ValidationSummary.All)" class="alert alert-danger identity-errors" role="alert" tabindex="-1"></div>
+
 @if (canAssign && Model.IsAssignable)
 {
     <section class="record-section" aria-labelledby="assign-title">
@@ -55,19 +61,21 @@
         @if (Model.AvailableTechnicians.Count == 0)
         {
             <p class="page-description">Atama yapılabilecek aktif teknisyen bulunamadı.</p>
+            <span asp-validation-for="Assignment.TechnicianId" class="field-message"></span>
         }
         else
         {
-            <form asp-action="AssignTechnician" asp-route-id="@Model.Id" method="post" class="service-assignment">
+            <form asp-action="Assign" asp-route-id="@Model.Id" method="post" class="identity-form service-assignment">
                 <div class="identity-field">
-                    <label for="technician-id" class="form-label">Teknisyen</label>
-                    <select id="technician-id" name="TechnicianId" class="form-select" required>
+                    <label asp-for="Assignment.TechnicianId" class="form-label">Teknisyen</label>
+                    <select asp-for="Assignment.TechnicianId" class="form-select" aria-describedby="assignment-error" required>
                         <option value="">Teknisyen seçin</option>
                         @foreach (var technician in Model.AvailableTechnicians)
                         {
-                            <option value="@technician.Id" selected="@(Model.TechnicianId == technician.Id)">@technician.Name</option>
+                            <option value="@technician.Id">@technician.Name</option>
                         }
                     </select>
+                    <span asp-validation-for="Assignment.TechnicianId" id="assignment-error" class="field-message" aria-live="polite"></span>
                 </div>
                 <button type="submit" class="btn btn-primary action-button">Atamayı kaydet</button>
             </form>
@@ -78,15 +86,81 @@
 <section class="record-section" aria-labelledby="complaint-title">
     <h2 id="complaint-title">Müşteri şikâyeti</h2>
     <p class="service-text">@Model.Complaint</p>
-    @if (!string.IsNullOrWhiteSpace(Model.Diagnosis))
+</section>
+
+<section class="record-section" aria-labelledby="diagnosis-title">
+    <h2 id="diagnosis-title">Arıza tespiti</h2>
+    @if (canEdit)
     {
-        <h2>Arıza tespiti</h2>
+        <form asp-action="Diagnose" asp-route-id="@Model.Id" method="post" class="identity-form service-work-form">
+            <div class="identity-field">
+                <label asp-for="DiagnosisForm.Diagnosis" class="form-label">Tespit ve inceleme notu</label>
+                <textarea asp-for="DiagnosisForm.Diagnosis" class="form-control" rows="4" maxlength="4000"
+                          aria-describedby="diagnosis-error" required></textarea>
+                <span asp-validation-for="DiagnosisForm.Diagnosis" id="diagnosis-error" class="field-message" aria-live="polite"></span>
+            </div>
+            <div>
+                <button type="submit" class="btn btn-primary action-button">Tespiti kaydet</button>
+            </div>
+        </form>
+    }
+    else if (!string.IsNullOrWhiteSpace(Model.Diagnosis))
+    {
         <p class="service-text">@Model.Diagnosis</p>
+    }
+    else
+    {
+        <p class="page-description">Arıza tespiti kaydedilmedi.</p>
     }
 </section>
 
 <section class="record-section" aria-labelledby="operations-title">
-    <div class="page-heading"><h2 id="operations-title">Servis işlemleri</h2></div>
+    <div class="page-heading service-labor-heading">
+        <h2 id="operations-title">İşçilik ve servis işlemleri</h2>
+        <div class="service-labor-total">
+            <span>İşçilik ara toplamı</span>
+            <strong>@Model.LaborTotal.ToString("C2", currencyCulture)</strong>
+        </div>
+    </div>
+    @if (canEdit && Model.OperationTypes.Count > 0)
+    {
+        <form asp-action="AddOperation" asp-route-id="@Model.Id" method="post" class="identity-form service-work-form">
+            <div class="identity-fields">
+                <div class="identity-field">
+                    <label asp-for="Operation.OperationTypeId" class="form-label">İşlem türü</label>
+                    <select asp-for="Operation.OperationTypeId" class="form-select" aria-describedby="operation-type-error" required>
+                        <option value="">İşlem seçin</option>
+                        @foreach (var type in Model.OperationTypes)
+                        {
+                            <option value="@type.Id">@type.Name · @type.DefaultLaborPrice.ToString("C2", currencyCulture)</option>
+                        }
+                    </select>
+                    <span asp-validation-for="Operation.OperationTypeId" id="operation-type-error" class="field-message" aria-live="polite"></span>
+                </div>
+                <div class="identity-field">
+                    <label asp-for="Operation.AppliedLaborPrice" class="form-label">İşçilik ücreti (₺)</label>
+                    <input asp-for="Operation.AppliedLaborPrice" type="number" min="0" max="9999999999.99" step="0.01"
+                           class="form-control" placeholder="Varsayılan ücret" aria-describedby="labor-price-help labor-price-error" />
+                    <p id="labor-price-help" class="field-hint">Boş bırakırsanız işlem türünün varsayılan ücreti kullanılır.</p>
+                    <span asp-validation-for="Operation.AppliedLaborPrice" id="labor-price-error" class="field-message" aria-live="polite"></span>
+                </div>
+            </div>
+            <div class="identity-field">
+                <label asp-for="Operation.Description" class="form-label">Yapılan işlem</label>
+                <textarea asp-for="Operation.Description" class="form-control" rows="3" maxlength="1000"
+                          aria-describedby="operation-description-error" required></textarea>
+                <span asp-validation-for="Operation.Description" id="operation-description-error" class="field-message" aria-live="polite"></span>
+            </div>
+            <div>
+                <button type="submit" class="btn btn-primary action-button">+ İşçilik ekle</button>
+            </div>
+        </form>
+    }
+    else if (canEdit)
+    {
+        <p class="page-description">İşçilik eklemek için aktif işlem türü bulunamadı.</p>
+        <div asp-validation-summary="All" class="alert alert-danger identity-errors" role="alert"></div>
+    }
     @if (Model.Operations.Count == 0)
     {
         <partial name="_EmptyList" model='new EmptyListViewModel("Henüz işlem kaydı yok")' />
@@ -95,13 +169,14 @@
     {
         <div class="table-responsive" tabindex="0" role="region" aria-label="Servis işlemleri">
             <table class="table record-table">
-                <thead><tr><th scope="col">İşlem</th><th scope="col">Açıklama</th><th scope="col">Tarih</th></tr></thead>
+                <thead><tr><th scope="col">İşlem</th><th scope="col">Açıklama</th><th scope="col" class="text-end">İşçilik ücreti</th><th scope="col">Tarih</th></tr></thead>
                 <tbody>
                 @foreach (var operation in Model.Operations)
                 {
                     <tr>
                         <th scope="row">@operation.Name</th>
                         <td class="service-text">@operation.Description</td>
+                        <td class="labor-price text-end">@operation.Price.ToString("C2", currencyCulture)</td>
                         <td><time datetime="@operation.CreatedAt.ToString("O")">@TimeZoneInfo.ConvertTimeFromUtc(operation.CreatedAt, timeZone).ToString("dd.MM.yyyy HH:mm")</time></td>
                     </tr>
                 }
@@ -110,3 +185,7 @@
         </div>
     }
 </section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

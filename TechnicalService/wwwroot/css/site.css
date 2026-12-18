@@ -1030,3 +1030,37 @@ p.service-text {
     background: #eaf1f5;
     color: var(--accent);
 }
+
+
+.service-work-form {
+    max-width: 52rem;
+    margin-block: 1rem 1.5rem;
+}
+
+.service-labor-heading {
+    margin-bottom: 1rem;
+}
+
+.service-labor-total {
+    display: grid;
+    gap: .25rem;
+    padding: .5rem .875rem;
+    border-inline-start: 2px solid var(--line);
+}
+
+.service-labor-total span {
+    color: var(--muted-text);
+    font-size: .875rem;
+}
+
+.service-labor-total strong {
+    color: var(--accent);
+    font-size: 1.25rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.labor-price {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
