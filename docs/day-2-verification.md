@@ -88,7 +88,7 @@ Bu belge, **Teknik Servis ve Cihaz Tamir Takibi** projesinin Gün 2 kapsamında 
 ### 2.3. İdempotent SQL Migration Çıktısı
 
 ```sh
-dotnet ef migrations script --idempotent --project TechnicalService/TechnicalService.csproj --output scripts/migrations/001-initial-schema.sql
+dotnet ef migrations script --idempotent --context ApplicationDbContext --project TechnicalService/TechnicalService.csproj --output scripts/migrations/001-initial-schema.sql
 ```
 
 - **Üretilen dosya:** `scripts/migrations/001-initial-schema.sql` (535 satır)
@@ -222,7 +222,7 @@ Kontrol listesi maddesi *"İlk migration'ı iki bilgisayarda uygula"* adımını
 - [ ] **5. Paketleri geri yükle ve ilk migration'ı uygula:**
   ```powershell
   dotnet restore TechnicalService/TechnicalService.csproj
-  dotnet ef database update --project TechnicalService/TechnicalService.csproj
+  dotnet ef database update --context ApplicationDbContext --project TechnicalService/TechnicalService.csproj
   ```
 - [ ] **6. Örnek veriyi iki kez yükleyerek idempotency doğrula:**
   ```powershell

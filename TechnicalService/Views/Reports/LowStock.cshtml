@@ -1,0 +1,29 @@
+@model TechnicalService.ViewModels.Reports.ReportPage<TechnicalService.ViewModels.Reports.LowStockRow>
+@{ ViewData["Title"] = "Kritik stok"; }
+<h1>Kritik stok</h1>
+<nav class="mb-3" aria-label="Raporlar">
+<a asp-action="OpenServices">Açık servisler</a> · <a asp-action="TechnicianWorkload">İş yükü</a> ·
+@if (User.IsInRole("Admin")) { <a asp-action="LowStock">Kritik stok</a><span> · </span> }
+<a asp-action="CustomerHistory">Servis geçmişi</a> · <a asp-action="MonthlyTotals">Aylık tutarlar</a> · <a asp-action="MaskedCustomers">Maskeli müşteriler</a>
+</nav>
+<div asp-validation-summary="All" class="text-danger"></div>
+<form method="get" class="mb-3">
+<input type="hidden" name="pageSize" value="@Model.Filter.PageSize" />
+<button type="submit" class="btn btn-primary">Filtrele</button>
+</form>
+@if (Model.Items.Count == 0) { <p>Kayıt bulunamadı.</p> }
+else
+{
+<div class="table-responsive"><table class="table"><thead><tr>
+<th>Kod</th><th>Parça</th><th>Stok</th><th>Eşik</th></tr></thead><tbody>
+@foreach (var item in Model.Items) { <tr>
+<td>@item.PartCode</td>
+<td>@item.Name</td>
+<td>@item.StockQuantity</td>
+<td>@item.CriticalStockThreshold</td>
+</tr> }
+</tbody></table></div>
+}
+<p>Toplam: @Model.TotalCount · Sayfa @Model.Filter.Page / @Math.Max(1,Model.TotalPages)</p>
+@if (Model.Filter.Page > 1) { <a asp-route-page="@(Model.Filter.Page - 1)" asp-route-pageSize="@Model.Filter.PageSize" asp-route-from="@Model.Filter.From?.ToString("yyyy-MM-dd")" asp-route-to="@Model.Filter.To?.ToString("yyyy-MM-dd")" asp-route-customerId="@Model.Filter.CustomerId">Önceki</a> }
+@if (Model.Filter.Page < Model.TotalPages) { <a asp-route-page="@(Model.Filter.Page + 1)" asp-route-pageSize="@Model.Filter.PageSize" asp-route-from="@Model.Filter.From?.ToString("yyyy-MM-dd")" asp-route-to="@Model.Filter.To?.ToString("yyyy-MM-dd")" asp-route-customerId="@Model.Filter.CustomerId">Sonraki</a> }

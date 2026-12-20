@@ -31,6 +31,14 @@ public sealed record StatusHistoryItem(ServiceStatus? PreviousStatus, ServiceSta
 }
 public sealed class ServiceOrderDetailViewModel
 {
+    public UsePartInput Part { get; set; } = new();
+    public IReadOnlyList<PartOption> AvailableParts { get; set; } = [];
+    public IReadOnlyList<UsedPartItem> UsedParts { get; set; } = [];
+    public decimal? DurationHours { get; set; }
+    public bool CanComplete { get; set; }
+    public bool CanDeliver { get; set; }
+    public DateTime? CompletedAt { get; set; }
+    public DateTime? DeliveredAt { get; set; }
     public int Id { get; set; }
     public int CustomerId { get; set; }
     public int DeviceId { get; set; }
@@ -60,3 +68,11 @@ public sealed class ServiceOrderDetailViewModel
     public AddOperationInput Operation { get; set; } = new();
     public ChangeStatusInput Transition { get; set; } = new();
 }
+
+public sealed class UsePartInput
+{
+    [Range(1, int.MaxValue)] public int SparePartId { get; set; }
+    [Range(1, int.MaxValue)] public int Quantity { get; set; } = 1;
+}
+public sealed record PartOption(int Id, string Name, int StockQuantity, decimal UnitPrice);
+public sealed record UsedPartItem(string Name, int Quantity, decimal UnitPrice, DateTime UsedAt);

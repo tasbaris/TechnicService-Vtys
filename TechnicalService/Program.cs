@@ -9,7 +9,9 @@ using TechnicalService.Services.Users;
 
 var builder = WebApplication.CreateBuilder(args);
 
-var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+// EF tooling keeps the migration owner's connection; normal runtime prefers the restricted login.
+var connectionString = (!EF.IsDesignTime ? builder.Configuration.GetConnectionString("RuntimeConnection") : null)
+    ?? builder.Configuration.GetConnectionString("DefaultConnection");
 if (string.IsNullOrWhiteSpace(connectionString))
 {
     throw new InvalidOperationException(
@@ -77,6 +79,10 @@ builder.Services.AddScoped<ICustomerService, CustomerService>();
 builder.Services.AddScoped<IDeviceService, DeviceService>();
 builder.Services.AddScoped<TechnicalService.Services.ServiceOrders.ServiceOrderService>();
 builder.Services.AddScoped<TechnicalService.Services.SpareParts.SparePartService>();
+builder.Services.AddDbContext<ReportingDbContext>(options =>
+    options.UseNpgsql(builder.Configuration.GetConnectionString("ReportingConnection") ?? connectionString)
+        .UseQueryTrackingBehavior(QueryTrackingBehavior.NoTracking));
+builder.Services.AddScoped<TechnicalService.Services.Reports.ReportService>();
 builder.Services.AddControllersWithViews();
 
 var app = builder.Build();

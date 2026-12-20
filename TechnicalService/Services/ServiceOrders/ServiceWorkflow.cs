@@ -27,11 +27,15 @@ public sealed partial class ServiceOrderService
     {
         var order = await db.ServiceOrders.AsNoTracking().Include(s => s.Device).ThenInclude(d => d.Customer)
             .Include(s => s.ServiceOperations).ThenInclude(o => o.OperationType)
-            .Include(s => s.Technician).Include(s => s.PartUsages).Include(s => s.StatusHistories).ThenInclude(h => h.ChangedByUser).SingleOrDefaultAsync(s => s.Id == id, ct);
+            .Include(s => s.Technician).Include(s => s.PartUsages).ThenInclude(p => p.SparePart).Include(s => s.StatusHistories).ThenInclude(h => h.ChangedByUser).SingleOrDefaultAsync(s => s.Id == id, ct);
         if (order is null || !Accessible(order, user)) return null;
         var canEdit = Open(order);
         var model = new ServiceOrderDetailViewModel
         {
+            CompletedAt = order.CompletedAt, DeliveredAt = order.DeliveredAt,
+            CanComplete = canEdit && order.Status != ServiceStatus.Accepted && order.TechnicianId != null && !string.IsNullOrWhiteSpace(order.Diagnosis) && (order.ServiceOperations.Count > 0 || order.PartUsages.Count > 0),
+            CanDeliver = Manager(user) && order.Status == ServiceStatus.Completed,
+            UsedParts = order.PartUsages.OrderBy(p => p.UsedAt).ThenBy(p => p.Id).Select(p => new UsedPartItem(p.SparePart.Name, p.Quantity, p.UnitPriceAtUsage, p.UsedAt)).ToList(),
             Id = id, CustomerId = order.Device.CustomerId, DeviceId = order.DeviceId, SerialNumber = order.Device.SerialNumber, TechnicianName = order.Technician == null ? null : order.Technician.FirstName + " " + order.Technician.LastName, ServiceNumber = order.ServiceNumber, CustomerName = order.Device.Customer.FirstName + " " + order.Device.Customer.LastName,
             DeviceName = order.Device.Brand + " " + order.Device.Model, Complaint = order.Complaint, Diagnosis = order.Diagnosis,
             TechnicianId = order.TechnicianId, Status = order.Status, OpenedAt = order.OpenedAt, CanAssign = canEdit && Manager(user),
@@ -44,8 +48,12 @@ public sealed partial class ServiceOrderService
             }).ToList(),
             LaborTotal = order.ServiceOperations.Sum(o => o.AppliedLaborPrice), PartsTotal = order.PartUsages.Sum(p => p.Quantity * p.UnitPriceAtUsage)
         };
+        model.DurationHours = await db.Database.SqlQuery<decimal?>($"SELECT fn_service_duration_hours({id}) AS \"Value\"").SingleAsync(ct);
+        var databaseTotal = await db.Database.SqlQuery<decimal>($"SELECT fn_service_total({id}) AS \"Value\"").SingleAsync(ct);
+        model.PartsTotal = databaseTotal - model.LaborTotal;
         if (canEdit)
         {
+            model.AvailableParts = await db.SpareParts.AsNoTracking().Where(p => p.IsActive && p.StockQuantity > 0).OrderBy(p => p.Name).Select(p => new PartOption(p.Id, p.Name, p.StockQuantity, p.UnitPrice)).ToListAsync(ct);
             model.OperationTypes = await db.OperationTypes.AsNoTracking().Where(o => o.IsActive).OrderBy(o => o.Name).Select(o => new OperationOption(o.Id, o.Name, o.DefaultLaborPrice)).ToListAsync(ct);
             model.AllowedStatuses = Next(order.Status).Where(_ => order.TechnicianId != null).Concat(Manager(user) && order.ServiceOperations.Count == 0 && order.PartUsages.Count == 0 ? new[] { ServiceStatus.Cancelled } : []).ToArray();
         }
@@ -60,7 +68,9 @@ public sealed partial class ServiceOrderService
         await using var transaction = await db.Database.BeginTransactionAsync(ct);
         var orders = await db.ServiceOrders.FromSqlInterpolated($"SELECT *, xmin FROM \"ServiceOrders\" WHERE \"Id\" = {id} FOR UPDATE").ToListAsync(ct);
         var order = orders.SingleOrDefault();
-        if (order is null || !Accessible(order, user)) return ServiceResult.NotFound();
+        if (order is null) return ServiceResult.NotFound();
+        await db.Entry(order).ReloadAsync(ct);
+        if (!Accessible(order, user)) return ServiceResult.NotFound();
         if (!Open(order)) return ServiceResult.Fail("Kapalı serviste değişiklik yapılamaz.");
         var result = await action(order);
         if (!result.Succeeded) return result;

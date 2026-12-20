@@ -91,10 +91,21 @@ public sealed class ServiceOrdersController(ServiceOrderService service) : Contr
         if (input is AssignTechnicianInput assignment) model.Assignment = assignment;
         if (input is DiagnosisInput diagnosis) model.DiagnosisForm = diagnosis;
         if (input is AddOperationInput operation) model.Operation = operation;
+        if (input is UsePartInput part) model.Part = part;
         if (input is ChangeStatusInput transition) model.Transition = transition;
         return View("Details", model);
     }
     [HttpPost, ValidateAntiForgeryToken, Authorize(Roles = "Admin,Advisor")]
     public Task<IActionResult> AssignTechnician(int id, AssignTechnicianInput input, CancellationToken ct) =>
         HandleAsync(id, input, "", () => service.AssignAsync(id, input, User, ct), ct);
+
+    [HttpPost, ValidateAntiForgeryToken]
+    public Task<IActionResult> UsePart(int id, [Bind(Prefix = "Part")] UsePartInput input, CancellationToken ct) =>
+        HandleAsync(id, input, "Part", () => service.UsePartAsync(id, input, User, ct), ct);
+    [HttpPost, ValidateAntiForgeryToken]
+    public Task<IActionResult> Complete(int id, CancellationToken ct) =>
+        HandleAsync(id, new object(), "", () => service.CompleteAsync(id, User, ct), ct);
+    [HttpPost, ValidateAntiForgeryToken, Authorize(Roles = "Admin,Advisor")]
+    public Task<IActionResult> Deliver(int id, CancellationToken ct) =>
+        HandleAsync(id, new object(), "", () => service.DeliverAsync(id, User, ct), ct);
 }

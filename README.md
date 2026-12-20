@@ -124,7 +124,7 @@ dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Host=localhost;Po
 
 ```sh
 dotnet restore TechnicalService/TechnicalService.csproj
-dotnet ef database update --project TechnicalService/TechnicalService.csproj
+dotnet ef database update --context ApplicationDbContext --project TechnicalService/TechnicalService.csproj
 ```
 
 *(EF Core CLI kurulu değilse `dotnet tool install --global dotnet-ef` komutuyla kurabilirsiniz. Alternatif olarak idempotent SQL dosyası `scripts/migrations/001-initial-schema.sql` de mevcuttur.)*
@@ -227,3 +227,9 @@ scripts/
     001-initial-schema.sql          İdempotent PostgreSQL şema oluşturma SQL çıktısı
 global.json                         .NET SDK sürüm seçimi
 ```
+
+## Gün 11–15: Prosedürler, raporlar ve sınırlı DB bağlantıları
+
+Güncel migration'ları `dotnet ef database update --context ApplicationDbContext --project TechnicalService` ile uygulayın. Sonrasında PostgreSQL yöneticisiyle `scripts/setup-db-permissions.sql` dosyasını uygulama veritabanında çalıştırın. Ayrı runtime ve raporlama LOGIN'lerinin bağlantılarını user-secrets'te `ConnectionStrings:RuntimeConnection` ve `ConnectionStrings:ReportingConnection` olarak tutun; `DefaultConnection` migration sahibine ait kalır. Normal uygulama runtime bağlantısını, EF tooling migration bağlantısını kullanır. Parolalar Git'e eklenmez.
+
+Rapor ekranları `/Reports/OpenServices` adresinden açılır. Kurulum, yetkiler, frontend sözleşmesi ve doğrulama ayrıntıları: [Gün 11–13](docs/day-11-13-backend.md), [Gün 14–15](docs/day-14-15-backend.md).

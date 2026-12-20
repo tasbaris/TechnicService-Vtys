@@ -77,6 +77,7 @@
                     }
                     @if (canManageRecords)
                     {
+                        <li><a asp-controller="Reports" asp-action="OpenServices" aria-current="@(controller == "Reports" ? "location" : null)">Raporlar</a></li>
                         <li><a asp-controller="Customers" asp-action="Index" aria-current="@(controller == "Customers" ? (action == "Index" ? "page" : "location") : null)">Müşteriler</a></li>
                         <li><a asp-controller="Devices" asp-action="Index" aria-current="@(controller == "Devices" ? (action == "Index" ? "page" : "location") : null)">Cihazlar</a></li>
                     }

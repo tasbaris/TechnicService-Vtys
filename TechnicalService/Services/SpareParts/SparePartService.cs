@@ -48,10 +48,10 @@ public sealed class SparePartService(ApplicationDbContext db)
 
     public async Task<ServiceResult<int>> SaveAsync(int? id, SparePartInput input, CancellationToken ct)
     {
-        if (string.IsNullOrWhiteSpace(input.PartCode))
+        if (string.IsNullOrWhiteSpace(input.PartCode) || input.PartCode.Trim().Length > 50)
             return ServiceResult<int>.Fail("Parça kodu girin.", nameof(input.PartCode));
 
-        if (string.IsNullOrWhiteSpace(input.Name))
+        if (string.IsNullOrWhiteSpace(input.Name) || input.Name.Trim().Length > 200)
             return ServiceResult<int>.Fail("Parça adı girin.", nameof(input.Name));
 
         if (input.UnitPrice < 0 || input.UnitPrice > 9999999999.99m || decimal.Round(input.UnitPrice, 2) != input.UnitPrice)
@@ -106,6 +106,7 @@ public sealed class SparePartService(ApplicationDbContext db)
         var part = lockedParts.SingleOrDefault();
 
         if (part is null) return ServiceResult.NotFound();
+        await db.Entry(part).ReloadAsync(ct);
         if (!part.IsActive) return ServiceResult.Fail("Pasif parçaya stok girişi yapılamaz.");
         if (input.Quantity > int.MaxValue - part.StockQuantity)
             return ServiceResult.Fail("Toplam stok miktarı izin verilen sınırı aşıyor.", nameof(input.Quantity));
