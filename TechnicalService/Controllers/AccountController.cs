@@ -28,7 +28,7 @@ public sealed class AccountController : Controller
             return RedirectToLocal(returnUrl);
         }
 
-        return View(new LoginViewModel { ReturnUrl = returnUrl });
+        return View(new LoginViewModel { ReturnUrl = Url.IsLocalUrl(returnUrl) ? returnUrl : null });
     }
 
     [AllowAnonymous]
@@ -88,10 +88,15 @@ public sealed class AccountController : Controller
     [Authorize]
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Logout()
+    public async Task<IActionResult> Logout(string? returnUrl = null)
     {
         await _signInManager.SignOutAsync();
         TempData["StatusMessage"] = "Oturumunuz güvenli şekilde kapatıldı.";
+        if (Url.IsLocalUrl(returnUrl))
+        {
+            return RedirectToAction(nameof(Login), new { returnUrl });
+        }
+
         return RedirectToAction(nameof(Login));
     }
 

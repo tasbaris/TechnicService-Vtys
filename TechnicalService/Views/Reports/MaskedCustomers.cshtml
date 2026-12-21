@@ -1,29 +1,52 @@
 @model TechnicalService.ViewModels.Reports.ReportPage<TechnicalService.ViewModels.Reports.MaskedCustomerRow>
-@{ ViewData["Title"] = "Maskeli müşteriler"; }
-<h1>Maskeli müşteriler</h1>
-<nav class="mb-3" aria-label="Raporlar">
-<a asp-action="OpenServices">Açık servisler</a> · <a asp-action="TechnicianWorkload">İş yükü</a> ·
-@if (User.IsInRole("Admin")) { <a asp-action="LowStock">Kritik stok</a><span> · </span> }
-<a asp-action="CustomerHistory">Servis geçmişi</a> · <a asp-action="MonthlyTotals">Aylık tutarlar</a> · <a asp-action="MaskedCustomers">Maskeli müşteriler</a>
-</nav>
-<div asp-validation-summary="All" class="text-danger"></div>
-<form method="get" class="mb-3">
-<label>Müşteri no <input type="number" name="customerId" min="1" value="@Model.Filter.CustomerId" /></label>
-<input type="hidden" name="pageSize" value="@Model.Filter.PageSize" />
-<button type="submit" class="btn btn-primary">Filtrele</button>
-</form>
-@if (Model.Items.Count == 0) { <p>Kayıt bulunamadı.</p> }
-else
-{
-<div class="table-responsive"><table class="table"><thead><tr>
-<th>Müşteri</th><th>Telefon</th><th>E-posta</th></tr></thead><tbody>
-@foreach (var item in Model.Items) { <tr>
-<td>@item.CustomerName</td>
-<td>@item.MaskedPhone</td>
-<td>@item.MaskedEmail</td>
-</tr> }
-</tbody></table></div>
+@using TechnicalService.ViewModels.Shared
+@{
+    ViewData["Title"] = "Maskeli müşteriler";
 }
-<p>Toplam: @Model.TotalCount · Sayfa @Model.Filter.Page / @Math.Max(1,Model.TotalPages)</p>
-@if (Model.Filter.Page > 1) { <a asp-route-page="@(Model.Filter.Page - 1)" asp-route-pageSize="@Model.Filter.PageSize" asp-route-from="@Model.Filter.From?.ToString("yyyy-MM-dd")" asp-route-to="@Model.Filter.To?.ToString("yyyy-MM-dd")" asp-route-customerId="@Model.Filter.CustomerId">Önceki</a> }
-@if (Model.Filter.Page < Model.TotalPages) { <a asp-route-page="@(Model.Filter.Page + 1)" asp-route-pageSize="@Model.Filter.PageSize" asp-route-from="@Model.Filter.From?.ToString("yyyy-MM-dd")" asp-route-to="@Model.Filter.To?.ToString("yyyy-MM-dd")" asp-route-customerId="@Model.Filter.CustomerId">Sonraki</a> }
+
+<header class="page-heading">
+    <div>
+        <h1 class="page-title">Maskeli müşteriler</h1>
+        <p class="page-description">Müşteri kayıtlarını telefon ve e-posta bilgileri maskelenmiş olarak görüntüleyin.</p>
+    </div>
+</header>
+<partial name="_ReportNavigation" />
+<partial name="_ReportFilters" model='(Model.Filter, false, true, "")' />
+
+@if (ViewData.ModelState.IsValid)
+{
+    @if (Model.Items.Count == 0)
+    {
+        <partial name="_EmptyList" model='new EmptyListViewModel("Maskeli müşteri kaydı bulunamadı.")' />
+    }
+    else
+    {
+        <section class="directory" aria-label="Maskeli müşteri kayıtları">
+            <div class="directory-summary"><h2>Kayıtlar <span>@Model.TotalCount</span></h2></div>
+            <div class="table-responsive" tabindex="0" role="region" aria-label="Maskeli müşteri tablosu">
+                <table class="table record-table report-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Müşteri</th>
+                            <th scope="col">Telefon (maskeli)</th>
+                            <th scope="col">E-posta (maskeli)</th>
+                            <th scope="col">Durum</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    @foreach (var item in Model.Items)
+                    {
+                        <tr>
+                            <th scope="row">@item.CustomerName<span class="person-email">Müşteri no: @item.CustomerId</span></th>
+                            <td>@item.MaskedPhone</td>
+                            <td>@(item.MaskedEmail ?? "—")</td>
+                            <td><partial name="_RecordStatus" model="item.IsActive" /></td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        <partial name="_ReportPagination" model="(Model.Filter, Model.TotalPages)" />
+    }
+}

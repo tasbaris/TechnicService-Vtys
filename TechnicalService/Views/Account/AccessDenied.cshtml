@@ -1,6 +1,9 @@
+@using TechnicalService.Constants
 @{
     ViewData["Title"] = "Erişim reddedildi";
     var signedIn = User.Identity?.IsAuthenticated == true;
+    var returnUrl = ViewData["ReturnUrl"] as string;
+    var role = RoleNames.All.FirstOrDefault(User.IsInRole);
 }
 
 <section class="access-notice" aria-labelledby="access-title">
@@ -16,12 +19,22 @@
         @if (signedIn)
         {
             <p>Hesabınızın bu sayfaya veya işleme erişim yetkisi yok. Erişime ihtiyacınız varsa yöneticinizle iletişime geçin.</p>
-            <a asp-controller="Home" asp-action="Index" class="btn btn-primary action-button">Ana sayfaya dön</a>
+            @if (role is not null)
+            {
+                <p class="access-role">Oturum rolü: @RoleNames.GetDisplayName(role)</p>
+            }
+            <div class="record-actions">
+                <a asp-controller="Home" asp-action="Index" class="btn btn-primary action-button">Ana sayfaya dön</a>
+                <form asp-controller="Account" asp-action="Logout" method="post">
+                    <input type="hidden" name="returnUrl" value="@returnUrl" />
+                    <button type="submit" class="btn btn-outline-secondary action-button">Başka hesapla giriş yap</button>
+                </form>
+            </div>
         }
         else
         {
             <p>Bu sayfaya erişmek için yetkili bir hesapla giriş yapın.</p>
-            <a asp-controller="Account" asp-action="Login" class="btn btn-primary action-button">Oturum aç</a>
+            <a asp-controller="Account" asp-action="Login" asp-route-returnUrl="@returnUrl" class="btn btn-primary action-button">Oturum aç</a>
         }
     </div>
 </section>
