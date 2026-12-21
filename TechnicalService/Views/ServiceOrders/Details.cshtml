@@ -7,6 +7,7 @@
     var canAssign = User.IsInRole(RoleNames.Admin) || User.IsInRole(RoleNames.Advisor);
     var canEdit = Model.Status is ServiceStatus.Accepted or ServiceStatus.Inspecting
         or ServiceStatus.WaitingForPart or ServiceStatus.Repairing;
+    var isPartPost = string.Equals(ViewContext.RouteData.Values["action"] as string, "UsePart", StringComparison.OrdinalIgnoreCase);
     var currencyCulture = System.Globalization.CultureInfo.GetCultureInfo("tr-TR");
     var timeZone = TimeZoneInfo.FindSystemTimeZoneById("Europe/Istanbul");
 }
@@ -52,7 +53,10 @@
     <div><dt>Teknisyen</dt><dd>@(Model.TechnicianName ?? "Atanmadı")</dd></div>
 </dl>
 
-<div asp-validation-summary="@(canEdit ? Microsoft.AspNetCore.Mvc.Rendering.ValidationSummary.ModelOnly : Microsoft.AspNetCore.Mvc.Rendering.ValidationSummary.All)" class="alert alert-danger identity-errors" role="alert" tabindex="-1"></div>
+@if (!isPartPost)
+{
+    <div asp-validation-summary="@(canEdit ? Microsoft.AspNetCore.Mvc.Rendering.ValidationSummary.ModelOnly : Microsoft.AspNetCore.Mvc.Rendering.ValidationSummary.All)" class="alert alert-danger identity-errors" role="alert" tabindex="-1"></div>
+}
 
 @if (canAssign && Model.IsAssignable)
 {
@@ -226,6 +230,8 @@
         </div>
     }
 </section>
+
+<partial name="_PartUsage" model="Model" />
 
 <section class="record-section" aria-labelledby="history-title">
     <div class="page-heading"><h2 id="history-title">Durum geçmişi</h2></div>

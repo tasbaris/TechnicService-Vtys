@@ -71,8 +71,8 @@ public sealed class ServiceOrderDetailViewModel
 
 public sealed class UsePartInput
 {
-    [Range(1, int.MaxValue)] public int SparePartId { get; set; }
-    [Range(1, int.MaxValue)] public int Quantity { get; set; } = 1;
+    [Range(1, int.MaxValue, ErrorMessage = "Parça seçin.")] public int SparePartId { get; set; }
+    [Range(1, int.MaxValue, ErrorMessage = "Parça miktarı en az 1 olmalıdır.")] public int Quantity { get; set; } = 1;
 }
 public sealed record PartOption(int Id, string Name, int StockQuantity, decimal UnitPrice);
 public sealed record UsedPartItem(string Name, int Quantity, decimal UnitPrice, DateTime UsedAt);

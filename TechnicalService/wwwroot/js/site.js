@@ -61,3 +61,34 @@ if (statusForm) {
     note.addEventListener("input", () => note.setCustomValidity(""));
     status.addEventListener("change", () => note.setCustomValidity(""));
 }
+
+
+const partUseForm = document.querySelector("[data-part-use-form]");
+if (partUseForm) {
+    const submit = partUseForm.querySelector("[data-part-use-submit]");
+    const originalLabel = submit.textContent;
+
+    partUseForm.addEventListener("submit", event => {
+        if (submit.disabled) {
+            event.preventDefault();
+            return;
+        }
+
+        if (event.defaultPrevented || !partUseForm.checkValidity()
+            || (window.jQuery?.fn.valid && !window.jQuery(partUseForm).valid())) {
+            event.preventDefault();
+            partUseForm.reportValidity();
+            return;
+        }
+
+        submit.disabled = true;
+        submit.textContent = "Kaydediliyor…";
+        partUseForm.setAttribute("aria-busy", "true");
+    });
+
+    window.addEventListener("pageshow", () => {
+        submit.disabled = false;
+        submit.textContent = originalLabel;
+        partUseForm.removeAttribute("aria-busy");
+    });
+}

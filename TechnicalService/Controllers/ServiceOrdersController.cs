@@ -91,7 +91,13 @@ public sealed class ServiceOrdersController(ServiceOrderService service) : Contr
         if (input is AssignTechnicianInput assignment) model.Assignment = assignment;
         if (input is DiagnosisInput diagnosis) model.DiagnosisForm = diagnosis;
         if (input is AddOperationInput operation) model.Operation = operation;
-        if (input is UsePartInput part) model.Part = part;
+        if (input is UsePartInput part)
+        {
+            // Another service may have changed the available stock while the procedure ran.
+            model = await service.DetailAsync(id, User, ct);
+            if (model is null) return NotFound();
+            model.Part = part;
+        }
         if (input is ChangeStatusInput transition) model.Transition = transition;
         return View("Details", model);
     }

@@ -1,0 +1,96 @@
+@model TechnicalService.ViewModels.ServiceOrders.ServiceOrderDetailViewModel
+@using TechnicalService.Models.Enums
+@using TechnicalService.ViewModels.Shared
+@{
+    var canEdit = Model.Status is ServiceStatus.Accepted or ServiceStatus.Inspecting
+        or ServiceStatus.WaitingForPart or ServiceStatus.Repairing;
+    var canUsePart = canEdit && Model.AvailableParts.Count > 0;
+    var isPartPost = string.Equals(ViewContext.RouteData.Values["action"] as string, "UsePart", StringComparison.OrdinalIgnoreCase);
+    var currency = System.Globalization.CultureInfo.GetCultureInfo("tr-TR");
+    var timeZone = TimeZoneInfo.FindSystemTimeZoneById("Europe/Istanbul");
+}
+
+<section class="record-section" aria-labelledby="parts-title">
+    <div class="page-heading service-labor-heading">
+        <h2 id="parts-title">Kullanılan parçalar</h2>
+        <div class="service-labor-total">
+            <span>Parça ara toplamı</span>
+            <strong>@Model.PartsTotal.ToString("C2", currency)</strong>
+        </div>
+    </div>
+
+    @if (isPartPost)
+    {
+        <div asp-validation-summary="@(canUsePart ? Microsoft.AspNetCore.Mvc.Rendering.ValidationSummary.ModelOnly : Microsoft.AspNetCore.Mvc.Rendering.ValidationSummary.All)"
+             class="alert alert-danger identity-errors" role="alert" tabindex="-1"></div>
+    }
+
+    @if (canUsePart)
+    {
+        <form asp-action="UsePart" asp-route-id="@Model.Id" method="post" class="identity-form service-work-form" data-part-use-form>
+            <div class="identity-fields">
+                <div class="identity-field">
+                    <label asp-for="Part.SparePartId" class="form-label">Parça</label>
+                    <select asp-for="Part.SparePartId" class="form-select" aria-describedby="part-choice-error" required>
+                        <option value="">Parça seçin</option>
+                        @foreach (var part in Model.AvailableParts)
+                        {
+                            <option value="@part.Id">@part.Name · @part.StockQuantity adet · @part.UnitPrice.ToString("C2", currency)</option>
+                        }
+                    </select>
+                    @if (Model.Part.SparePartId > 0 && !Model.AvailableParts.Any(part => part.Id == Model.Part.SparePartId))
+                    {
+                        <p class="field-hint">Önceki seçiminiz artık kullanılabilir değil. Başka bir parça seçin.</p>
+                    }
+                    <span asp-validation-for="Part.SparePartId" id="part-choice-error" class="field-message" aria-live="polite"></span>
+                </div>
+                <div class="identity-field">
+                    <label asp-for="Part.Quantity" class="form-label">Kullanılacak miktar (adet)</label>
+                    <input asp-for="Part.Quantity" type="number" min="1" step="1" class="form-control"
+                           aria-describedby="part-quantity-error" required />
+                    <span asp-validation-for="Part.Quantity" id="part-quantity-error" class="field-message" aria-live="polite"></span>
+                </div>
+            </div>
+            <div>
+                <button type="submit" class="btn btn-primary action-button" data-part-use-submit>+ Parça ekle</button>
+            </div>
+        </form>
+    }
+    else if (canEdit)
+    {
+        <p class="page-description mb-3">Stokta kullanılabilecek aktif parça bulunamadı.</p>
+    }
+
+    @if (Model.UsedParts.Count == 0)
+    {
+        <partial name="_EmptyList" model='new EmptyListViewModel("Henüz parça kullanılmadı")' />
+    }
+    else
+    {
+        <div class="table-responsive" tabindex="0" role="region" aria-label="Kullanılan parçalar tablosu">
+            <table class="table record-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Parça</th>
+                        <th scope="col" class="text-end">Miktar</th>
+                        <th scope="col" class="text-end">Birim fiyat</th>
+                        <th scope="col" class="text-end">Tutar</th>
+                        <th scope="col">Kullanım tarihi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var part in Model.UsedParts)
+                {
+                    <tr>
+                        <th scope="row">@part.Name</th>
+                        <td class="text-end">@part.Quantity</td>
+                        <td class="labor-price text-end">@part.UnitPrice.ToString("C2", currency)</td>
+                        <td class="labor-price text-end">@((part.Quantity * part.UnitPrice).ToString("C2", currency))</td>
+                        <td><time datetime="@part.UsedAt.ToString("O")">@TimeZoneInfo.ConvertTimeFromUtc(part.UsedAt, timeZone).ToString("dd.MM.yyyy HH:mm")</time></td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>
