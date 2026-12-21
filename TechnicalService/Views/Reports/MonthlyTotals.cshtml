@@ -1,31 +1,51 @@
 @model TechnicalService.ViewModels.Reports.ReportPage<TechnicalService.ViewModels.Reports.MonthlyTotalRow>
-@{ ViewData["Title"] = "Aylık tamamlanan servis tutarları"; }
-<h1>Aylık tamamlanan servis tutarları</h1>
-<nav class="mb-3" aria-label="Raporlar">
-<a asp-action="OpenServices">Açık servisler</a> · <a asp-action="TechnicianWorkload">İş yükü</a> ·
-@if (User.IsInRole("Admin")) { <a asp-action="LowStock">Kritik stok</a><span> · </span> }
-<a asp-action="CustomerHistory">Servis geçmişi</a> · <a asp-action="MonthlyTotals">Aylık tutarlar</a> · <a asp-action="MaskedCustomers">Maskeli müşteriler</a>
-</nav>
-<div asp-validation-summary="All" class="text-danger"></div>
-<form method="get" class="mb-3">
-<label>Başlangıç <input type="date" name="from" value="@Model.Filter.From?.ToString("yyyy-MM-dd")" /></label>
-<label>Bitiş <input type="date" name="to" value="@Model.Filter.To?.ToString("yyyy-MM-dd")" /></label>
-<label>Müşteri no <input type="number" name="customerId" min="1" value="@Model.Filter.CustomerId" /></label>
-<input type="hidden" name="pageSize" value="@Model.Filter.PageSize" />
-<button type="submit" class="btn btn-primary">Filtrele</button>
-</form>
-@if (Model.Items.Count == 0) { <p>Kayıt bulunamadı.</p> }
-else
-{
-<div class="table-responsive"><table class="table"><thead><tr>
-<th>Ay</th><th>Tamamlanan servis</th><th>Servis tutarı (TL)</th></tr></thead><tbody>
-@foreach (var item in Model.Items) { <tr>
-<td>@item.Month</td>
-<td>@item.CompletedCount</td>
-<td>@item.Total.ToString("N2")</td>
-</tr> }
-</tbody></table></div>
+@using TechnicalService.ViewModels.Shared
+@{
+    ViewData["Title"] = "Aylık tamamlanan servis tutarları";
+    var currency = System.Globalization.CultureInfo.GetCultureInfo("tr-TR");
 }
-<p>Toplam: @Model.TotalCount · Sayfa @Model.Filter.Page / @Math.Max(1,Model.TotalPages)</p>
-@if (Model.Filter.Page > 1) { <a asp-route-page="@(Model.Filter.Page - 1)" asp-route-pageSize="@Model.Filter.PageSize" asp-route-from="@Model.Filter.From?.ToString("yyyy-MM-dd")" asp-route-to="@Model.Filter.To?.ToString("yyyy-MM-dd")" asp-route-customerId="@Model.Filter.CustomerId">Önceki</a> }
-@if (Model.Filter.Page < Model.TotalPages) { <a asp-route-page="@(Model.Filter.Page + 1)" asp-route-pageSize="@Model.Filter.PageSize" asp-route-from="@Model.Filter.From?.ToString("yyyy-MM-dd")" asp-route-to="@Model.Filter.To?.ToString("yyyy-MM-dd")" asp-route-customerId="@Model.Filter.CustomerId">Sonraki</a> }
+
+<header class="page-heading">
+    <div>
+        <h1 class="page-title">Aylık tamamlanan servis tutarları</h1>
+        <p class="page-description">Tamamlanma tarihine göre gruplanan servis sayıları ve kayıtlı işçilik ile parça tutarları.</p>
+    </div>
+</header>
+<partial name="_ReportNavigation" />
+<partial name="_ReportFilters" model='(Model.Filter, true, true, "Tamamlanma")' />
+
+@if (ViewData.ModelState.IsValid)
+{
+    @if (Model.Items.Count == 0)
+    {
+        <partial name="_EmptyList" model='new EmptyListViewModel("Bu dönem için tamamlanan servis kaydı bulunamadı.")' />
+    }
+    else
+    {
+        <section class="directory" aria-label="Aylık tamamlanan servis tutarları">
+            <div class="directory-summary"><h2>Kayıtlar <span>@Model.TotalCount</span></h2></div>
+            <div class="table-responsive" tabindex="0" role="region" aria-label="Aylık tamamlanan servis tutarları tablosu">
+                <table class="table record-table report-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Ay</th>
+                            <th scope="col" class="text-end">Tamamlanan servis</th>
+                            <th scope="col" class="text-end">Servis tutarı</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    @foreach (var item in Model.Items)
+                    {
+                        <tr>
+                            <th scope="row">@item.Month.ToString("MMMM yyyy", currency)</th>
+                            <td class="text-end">@item.CompletedCount</td>
+                            <td class="labor-price text-end">@item.Total.ToString("C2", currency)</td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        <partial name="_ReportPagination" model="(Model.Filter, Model.TotalPages)" />
+    }
+}

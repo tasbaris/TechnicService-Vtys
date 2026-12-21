@@ -1,0 +1,25 @@
+@model (TechnicalService.ViewModels.Reports.ReportFilter Filter, int TotalPages)
+@{
+    var action = ViewContext.RouteData.Values["action"] as string;
+    var routes = new Dictionary<string, string?>
+    {
+        ["from"] = Model.Filter.From?.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture),
+        ["to"] = Model.Filter.To?.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture),
+        ["customerId"] = Model.Filter.CustomerId?.ToString(),
+        ["pageSize"] = Model.Filter.PageSize.ToString()
+    };
+}
+@if (Model.TotalPages > 1)
+{
+    <nav class="record-pagination" aria-label="Rapor sayfaları">
+        @if (Model.Filter.Page > 1)
+        {
+            <a asp-action="@action" asp-all-route-data="routes" asp-route-page="@(Model.Filter.Page - 1)" class="btn btn-outline-secondary btn-sm">Önceki</a>
+        }
+        <span>Sayfa @Model.Filter.Page / @Model.TotalPages</span>
+        @if (Model.Filter.Page < Model.TotalPages)
+        {
+            <a asp-action="@action" asp-all-route-data="routes" asp-route-page="@(Model.Filter.Page + 1)" class="btn btn-outline-secondary btn-sm">Sonraki</a>
+        }
+    </nav>
+}

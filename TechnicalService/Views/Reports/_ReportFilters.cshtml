@@ -1,0 +1,41 @@
+@model (TechnicalService.ViewModels.Reports.ReportFilter Filter, bool HasDates, bool HasCustomer, string DateName)
+@{
+    var from = Model.Filter.From?.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture);
+    var to = Model.Filter.To?.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture);
+    var pageSizes = new[] { 10, 25, 50, 100, Model.Filter.PageSize }.Where(size => size > 0 && size <= 100).Distinct().Order().ToArray();
+}
+@if (!ViewData.ModelState.IsValid)
+{
+    <div asp-validation-summary="All" class="alert alert-danger" role="alert"></div>
+}
+<form method="get" class="record-filters report-filters" role="search" aria-label="Rapor filtreleri">
+    @if (Model.HasDates)
+    {
+        <div class="identity-field">
+            <label for="report-from" class="form-label">@Model.DateName başlangıcı</label>
+            <input id="report-from" type="date" name="from" value="@from" class="form-control" />
+        </div>
+        <div class="identity-field">
+            <label for="report-to" class="form-label">@Model.DateName bitişi</label>
+            <input id="report-to" type="date" name="to" value="@to" class="form-control" />
+        </div>
+    }
+    @if (Model.HasCustomer)
+    {
+        <div class="identity-field">
+            <label for="report-customer" class="form-label">Müşteri no</label>
+            <input id="report-customer" type="number" name="customerId" min="1" step="1" value="@Model.Filter.CustomerId" class="form-control" placeholder="Tümü" />
+        </div>
+    }
+    <div class="identity-field">
+        <label for="report-page-size" class="form-label">Sayfa başına</label>
+        <select id="report-page-size" name="pageSize" class="form-select">
+            @foreach (var size in pageSizes)
+            {
+                <option value="@size" selected="@(size == Model.Filter.PageSize)">@size</option>
+            }
+        </select>
+    </div>
+    <button type="submit" class="btn btn-primary">@(Model.HasDates || Model.HasCustomer ? "Filtrele" : "Uygula")</button>
+    <a asp-action="@(ViewContext.RouteData.Values["action"] as string)" class="btn btn-outline-secondary">Temizle</a>
+</form>

@@ -10,6 +10,7 @@
         <p class="page-description">Müşteri kaydı <partial name="_RecordStatus" model="Model.IsActive" /></p>
     </div>
     <div class="record-actions">
+        <a asp-controller="Reports" asp-action="CustomerHistory" asp-route-customerId="@Model.Id" class="btn btn-outline-secondary">Servis geçmişi</a>
         <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-primary">Düzenle</a>
         <partial name="_RecordActivation" model="(Model.Id, Model.IsActive, Model.FullName)" />
     </div>

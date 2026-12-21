@@ -1,0 +1,22 @@
+@using TechnicalService.Constants
+@{
+    var action = ViewContext.RouteData.Values["action"] as string;
+    var reports = new List<(string Action, string Label)>
+    {
+        ("OpenServices", "Açık servisler"),
+        ("TechnicianWorkload", "Teknisyen iş yükü")
+    };
+    if (User.IsInRole(RoleNames.Admin))
+    {
+        reports.Add(("LowStock", "Kritik stok"));
+    }
+    reports.Add(("CustomerHistory", "Müşteri geçmişi"));
+    reports.Add(("MonthlyTotals", "Aylık tutarlar"));
+    reports.Add(("MaskedCustomers", "Maskeli müşteriler"));
+}
+<nav class="report-navigation" aria-label="Rapor türleri">
+    @foreach (var report in reports)
+    {
+        <a asp-controller="Reports" asp-action="@report.Action" aria-current="@(action == report.Action ? "page" : null)">@report.Label</a>
+    }
+</nav>

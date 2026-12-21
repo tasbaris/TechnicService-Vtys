@@ -1,0 +1,79 @@
+@model TechnicalService.ViewModels.ServiceOrders.ServiceOrderDetailViewModel
+@using TechnicalService.Models.Enums
+@{
+    var currency = System.Globalization.CultureInfo.GetCultureInfo("tr-TR");
+    var timeZone = TimeZoneInfo.FindSystemTimeZoneById("Europe/Istanbul");
+    var isOpen = Model.Status is ServiceStatus.Accepted or ServiceStatus.Inspecting
+        or ServiceStatus.WaitingForPart or ServiceStatus.Repairing;
+}
+<section class="record-section" aria-labelledby="completion-title">
+    <div class="page-heading">
+        <h2 id="completion-title">Servis tutarı ve tamamlama</h2>
+    </div>
+    <dl class="service-costs">
+        <div><dt>İşçilik</dt><dd>@Model.LaborTotal.ToString("C2", currency)</dd></div>
+        <div><dt>Parça</dt><dd>@Model.PartsTotal.ToString("C2", currency)</dd></div>
+        <div class="service-cost-total"><dt>Genel servis tutarı</dt><dd>@Model.Total.ToString("C2", currency)</dd></div>
+    </dl>
+    @if (Model.CompletedAt.HasValue || Model.DeliveredAt.HasValue)
+    {
+        <dl class="record-facts service-completion-facts">
+            @if (Model.CompletedAt is DateTime completedAt)
+            {
+                <div><dt>Tamamlanma</dt><dd><time datetime="@completedAt.ToString("O")">@TimeZoneInfo.ConvertTimeFromUtc(completedAt, timeZone).ToString("dd.MM.yyyy HH:mm")</time></dd></div>
+            }
+            @if (Model.DurationHours.HasValue)
+            {
+                <div><dt>Servis süresi</dt><dd>@Model.DurationHours.Value.ToString("N2", currency) saat</dd></div>
+            }
+            @if (Model.DeliveredAt is DateTime deliveredAt)
+            {
+                <div><dt>Teslim</dt><dd><time datetime="@deliveredAt.ToString("O")">@TimeZoneInfo.ConvertTimeFromUtc(deliveredAt, timeZone).ToString("dd.MM.yyyy HH:mm")</time></dd></div>
+            }
+        </dl>
+    }
+
+    @if (Model.CanComplete)
+    {
+        <form asp-action="Complete" asp-route-id="@Model.Id" method="post" class="service-completion-action"
+              data-confirm-action="Servisi tamamlamak istediğinizden emin misiniz? Tamamlanan kayıt düzenlemeye kapanır.">
+            <button type="submit" class="btn btn-primary action-button">Servisi tamamla</button>
+            <p class="field-hint">Tamamlanan servise yeni işçilik veya parça eklenemez.</p>
+        </form>
+    }
+    else if (Model.CanDeliver)
+    {
+        <form asp-action="Deliver" asp-route-id="@Model.Id" method="post" class="service-completion-action"
+              data-confirm-action="Cihazın müşteriye teslim edildiğini onaylıyor musunuz?">
+            <button type="submit" class="btn btn-primary action-button">Teslimi onayla</button>
+        </form>
+    }
+    else if (isOpen)
+    {
+        <div class="service-completion-action">
+            <p class="field-hint">Tamamlamadan önce eksik adımları bitirin.</p>
+            <ul class="completion-checklist">
+                @if (string.IsNullOrEmpty(Model.TechnicianId))
+                {
+                    <li>Teknisyen atayın.</li>
+                }
+                @if (Model.Status == ServiceStatus.Accepted)
+                {
+                    <li>Servisi incelemeye alın.</li>
+                }
+                @if (string.IsNullOrWhiteSpace(Model.Diagnosis))
+                {
+                    <li>Arıza tespitini kaydedin.</li>
+                }
+                @if (Model.Operations.Count == 0 && Model.UsedParts.Count == 0)
+                {
+                    <li>En az bir işçilik veya parça kaydı ekleyin.</li>
+                }
+            </ul>
+        </div>
+    }
+    else if (Model.Status == ServiceStatus.Completed)
+    {
+        <p class="field-hint">Servis tamamlandı, teslim bekleniyor.</p>
+    }
+</section>

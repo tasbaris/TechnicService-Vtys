@@ -86,18 +86,15 @@ public sealed class ServiceOrdersController(ServiceOrderService service) : Contr
                 TempData["SuccessMessage"] = "Servis güncellendi.";
                 return RedirectToAction(nameof(Details), new { id });
             }
+            // Refresh the detail after a failed mutation to reflect concurrent status or stock changes.
+            model = await service.DetailAsync(id, User, ct);
+            if (model is null) return NotFound();
             ModelState.AddModelError(result.FieldName is null ? "" : (prefix.Length == 0 ? "" : prefix + ".") + result.FieldName, result.ErrorMessage!);
         }
         if (input is AssignTechnicianInput assignment) model.Assignment = assignment;
         if (input is DiagnosisInput diagnosis) model.DiagnosisForm = diagnosis;
         if (input is AddOperationInput operation) model.Operation = operation;
-        if (input is UsePartInput part)
-        {
-            // Another service may have changed the available stock while the procedure ran.
-            model = await service.DetailAsync(id, User, ct);
-            if (model is null) return NotFound();
-            model.Part = part;
-        }
+        if (input is UsePartInput part) model.Part = part;
         if (input is ChangeStatusInput transition) model.Transition = transition;
         return View("Details", model);
     }
