@@ -108,6 +108,8 @@ public class ServiceOrderConfiguration : IEntityTypeConfiguration<ServiceOrder>
 
         builder.HasIndex(s => s.Status);
         builder.HasIndex(s => s.OpenedAt);
+        builder.HasIndex(s => new { s.TechnicianId, s.Status, s.OpenedAt, s.Id }).IsDescending(false, false, true, true);
+        builder.HasIndex(s => new { s.DeviceId, s.OpenedAt, s.Id }).IsDescending(false, true, true);
 
         builder.HasOne(s => s.Device)
             .WithMany(d => d.ServiceOrders)

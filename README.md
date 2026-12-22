@@ -233,3 +233,9 @@ global.json                         .NET SDK sürüm seçimi
 Güncel migration'ları `dotnet ef database update --context ApplicationDbContext --project TechnicalService` ile uygulayın. Sonrasında PostgreSQL yöneticisiyle `scripts/setup-db-permissions.sql` dosyasını uygulama veritabanında çalıştırın. Ayrı runtime ve raporlama LOGIN'lerinin bağlantılarını user-secrets'te `ConnectionStrings:RuntimeConnection` ve `ConnectionStrings:ReportingConnection` olarak tutun; `DefaultConnection` migration sahibine ait kalır. Normal uygulama runtime bağlantısını, EF tooling migration bağlantısını kullanır. Parolalar Git'e eklenmez.
 
 Rapor ekranları `/Reports/OpenServices` adresinden açılır. Kurulum, yetkiler, frontend sözleşmesi ve doğrulama ayrıntıları: [Gün 11–13](docs/day-11-13-backend.md), [Gün 14–15](docs/day-14-15-backend.md).
+
+## Gün 16–18: Entegrasyon, performans ve xUnit
+
+Mevcut Razor formlarının tam servis akışı gerçek HTTP + PostgreSQL testleriyle doğrulanır. Testler ayrı geçici veritabanı ve sınırlı LOGIN'lerle çalışır; geliştirme verisi değiştirilmez. `dotnet test tests/TechnicalService.IntegrationTests` komutunu depo içinden çalıştırın. `dotnet run --project scripts/performance/Performance.csproj` ayrı DB'de 10.000 servis üretir ve indeks öncesi/sonrası EXPLAIN ANALYZE kanıtı yazar. Yerel yönetici bağlantısı ve araç yolları dahil önkoşullar: [Gün 16–18 backend](docs/day-16-18-backend.md). [Test sonuçları](docs/day16-18-test-results.md), [performans ölçümü](docs/performance/day17-results.md).
+
+Pull sonrası `dotnet ef database update --context ApplicationDbContext --project TechnicalService` ile yeni bileşik indeks migration'ını uygulayın.

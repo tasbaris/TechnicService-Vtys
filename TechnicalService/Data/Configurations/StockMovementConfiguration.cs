@@ -30,6 +30,7 @@ public class StockMovementConfiguration : IEntityTypeConfiguration<StockMovement
         });
 
         builder.HasKey(sm => sm.Id);
+        builder.HasIndex(sm => new { sm.SparePartId, sm.CreatedAt, sm.Id }).IsDescending(false, true, true);
 
         builder.Property(sm => sm.MovementType)
             .IsRequired()

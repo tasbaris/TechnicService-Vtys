@@ -83,47 +83,62 @@ public sealed class SparePartService(ApplicationDbContext db)
             return ServiceResult<int>.Fail("Parça kaydı değişti. Güncel bilgileri açıp yeniden deneyin.");
         }
         catch (DbUpdateException ex) when (ex.InnerException is PostgresException
-            { SqlState: PostgresErrorCodes.UniqueViolation, ConstraintName: "UQ_SpareParts_PartCode" })
+        { SqlState: PostgresErrorCodes.UniqueViolation, ConstraintName: "UQ_SpareParts_PartCode" })
         {
             return ServiceResult<int>.Fail("Bu parça kodu zaten kullanılıyor.", nameof(input.PartCode));
         }
 
+        catch (Exception ex) when (TechnicalService.Infrastructure.DatabaseErrors.TryDescribe(ex, out _))
+        {
+            TechnicalService.Infrastructure.DatabaseErrors.TryDescribe(ex, out var message);
+            return ServiceResult<int>.Fail(message);
+        }
         return ServiceResult<int>.Success(part.Id);
     }
 
     public async Task<ServiceResult> AddStockAsync(int id, StockEntryInput input, string userId, CancellationToken ct)
     {
-        if (input.Quantity <= 0)
-            return ServiceResult.Fail("Stok giriş miktarı pozitif olmalıdır.", nameof(input.Quantity));
-
-        if (input.Note?.Length > 500)
-            return ServiceResult.Fail("Not en fazla 500 karakter olabilir.", nameof(input.Note));
-
-        await using var transaction = await db.Database.BeginTransactionAsync(ct);
-        // Future part-usage operations must acquire the same part row lock.
-        var lockedParts = await db.SpareParts.FromSqlInterpolated(
-            $"SELECT *, xmin FROM \"SpareParts\" WHERE \"Id\" = {id} FOR UPDATE").ToListAsync(ct);
-        var part = lockedParts.SingleOrDefault();
-
-        if (part is null) return ServiceResult.NotFound();
-        await db.Entry(part).ReloadAsync(ct);
-        if (!part.IsActive) return ServiceResult.Fail("Pasif parçaya stok girişi yapılamaz.");
-        if (input.Quantity > int.MaxValue - part.StockQuantity)
-            return ServiceResult.Fail("Toplam stok miktarı izin verilen sınırı aşıyor.", nameof(input.Quantity));
-
-        part.StockQuantity += input.Quantity;
-        db.StockMovements.Add(new StockMovement
+        try
         {
-            SparePartId = part.Id,
-            MovementType = StockMovementType.StockIn,
-            QuantityChange = input.Quantity,
-            PerformedByUserId = userId,
-            Note = string.IsNullOrWhiteSpace(input.Note) ? null : input.Note.Trim(),
-            CreatedAt = DateTime.UtcNow
-        });
-        await db.SaveChangesAsync(ct);
-        await transaction.CommitAsync(ct);
 
-        return ServiceResult.Success();
+            if (input.Quantity <= 0)
+                return ServiceResult.Fail("Stok giriş miktarı pozitif olmalıdır.", nameof(input.Quantity));
+
+            if (input.Note?.Length > 500)
+                return ServiceResult.Fail("Not en fazla 500 karakter olabilir.", nameof(input.Note));
+
+            await using var transaction = await db.Database.BeginTransactionAsync(ct);
+            // Future part-usage operations must acquire the same part row lock.
+            var lockedParts = await db.SpareParts.FromSqlInterpolated(
+                $"SELECT *, xmin FROM \"SpareParts\" WHERE \"Id\" = {id} FOR UPDATE").ToListAsync(ct);
+            var part = lockedParts.SingleOrDefault();
+
+            if (part is null) return ServiceResult.NotFound();
+            await db.Entry(part).ReloadAsync(ct);
+            if (!part.IsActive) return ServiceResult.Fail("Pasif parçaya stok girişi yapılamaz.");
+            if (input.Quantity > int.MaxValue - part.StockQuantity)
+                return ServiceResult.Fail("Toplam stok miktarı izin verilen sınırı aşıyor.", nameof(input.Quantity));
+
+            part.StockQuantity += input.Quantity;
+            db.StockMovements.Add(new StockMovement
+            {
+                SparePartId = part.Id,
+                MovementType = StockMovementType.StockIn,
+                QuantityChange = input.Quantity,
+                PerformedByUserId = userId,
+                Note = string.IsNullOrWhiteSpace(input.Note) ? null : input.Note.Trim(),
+                CreatedAt = DateTime.UtcNow
+            });
+            await db.SaveChangesAsync(ct);
+            await transaction.CommitAsync(ct);
+
+            return ServiceResult.Success();
+
+        }
+        catch (Exception ex) when (TechnicalService.Infrastructure.DatabaseErrors.TryDescribe(ex, out _))
+        {
+            TechnicalService.Infrastructure.DatabaseErrors.TryDescribe(ex, out var message);
+            return ServiceResult.Fail(message);
+        }
     }
 }

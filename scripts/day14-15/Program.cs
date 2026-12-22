@@ -38,7 +38,7 @@ if(args.Contains("--fresh"))
         await empty.Database.MigrateAsync();
         await using var emptyReports=new ReportingDbContext(new DbContextOptionsBuilder<ReportingDbContext>().UseNpgsql(fresh.ConnectionString).Options);
         var reports=new ReportService(emptyReports);
-        Check((await empty.Database.GetAppliedMigrationsAsync()).Count()==3,"Boş DB üzerinde üç migration kurulumu");
+        Check((await empty.Database.GetAppliedMigrationsAsync()).Count()==empty.Database.GetMigrations().Count(),"Boş DB üzerinde tüm migration kurulumu");
         Check((await reports.OpenAsync(new(),default)).TotalCount==0 && (await reports.WorkloadAsync(new(),default)).TotalCount==0 &&
             (await reports.LowStockAsync(new(),default)).TotalCount==0 && (await reports.HistoryAsync(new(),default)).TotalCount==0 &&
             (await reports.MonthlyAsync(new(),default)).TotalCount==0 && (await reports.MaskedAsync(new(),default)).TotalCount==0,"Boş DB üzerinde altı view ve rapor çalışır");

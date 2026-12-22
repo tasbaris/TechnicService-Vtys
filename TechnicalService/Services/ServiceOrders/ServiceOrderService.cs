@@ -20,25 +20,35 @@ public sealed partial class ServiceOrderService(ApplicationDbContext db)
 
     public async Task<ServiceResult<string>> CreateAsync(CreateServiceOrderViewModel input, string userId, CancellationToken ct = default)
     {
-        var complaint = input.Complaint?.Trim();
-        if (string.IsNullOrWhiteSpace(complaint) || complaint.Length > 2000)
-            return ServiceResult<string>.Fail("Şikâyet 1–2000 karakter olmalıdır.", nameof(input.Complaint));
-        // Locks prevent device/customer deactivation or transfer during the opening transaction.
-        await using var transaction = await db.Database.BeginTransactionAsync(ct);
-        var devices = await db.Devices.FromSqlInterpolated($"SELECT * FROM \"Devices\" WHERE \"Id\" = {input.DeviceId} FOR UPDATE").ToListAsync(ct);
-        var device = devices.SingleOrDefault();
-        if (device is null || !device.IsActive)
-            return ServiceResult<string>.Fail("Aktif bir cihaz seçiniz.", nameof(input.DeviceId));
-        var customers = await db.Customers.FromSqlInterpolated($"SELECT * FROM \"Customers\" WHERE \"Id\" = {device.CustomerId} FOR UPDATE").ToListAsync(ct);
-        if (!customers.Single().IsActive)
-            return ServiceResult<string>.Fail("Pasif müşteriye servis açılamaz.", nameof(input.DeviceId));
-        var now = DateTime.UtcNow;
-        var order = new ServiceOrder { DeviceId = device.Id, Complaint = complaint, CreatedByUserId = userId, OpenedAt = now };
-        order.StatusHistories.Add(new ServiceStatusHistory { NewStatus = ServiceStatus.Accepted, ChangedByUserId = userId, ChangedAt = now, Note = "Servis açıldı." });
-        db.ServiceOrders.Add(order);
-        await db.SaveChangesAsync(ct);
-        await transaction.CommitAsync(ct);
-        return ServiceResult<string>.Success(order.ServiceNumber);
+        try
+        {
+
+            var complaint = input.Complaint?.Trim();
+            if (string.IsNullOrWhiteSpace(complaint) || complaint.Length > 2000)
+                return ServiceResult<string>.Fail("Şikâyet 1–2000 karakter olmalıdır.", nameof(input.Complaint));
+            // Locks prevent device/customer deactivation or transfer during the opening transaction.
+            await using var transaction = await db.Database.BeginTransactionAsync(ct);
+            var devices = await db.Devices.FromSqlInterpolated($"SELECT * FROM \"Devices\" WHERE \"Id\" = {input.DeviceId} FOR UPDATE").ToListAsync(ct);
+            var device = devices.SingleOrDefault();
+            if (device is null || !device.IsActive)
+                return ServiceResult<string>.Fail("Aktif bir cihaz seçiniz.", nameof(input.DeviceId));
+            var customers = await db.Customers.FromSqlInterpolated($"SELECT * FROM \"Customers\" WHERE \"Id\" = {device.CustomerId} FOR UPDATE").ToListAsync(ct);
+            if (!customers.Single().IsActive)
+                return ServiceResult<string>.Fail("Pasif müşteriye servis açılamaz.", nameof(input.DeviceId));
+            var now = DateTime.UtcNow;
+            var order = new ServiceOrder { DeviceId = device.Id, Complaint = complaint, CreatedByUserId = userId, OpenedAt = now };
+            order.StatusHistories.Add(new ServiceStatusHistory { NewStatus = ServiceStatus.Accepted, ChangedByUserId = userId, ChangedAt = now, Note = "Servis açıldı." });
+            db.ServiceOrders.Add(order);
+            await db.SaveChangesAsync(ct);
+            await transaction.CommitAsync(ct);
+            return ServiceResult<string>.Success(order.ServiceNumber);
+
+        }
+        catch (Exception ex) when (TechnicalService.Infrastructure.DatabaseErrors.TryDescribe(ex, out _))
+        {
+            TechnicalService.Infrastructure.DatabaseErrors.TryDescribe(ex, out var message);
+            return ServiceResult<string>.Fail(message);
+        }
     }
 
     public async Task<ServiceOrderListViewModel> ListAsync(ServiceOrderFilter filter, string? technicianId, CancellationToken ct = default)

@@ -32,13 +32,25 @@ public sealed partial class ServiceOrderService
         var canEdit = Open(order);
         var model = new ServiceOrderDetailViewModel
         {
-            CompletedAt = order.CompletedAt, DeliveredAt = order.DeliveredAt,
+            CompletedAt = order.CompletedAt,
+            DeliveredAt = order.DeliveredAt,
             CanComplete = canEdit && order.Status != ServiceStatus.Accepted && order.TechnicianId != null && !string.IsNullOrWhiteSpace(order.Diagnosis) && (order.ServiceOperations.Count > 0 || order.PartUsages.Count > 0),
             CanDeliver = Manager(user) && order.Status == ServiceStatus.Completed,
             UsedParts = order.PartUsages.OrderBy(p => p.UsedAt).ThenBy(p => p.Id).Select(p => new UsedPartItem(p.SparePart.Name, p.Quantity, p.UnitPriceAtUsage, p.UsedAt)).ToList(),
-            Id = id, CustomerId = order.Device.CustomerId, DeviceId = order.DeviceId, SerialNumber = order.Device.SerialNumber, TechnicianName = order.Technician == null ? null : order.Technician.FirstName + " " + order.Technician.LastName, ServiceNumber = order.ServiceNumber, CustomerName = order.Device.Customer.FirstName + " " + order.Device.Customer.LastName,
-            DeviceName = order.Device.Brand + " " + order.Device.Model, Complaint = order.Complaint, Diagnosis = order.Diagnosis,
-            TechnicianId = order.TechnicianId, Status = order.Status, OpenedAt = order.OpenedAt, CanAssign = canEdit && Manager(user),
+            Id = id,
+            CustomerId = order.Device.CustomerId,
+            DeviceId = order.DeviceId,
+            SerialNumber = order.Device.SerialNumber,
+            TechnicianName = order.Technician == null ? null : order.Technician.FirstName + " " + order.Technician.LastName,
+            ServiceNumber = order.ServiceNumber,
+            CustomerName = order.Device.Customer.FirstName + " " + order.Device.Customer.LastName,
+            DeviceName = order.Device.Brand + " " + order.Device.Model,
+            Complaint = order.Complaint,
+            Diagnosis = order.Diagnosis,
+            TechnicianId = order.TechnicianId,
+            Status = order.Status,
+            OpenedAt = order.OpenedAt,
+            CanAssign = canEdit && Manager(user),
             Assignment = new() { TechnicianId = order.TechnicianId ?? "" },
             DiagnosisForm = new() { Diagnosis = order.Diagnosis ?? "" },
             Operations = order.ServiceOperations.OrderBy(o => o.CreatedAt).ThenBy(o => o.Id).Select(o => new LaborItem(o.OperationType.Name, o.Description, o.AppliedLaborPrice, o.CreatedAt)).ToList(),
@@ -46,7 +58,8 @@ public sealed partial class ServiceOrderService
             {
                 ChangedByName = (h.ChangedByUser.FirstName + " " + h.ChangedByUser.LastName).Trim()
             }).ToList(),
-            LaborTotal = order.ServiceOperations.Sum(o => o.AppliedLaborPrice), PartsTotal = order.PartUsages.Sum(p => p.Quantity * p.UnitPriceAtUsage)
+            LaborTotal = order.ServiceOperations.Sum(o => o.AppliedLaborPrice),
+            PartsTotal = order.PartUsages.Sum(p => p.Quantity * p.UnitPriceAtUsage)
         };
         model.DurationHours = await db.Database.SqlQuery<decimal?>($"SELECT fn_service_duration_hours({id}) AS \"Value\"").SingleAsync(ct);
         var databaseTotal = await db.Database.SqlQuery<decimal>($"SELECT fn_service_total({id}) AS \"Value\"").SingleAsync(ct);
@@ -65,18 +78,28 @@ public sealed partial class ServiceOrderService
     // All workflow writers lock the same service row; future part/completion writers must do likewise.
     private async Task<ServiceResult> MutateAsync(int id, ClaimsPrincipal user, Func<ServiceOrder, Task<ServiceResult>> action, CancellationToken ct)
     {
-        await using var transaction = await db.Database.BeginTransactionAsync(ct);
-        var orders = await db.ServiceOrders.FromSqlInterpolated($"SELECT *, xmin FROM \"ServiceOrders\" WHERE \"Id\" = {id} FOR UPDATE").ToListAsync(ct);
-        var order = orders.SingleOrDefault();
-        if (order is null) return ServiceResult.NotFound();
-        await db.Entry(order).ReloadAsync(ct);
-        if (!Accessible(order, user)) return ServiceResult.NotFound();
-        if (!Open(order)) return ServiceResult.Fail("Kapalı serviste değişiklik yapılamaz.");
-        var result = await action(order);
-        if (!result.Succeeded) return result;
-        await db.SaveChangesAsync(ct);
-        await transaction.CommitAsync(ct);
-        return result;
+        try
+        {
+
+            await using var transaction = await db.Database.BeginTransactionAsync(ct);
+            var orders = await db.ServiceOrders.FromSqlInterpolated($"SELECT *, xmin FROM \"ServiceOrders\" WHERE \"Id\" = {id} FOR UPDATE").ToListAsync(ct);
+            var order = orders.SingleOrDefault();
+            if (order is null) return ServiceResult.NotFound();
+            await db.Entry(order).ReloadAsync(ct);
+            if (!Accessible(order, user)) return ServiceResult.NotFound();
+            if (!Open(order)) return ServiceResult.Fail("Kapalı serviste değişiklik yapılamaz.");
+            var result = await action(order);
+            if (!result.Succeeded) return result;
+            await db.SaveChangesAsync(ct);
+            await transaction.CommitAsync(ct);
+            return result;
+
+        }
+        catch (Exception ex) when (TechnicalService.Infrastructure.DatabaseErrors.TryDescribe(ex, out _))
+        {
+            TechnicalService.Infrastructure.DatabaseErrors.TryDescribe(ex, out var message);
+            return ServiceResult.Fail(message);
+        }
     }
 
     public Task<ServiceResult> AssignAsync(int id, AssignTechnicianInput input, ClaimsPrincipal user, CancellationToken ct = default) => MutateAsync(id, user, async order =>

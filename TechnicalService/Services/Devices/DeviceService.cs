@@ -364,7 +364,7 @@ public sealed class DeviceService : IDeviceService
             await _context.SaveChangesAsync(ct);
             return ServiceResult<int>.Success(device.Id);
         }
-        catch (DbUpdateException ex)
+        catch (DbUpdateException ex) when (TechnicalService.Infrastructure.DatabaseErrors.TryDescribe(ex, out _))
         {
             var (errorMessage, fieldName) = TranslateDbUpdateException(ex);
             return ServiceResult<int>.Fail(errorMessage, fieldName);
@@ -459,7 +459,7 @@ public sealed class DeviceService : IDeviceService
             await _context.SaveChangesAsync(ct);
             return ServiceResult.Success();
         }
-        catch (DbUpdateException ex)
+        catch (DbUpdateException ex) when (TechnicalService.Infrastructure.DatabaseErrors.TryDescribe(ex, out _))
         {
             var (errorMessage, fieldName) = TranslateDbUpdateException(ex);
             return ServiceResult.Fail(errorMessage, fieldName);
@@ -606,7 +606,8 @@ public sealed class DeviceService : IDeviceService
             }
         }
 
-        return ("Cihaz kaydı sırasında bir veritabanı hatası oluştu.", null);
+        TechnicalService.Infrastructure.DatabaseErrors.TryDescribe(ex, out var message);
+        return (message, null);
     }
 
     private static string EscapeLikePattern(string value) =>

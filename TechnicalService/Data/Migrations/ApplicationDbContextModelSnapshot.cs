@@ -480,13 +480,15 @@ namespace TechnicalService.Data.Migrations
 
                     b.HasIndex("CreatedByUserId");
 
-                    b.HasIndex("DeviceId");
-
                     b.HasIndex("OpenedAt");
 
                     b.HasIndex("Status");
 
-                    b.HasIndex("TechnicianId");
+                    b.HasIndex("DeviceId", "OpenedAt", "Id")
+                        .IsDescending(false, true, true);
+
+                    b.HasIndex("TechnicianId", "Status", "OpenedAt", "Id")
+                        .IsDescending(false, false, true, true);
 
                     b.ToTable("ServiceOrders", null, t =>
                         {
@@ -663,7 +665,8 @@ namespace TechnicalService.Data.Migrations
 
                     b.HasIndex("PerformedByUserId");
 
-                    b.HasIndex("SparePartId");
+                    b.HasIndex("SparePartId", "CreatedAt", "Id")
+                        .IsDescending(false, true, true);
 
                     b.ToTable("StockMovements", null, t =>
                         {

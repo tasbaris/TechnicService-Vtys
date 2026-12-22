@@ -83,7 +83,7 @@ builder.Services.AddDbContext<ReportingDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("ReportingConnection") ?? connectionString)
         .UseQueryTrackingBehavior(QueryTrackingBehavior.NoTracking));
 builder.Services.AddScoped<TechnicalService.Services.Reports.ReportService>();
-builder.Services.AddControllersWithViews();
+builder.Services.AddControllersWithViews(options => options.Filters.Add<TechnicalService.Infrastructure.UnhandledExceptionFilter>());
 
 var app = builder.Build();
 
