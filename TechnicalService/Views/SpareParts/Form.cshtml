@@ -11,7 +11,7 @@
         <h1 class="page-title">@ViewData["Title"]</h1>
         <p>Parça bilgilerini, güncel birim fiyatı ve kritik stok eşiğini kaydedin.</p>
     </header>
-    <form asp-action="@(partId.HasValue ? "Edit" : "Create")" asp-route-id="@partId" method="post" class="identity-form">
+    <form asp-action="@(partId.HasValue ? "Edit" : "Create")" asp-route-id="@partId" method="post" data-submit-once class="identity-form">
         <div asp-validation-summary="ModelOnly" class="alert alert-danger identity-errors" role="alert" tabindex="-1"></div>
         <div class="identity-fields">
             <div class="identity-field">

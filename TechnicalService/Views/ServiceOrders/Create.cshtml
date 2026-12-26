@@ -23,7 +23,7 @@
         <div class="alert alert-warning" role="status">Servis açılabilecek aktif müşteri ve cihaz kaydı bulunamadı.</div>
     }
 
-    <form asp-controller="ServiceOrders" asp-action="Create" method="post" class="identity-form">
+    <form asp-controller="ServiceOrders" asp-action="Create" method="post" data-submit-once class="identity-form">
         <div asp-validation-summary="ModelOnly" class="alert alert-danger identity-errors" role="alert" tabindex="-1"></div>
         <div class="identity-field">
             <label asp-for="DeviceId" class="form-label">Müşteri ve cihaz</label>

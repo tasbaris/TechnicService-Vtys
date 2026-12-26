@@ -11,7 +11,7 @@
         <p>Ekip üyesinin bilgilerini girin ve uygulama rolünü seçin.</p>
     </header>
 
-    <form asp-controller="Users" asp-action="Create" method="post" class="identity-form">
+    <form asp-controller="Users" asp-action="Create" method="post" data-submit-once class="identity-form">
         <div asp-validation-summary="ModelOnly" class="alert alert-danger identity-errors" role="alert" tabindex="-1"></div>
 
         <fieldset class="identity-section">

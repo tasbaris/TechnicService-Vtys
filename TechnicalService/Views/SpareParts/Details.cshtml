@@ -32,7 +32,7 @@
     <h2 id="stock-entry-title">Stok girişi</h2>
     @if (Model.Part.IsActive)
     {
-        <form asp-action="StockIn" asp-route-id="@Model.Part.Id" method="post" class="identity-form service-work-form">
+        <form asp-action="StockIn" asp-route-id="@Model.Part.Id" method="post" data-submit-once class="identity-form service-work-form">
             <div asp-validation-summary="ModelOnly" class="alert alert-danger identity-errors" role="alert" tabindex="-1"></div>
             <div class="identity-field">
                 <label asp-for="Entry.Quantity" class="form-label">Giriş miktarı (adet)</label>

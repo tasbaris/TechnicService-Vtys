@@ -69,7 +69,7 @@
         }
         else
         {
-            <form asp-action="Assign" asp-route-id="@Model.Id" method="post" class="identity-form service-assignment">
+            <form asp-action="Assign" asp-route-id="@Model.Id" method="post" data-submit-once class="identity-form service-assignment">
                 <div class="identity-field">
                     <label asp-for="Assignment.TechnicianId" class="form-label">Teknisyen</label>
                     <select asp-for="Assignment.TechnicianId" class="form-select" aria-describedby="assignment-error" required>
@@ -91,7 +91,7 @@
     <h2 id="status-title">Servis durumu</h2>
     @if (Model.AllowedStatuses.Count > 0)
     {
-        <form asp-action="ChangeStatus" asp-route-id="@Model.Id" method="post"
+        <form asp-action="ChangeStatus" asp-route-id="@Model.Id" method="post" data-submit-once
               class="identity-form service-work-form" data-service-status-form data-cancel-status="@ServiceStatus.Cancelled">
             <div class="identity-field">
                 <label asp-for="Transition.Status" class="form-label">Yeni durum</label>
@@ -137,7 +137,7 @@
     <h2 id="diagnosis-title">Arıza tespiti</h2>
     @if (canEdit)
     {
-        <form asp-action="Diagnose" asp-route-id="@Model.Id" method="post" class="identity-form service-work-form">
+        <form asp-action="Diagnose" asp-route-id="@Model.Id" method="post" data-submit-once class="identity-form service-work-form">
             <div class="identity-field">
                 <label asp-for="DiagnosisForm.Diagnosis" class="form-label">Tespit ve inceleme notu</label>
                 <textarea asp-for="DiagnosisForm.Diagnosis" class="form-control" rows="4" maxlength="4000"
@@ -169,7 +169,7 @@
     </div>
     @if (canEdit && Model.OperationTypes.Count > 0)
     {
-        <form asp-action="AddOperation" asp-route-id="@Model.Id" method="post" class="identity-form service-work-form">
+        <form asp-action="AddOperation" asp-route-id="@Model.Id" method="post" data-submit-once class="identity-form service-work-form">
             <div class="identity-fields">
                 <div class="identity-field">
                     <label asp-for="Operation.OperationTypeId" class="form-label">İşlem türü</label>

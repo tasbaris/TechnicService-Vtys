@@ -6,7 +6,7 @@
 <div class="user-create">
     <a class="form-back" asp-action="Index"><span aria-hidden="true">←</span> Müşteriler</a>
     <header class="identity-heading"><h1 class="page-title">Yeni müşteri</h1></header>
-    <form asp-action="Create" method="post" class="identity-form">
+    <form asp-action="Create" method="post" data-submit-once class="identity-form">
         <div asp-validation-summary="ModelOnly" class="alert alert-danger identity-errors" role="alert" tabindex="-1"></div>
         <div class="identity-fields">
             <div class="identity-field">

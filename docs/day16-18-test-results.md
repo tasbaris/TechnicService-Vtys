@@ -21,3 +21,16 @@ Gerçek PostgreSQL 17.11 üzerinde ayrı geçici DB ve sınırlı LOGIN bağlant
 | WorkflowTests.NonPositivePartQuantityIsRejected(quantity: 0) | Passed | 00:00:00.0387529 |
 | WorkflowTests.PricesAndDuration_AreBasedOnRecordedFacts | Passed | 00:00:00.1896849 |
 | WorkflowTests.ReportRoleCannotReadRawCustomersOrWrite_OnlyMaskedValuesReturned | Passed | 00:00:00.0089629 |
+
+## Gün 18 — Arayüz kullanıcı senaryoları
+
+Ana akış geçici PostgreSQL şemasında, Identity oturumları ve üretilen Razor formları üzerinden doğrulandı. Şema test bitiminde temizlendi.
+
+| Senaryo | Tekrar adımları | Beklenen ve gözlenen sonuç |
+|---|---|---|
+| Ana servis akışı | Danışmanla giriş yapın. Müşteri ve cihaz oluşturun, servis açıp teknisyen atayın. Atanmış teknisyenle incelemeye geçin, teşhis ve işçilik girin. Yönetici hesabıyla stok girişi yapın. Teknisyenle parçayı kullanıp servisi tamamlayın, danışmanla teslim edin. | Teslim durumu, servis tutarı ve kayıt müşteri geçmişi raporunda görünür. |
+| Geçersiz form | Teknisyenle negatif işçilik ücreti veya mevcut stoğu aşan parça miktarı gönderin. | Alan hatası veya stok hatası gösterilir, açıklama korunur ve başarı mesajı çıkmaz. |
+| Çift gönderim | Geçerli stok girişinde düğmeye iki kez basın veya formu yeniden gönderin. Ardından geri dönüşte formu yeniden açın. | Tek gönderim kabul edilir. Edge testinde geri dönüş için tetiklenen sayfa gösterme olayı düğmeyi yeniden etkinleştirir. |
+| Yetkisiz adres | Teknisyenle rapor, servis oluşturma veya atanmadığı servis adresine gidin. Tamamlanan servisi teknisyen hesabıyla teslim etmeye çalışın. | Rol kısıtlarında erişim reddine yönlendirilir. Atanmadığı servis için kayıt bilgisi gösterilmez. |
+
+Düzeltme öncesinde stok girişi ve işçilik formlarında gönderim sürerken düğmeye yeniden basılabiliyordu. Ortak gönderim kilidi yazma formlarına eklendi. Tarayıcı doğrulaması başarısız olduğunda ve onay iptal edildiğinde düğme kullanılabilir kalır. Bu kilit kullanıcı arayüzündeki tekrarları engeller.

@@ -1,9 +1,8 @@
-@model IReadOnlyList<TechnicalService.ViewModels.SpareParts.SparePartListItem>
+@model TechnicalService.ViewModels.SpareParts.SparePartPage
 @using TechnicalService.ViewModels.Shared
 @{
     ViewData["Title"] = "Parça ve stok";
     var currency = System.Globalization.CultureInfo.GetCultureInfo("tr-TR");
-    var criticalCount = Model.Count(part => part.IsCritical);
 }
 <header class="page-heading">
     <div>
@@ -13,40 +12,69 @@
     <a asp-action="Create" class="btn btn-primary action-button">+ Yeni parça</a>
 </header>
 
-@if (Model.Count == 0)
+<form asp-action="Index" method="get" class="record-filters" role="search" aria-label="Parça filtreleri">
+    <input type="hidden" name="pageSize" value="@Model.PageSize" />
+    <div class="identity-field">
+        <label for="part-search" class="form-label">Ara</label>
+        <input id="part-search" name="q" type="search" value="@Model.SearchTerm" class="form-control" placeholder="Parça adı veya kodu" />
+    </div>
+    <div class="identity-field">
+        <label for="part-status" class="form-label">Durum</label>
+        <select id="part-status" name="isActive" class="form-select">
+            <option value="">Tümü</option>
+            <option value="true" selected="@(Model.IsActiveFilter == true)">Aktif</option>
+            <option value="false" selected="@(Model.IsActiveFilter == false)">Pasif</option>
+        </select>
+    </div>
+    <button type="submit" class="btn btn-primary">Filtrele</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Temizle</a>
+</form>
+
+@if (!ViewData.ModelState.IsValid)
 {
-    <partial name="_EmptyList" model='new EmptyListViewModel("Henüz parça kaydı yok.", "İlk parçayı oluşturabilirsiniz.")' />
+    <div asp-validation-summary="All" class="alert alert-danger" role="alert"></div>
+}
+else if (Model.Items.Count == 0)
+{
+    if (Model.SearchTerm is not null || Model.IsActiveFilter.HasValue)
+    {
+        <partial name="_EmptyList" model='new EmptyListViewModel("Parça bulunamadı.", "Arama veya durum filtresini değiştirin.")' />
+    }
+    else
+    {
+        <partial name="_EmptyList" model='new EmptyListViewModel("Henüz parça kaydı yok.", "İlk parçayı oluşturabilirsiniz.")' />
+    }
 }
 else
 {
     <section class="directory" aria-label="Yedek parça listesi">
         <div class="directory-summary">
-            <h2>Parçalar <span>@Model.Count</span></h2>
-            <p>@criticalCount kritik stokta</p>
+            <h2>Parçalar <span>@Model.TotalCount</span></h2>
+            <p>@Model.CriticalCount kritik stokta</p>
         </div>
         <div class="table-responsive" tabindex="0" role="region" aria-label="Parça ve stok tablosu">
-            <table class="table record-table inventory-table">
-                <thead>
-                    <tr>
-                        <th scope="col">Parça</th>
-                        <th scope="col" class="text-end">Birim fiyat</th>
-                        <th scope="col" class="text-end">Stok</th>
-                        <th scope="col" class="text-end">Kritik eşik</th>
-                        <th scope="col">Durum</th>
+            <table role="table" class="table record-table record-stack inventory-table">
+                <thead role="rowgroup">
+                    <tr role="row">
+                        <th scope="col" role="columnheader">Parça</th>
+                        <th scope="col" role="columnheader" class="text-end">Birim fiyat</th>
+                        <th scope="col" role="columnheader" class="text-end">Stok</th>
+                        <th scope="col" role="columnheader" class="text-end">Kritik eşik</th>
+                        <th scope="col" role="columnheader">Durum</th>
                     </tr>
                 </thead>
-                <tbody>
-                @foreach (var part in Model)
+                <tbody role="rowgroup">
+                @foreach (var part in Model.Items)
                 {
-                    <tr>
-                        <th scope="row">
+                    <tr role="row">
+                        <th scope="row" role="rowheader">
                             <a asp-action="Details" asp-route-id="@part.Id">@part.Name</a>
                             <span class="person-email">@part.PartCode</span>
                         </th>
-                        <td class="text-end labor-price">@part.UnitPrice.ToString("C2", currency)</td>
-                        <td class="text-end">@part.StockQuantity</td>
-                        <td class="text-end">@part.CriticalStockThreshold</td>
-                        <td>
+                        <td role="cell" class="text-end labor-price"><span class="record-cell-label" aria-hidden="true">Birim fiyat</span>@part.UnitPrice.ToString("C2", currency)</td>
+                        <td role="cell" class="text-end"><span class="record-cell-label" aria-hidden="true">Stok</span>@part.StockQuantity</td>
+                        <td role="cell" class="text-end"><span class="record-cell-label" aria-hidden="true">Kritik eşik</span>@part.CriticalStockThreshold</td>
+                        <td role="cell"><span class="record-cell-label" aria-hidden="true">Durum</span>
                             @if (part.IsCritical)
                             {
                                 <span class="account-status service-status-waiting">Kritik stok</span>
@@ -62,4 +90,9 @@ else
             </table>
         </div>
     </section>
+}
+
+@if (Model.TotalPages > 1)
+{
+    <partial name="_RecordPagination" model='("SpareParts", Model.SearchTerm, Model.IsActiveFilter, (int?)null, Model.CurrentPage, Model.TotalPages, Model.PageSize)' />
 }

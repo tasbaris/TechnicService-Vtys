@@ -36,6 +36,10 @@ if (statusForm) {
     updateStatusAction();
 
     statusForm.addEventListener("submit", event => {
+        if (submit.disabled) {
+            event.preventDefault();
+            return;
+        }
         if (!statusForm.checkValidity()) {
             event.preventDefault();
             statusForm.reportValidity();
@@ -62,54 +66,39 @@ if (statusForm) {
     status.addEventListener("change", () => note.setCustomValidity(""));
 }
 
-
-const partUseForm = document.querySelector("[data-part-use-form]");
-if (partUseForm) {
-    const submit = partUseForm.querySelector("[data-part-use-submit]");
-    const originalLabel = submit.textContent;
-
-    partUseForm.addEventListener("submit", event => {
-        if (submit.disabled) {
-            event.preventDefault();
-            return;
-        }
-
-        if (event.defaultPrevented || !partUseForm.checkValidity()
-            || (window.jQuery?.fn.valid && !window.jQuery(partUseForm).valid())) {
-            event.preventDefault();
-            partUseForm.reportValidity();
-            return;
-        }
-
-        submit.disabled = true;
-        submit.textContent = "Kaydediliyor…";
-        partUseForm.setAttribute("aria-busy", "true");
-    });
-
-    window.addEventListener("pageshow", () => {
-        submit.disabled = false;
-        submit.textContent = originalLabel;
-        partUseForm.removeAttribute("aria-busy");
-    });
-}
-
-
-document.querySelectorAll("form[data-confirm-action]").forEach(form => {
+document.querySelectorAll("form[data-submit-once]").forEach(form => {
     const button = form.querySelector("button[type='submit']");
     const label = button.textContent;
+    let submitting = false;
 
     form.addEventListener("submit", event => {
-        if (button.disabled || !window.confirm(form.dataset.confirmAction)) {
+        if (event.defaultPrevented) return;
+
+        if (submitting) {
             event.preventDefault();
             return;
         }
 
+        const validator = window.jQuery?.data(form, "validator");
+        if (!form.checkValidity() || (validator && !validator.form())) {
+            event.preventDefault();
+            form.reportValidity();
+            return;
+        }
+
+        if (form.dataset.confirmAction && !window.confirm(form.dataset.confirmAction)) {
+            event.preventDefault();
+            return;
+        }
+
+        submitting = true;
         button.disabled = true;
         button.textContent = "Kaydediliyor…";
         form.setAttribute("aria-busy", "true");
     });
 
     window.addEventListener("pageshow", () => {
+        submitting = false;
         button.disabled = false;
         button.textContent = label;
         form.removeAttribute("aria-busy");

@@ -35,7 +35,7 @@
 
     @if (Model.CanComplete)
     {
-        <form asp-action="Complete" asp-route-id="@Model.Id" method="post" class="service-completion-action"
+        <form asp-action="Complete" asp-route-id="@Model.Id" method="post" data-submit-once class="service-completion-action"
               data-confirm-action="Servisi tamamlamak istediğinizden emin misiniz? Tamamlanan kayıt düzenlemeye kapanır.">
             <button type="submit" class="btn btn-primary action-button">Servisi tamamla</button>
             <p class="field-hint">Tamamlanan servise yeni işçilik veya parça eklenemez.</p>
@@ -43,7 +43,7 @@
     }
     else if (Model.CanDeliver)
     {
-        <form asp-action="Deliver" asp-route-id="@Model.Id" method="post" class="service-completion-action"
+        <form asp-action="Deliver" asp-route-id="@Model.Id" method="post" data-submit-once class="service-completion-action"
               data-confirm-action="Cihazın müşteriye teslim edildiğini onaylıyor musunuz?">
             <button type="submit" class="btn btn-primary action-button">Teslimi onayla</button>
         </form>

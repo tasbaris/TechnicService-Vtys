@@ -27,7 +27,7 @@
 
     @if (canUsePart)
     {
-        <form asp-action="UsePart" asp-route-id="@Model.Id" method="post" class="identity-form service-work-form" data-part-use-form>
+        <form asp-action="UsePart" asp-route-id="@Model.Id" method="post" data-submit-once class="identity-form service-work-form">
             <div class="identity-fields">
                 <div class="identity-field">
                     <label asp-for="Part.SparePartId" class="form-label">Parça</label>
@@ -52,7 +52,7 @@
                 </div>
             </div>
             <div>
-                <button type="submit" class="btn btn-primary action-button" data-part-use-submit>+ Parça ekle</button>
+                <button type="submit" class="btn btn-primary action-button">+ Parça ekle</button>
             </div>
         </form>
     }
