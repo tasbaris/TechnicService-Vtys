@@ -47,3 +47,7 @@ public sealed class SparePartDetailViewModel
     public IReadOnlyList<StockMovementItem> Movements { get; init; } = [];
     public StockEntryInput Entry { get; set; } = new() { Quantity = 1 };
 }
+
+public sealed record SparePartPage(
+    IReadOnlyList<SparePartListItem> Items, string? SearchTerm, bool? IsActiveFilter,
+    int CurrentPage, int PageSize, int TotalCount, int TotalPages, int CriticalCount);

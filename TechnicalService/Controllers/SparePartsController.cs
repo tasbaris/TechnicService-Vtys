@@ -11,7 +11,14 @@ namespace TechnicalService.Controllers;
 public sealed class SparePartsController(SparePartService service) : Controller
 {
     [HttpGet]
-    public async Task<IActionResult> Index(CancellationToken ct) => View(await service.ListAsync(ct));
+    public async Task<IActionResult> Index(string? q = null, bool? isActive = null, int page = 1, int pageSize = 10,
+        CancellationToken ct = default)
+    {
+        if (!ModelState.IsValid)
+            return View(new SparePartPage([], q, isActive, 1, 10, 0, 0, 0));
+
+        return View(await service.ListAsync(q, isActive, page, pageSize, ct));
+    }
 
     [HttpGet]
     public async Task<IActionResult> Details(int id, CancellationToken ct)

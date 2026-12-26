@@ -1249,3 +1249,98 @@ p.service-text {
         flex: 1 1 9rem;
     }
 }
+
+
+.page-heading > div,
+.directory,
+.table-responsive,
+.record-actions,
+.report-navigation {
+    min-width: 0;
+}
+
+.page-title,
+.page-description,
+.report-navigation a,
+.person-email {
+    overflow-wrap: anywhere;
+}
+
+.record-cell-label {
+    display: none;
+}
+
+.record-filters :is(.form-control, .form-select) {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.table-responsive:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+}
+
+@media (max-width: 767.98px) {
+    .record-table.record-stack,
+    .record-stack tbody {
+        display: block;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .record-stack thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    .record-stack tbody tr {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: .75rem;
+        padding: .875rem 1rem;
+    }
+
+    .record-stack tbody tr + tr {
+        border-top: 1px solid var(--line);
+    }
+
+    .record-table.record-stack tbody tr > * {
+        min-width: 0;
+        padding: 0;
+        border: 0;
+    }
+
+    .record-stack tbody th {
+        grid-column: 1 / -1;
+    }
+
+    .record-stack .text-end {
+        text-align: start !important;
+    }
+
+    .record-stack .labor-price,
+    .record-stack time {
+        white-space: normal;
+    }
+
+    .record-cell-label {
+        display: block;
+        margin-bottom: .125rem;
+        color: var(--muted-text);
+        font-size: .8125rem;
+        font-weight: 500;
+    }
+
+    .record-filters .identity-field,
+    .record-filters .identity-field:first-of-type {
+        flex: 1 1 9rem;
+    }
+
+    .record-filters input[type="date"] {
+        width: 100%;
+    }
+}

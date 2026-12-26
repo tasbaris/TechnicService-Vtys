@@ -59,20 +59,20 @@ else
     <section class="directory" aria-label="Servis kayıtları">
         <div class="directory-summary"><h2>Kayıtlar <span>@Model.TotalCount</span></h2></div>
         <div class="table-responsive" tabindex="0" role="region" aria-label="Servis tablosu">
-            <table class="table record-table service-list-table">
-                <thead>
-                    <tr><th scope="col">Servis no</th><th scope="col">Müşteri</th><th scope="col">Cihaz</th><th scope="col">Teknisyen</th><th scope="col">Durum</th><th scope="col">Açılış</th></tr>
+            <table role="table" class="table record-table record-stack service-list-table">
+                <thead role="rowgroup">
+                    <tr role="row"><th scope="col" role="columnheader">Servis no</th><th scope="col" role="columnheader">Müşteri</th><th scope="col" role="columnheader">Cihaz</th><th scope="col" role="columnheader">Teknisyen</th><th scope="col" role="columnheader">Durum</th><th scope="col" role="columnheader">Açılış</th></tr>
                 </thead>
-                <tbody>
+                <tbody role="rowgroup">
                 @foreach (var order in Model.Items)
                 {
-                    <tr>
-                        <th scope="row"><a asp-action="Details" asp-route-id="@order.Id">@order.ServiceNumber</a></th>
-                        <td>@order.CustomerName</td>
-                        <td>@order.DeviceName</td>
-                        <td>@(order.TechnicianName ?? "Atanmadı")</td>
-                        <td><partial name="_ServiceStatus" model="order.Status" /></td>
-                        <td><time datetime="@order.OpenedAt.ToString("O")">@TimeZoneInfo.ConvertTimeFromUtc(order.OpenedAt, timeZone).ToString("dd.MM.yyyy")</time></td>
+                    <tr role="row">
+                        <th scope="row" role="rowheader"><a asp-action="Details" asp-route-id="@order.Id">@order.ServiceNumber</a></th>
+                        <td role="cell"><span class="record-cell-label" aria-hidden="true">Müşteri</span>@order.CustomerName</td>
+                        <td role="cell"><span class="record-cell-label" aria-hidden="true">Cihaz</span>@order.DeviceName</td>
+                        <td role="cell"><span class="record-cell-label" aria-hidden="true">Teknisyen</span>@(order.TechnicianName ?? "Atanmadı")</td>
+                        <td role="cell"><span class="record-cell-label" aria-hidden="true">Durum</span><partial name="_ServiceStatus" model="order.Status" /></td>
+                        <td role="cell"><span class="record-cell-label" aria-hidden="true">Açılış</span><time datetime="@order.OpenedAt.ToString("O")">@TimeZoneInfo.ConvertTimeFromUtc(order.OpenedAt, timeZone).ToString("dd.MM.yyyy")</time></td>
                     </tr>
                 }
                 </tbody>

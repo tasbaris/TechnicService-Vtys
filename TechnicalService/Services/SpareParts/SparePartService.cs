@@ -10,11 +10,33 @@ namespace TechnicalService.Services.SpareParts;
 
 public sealed class SparePartService(ApplicationDbContext db)
 {
-    public async Task<IReadOnlyList<SparePartListItem>> ListAsync(CancellationToken ct) =>
-        await db.SpareParts.AsNoTracking().OrderBy(part => part.PartCode)
+    public async Task<SparePartPage> ListAsync(string? search, bool? isActive, int page, int pageSize, CancellationToken ct)
+    {
+        var query = db.SpareParts.AsNoTracking();
+        search = string.IsNullOrWhiteSpace(search) ? null : search.Trim();
+
+        if (search is not null)
+        {
+            var pattern = "%" + search.Replace("!", "!!").Replace("%", "!%").Replace("_", "!_") + "%";
+            query = query.Where(part => EF.Functions.ILike(part.PartCode, pattern, "!")
+                || EF.Functions.ILike(part.Name, pattern, "!"));
+        }
+
+        if (isActive.HasValue)
+            query = query.Where(part => part.IsActive == isActive.Value);
+
+        pageSize = pageSize < 1 ? 10 : Math.Min(pageSize, 50);
+        var total = await query.CountAsync(ct);
+        var totalPages = (int)Math.Ceiling(total / (double)pageSize);
+        page = Math.Clamp(page, 1, Math.Max(1, totalPages));
+        var critical = await query.CountAsync(part => part.IsActive && part.StockQuantity <= part.CriticalStockThreshold, ct);
+        var items = await query.OrderBy(part => part.PartCode).ThenBy(part => part.Id)
+            .Skip((page - 1) * pageSize).Take(pageSize)
             .Select(part => new SparePartListItem(part.Id, part.PartCode, part.Name, part.UnitPrice,
                 part.StockQuantity, part.CriticalStockThreshold, part.IsActive))
             .ToListAsync(ct);
+        return new(items, search, isActive, page, pageSize, total, totalPages, critical);
+    }
 
     public async Task<SparePartDetailViewModel?> DetailAsync(int id, CancellationToken ct)
     {

@@ -30,7 +30,11 @@
         </select>
     </div>
     <button type="submit" class="btn btn-primary">Filtrele</button>
-    <a asp-action="Index" class="btn btn-outline-secondary">Temizle</a>
+    <a asp-action="Index" asp-route-customerId="@Model.CustomerIdFilter" class="btn btn-outline-secondary">Temizle</a>
+    @if (Model.CustomerIdFilter.HasValue)
+    {
+        <a asp-action="Index" class="btn btn-outline-secondary">Tüm cihazlar</a>
+    }
 </form>
 @if (Model.Items.Count == 0)
 {
@@ -41,19 +45,19 @@ else
     <section class="directory" aria-label="Cihazlar">
         <div class="directory-summary"><h2>Cihazlar <span>@Model.TotalCount</span></h2></div>
         <div class="table-responsive" tabindex="0" role="region" aria-label="Cihaz listesi">
-            <table class="table record-table">
-                <thead><tr><th scope="col">Cihaz</th><th scope="col">Müşteri</th><th scope="col">Durum</th><th scope="col">Servis</th></tr></thead>
-                <tbody>
+            <table role="table" class="table record-table record-stack">
+                <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Cihaz</th><th scope="col" role="columnheader">Müşteri</th><th scope="col" role="columnheader">Durum</th><th scope="col" role="columnheader">Servis</th></tr></thead>
+                <tbody role="rowgroup">
                 @foreach (var item in Model.Items)
                 {
-                    <tr>
-                        <th scope="row">
+                    <tr role="row">
+                        <th scope="row" role="rowheader">
                             <a asp-action="Details" asp-route-id="@item.Id">@item.Brand @item.Model</a>
                             <span class="person-email">@item.DeviceType · @(item.SerialNumber ?? "Seri numarası yok")</span>
                         </th>
-                        <td><a asp-controller="Customers" asp-action="Details" asp-route-id="@item.CustomerId">@item.CustomerFullName</a></td>
-                        <td><partial name="_RecordStatus" model="item.IsActive" /></td>
-                        <td>@item.ServiceOrderCount</td>
+                        <td role="cell"><span class="record-cell-label" aria-hidden="true">Müşteri</span><a asp-controller="Customers" asp-action="Details" asp-route-id="@item.CustomerId">@item.CustomerFullName</a></td>
+                        <td role="cell"><span class="record-cell-label" aria-hidden="true">Durum</span><partial name="_RecordStatus" model="item.IsActive" /></td>
+                        <td role="cell"><span class="record-cell-label" aria-hidden="true">Servis</span>@item.ServiceOrderCount</td>
                     </tr>
                 }
                 </tbody>
