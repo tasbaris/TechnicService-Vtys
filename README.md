@@ -131,7 +131,7 @@ dotnet restore TechnicalService/TechnicalService.csproj
 dotnet ef database update --context ApplicationDbContext --project TechnicalService/TechnicalService.csproj
 ```
 
-*(EF Core CLI kurulu değilse `dotnet tool install --global dotnet-ef` komutuyla kurabilirsiniz. Alternatif olarak idempotent SQL dosyası `scripts/migrations/001-initial-schema.sql` de mevcuttur.)*
+*(EF Core CLI kurulu değilse `dotnet tool install --global dotnet-ef` komutuyla kurabilirsiniz. Güncel tam SQL alternatifi `delivery/schema.sql` dosyasıdır; demo veri ve DB yetkileri için `delivery/README.md` izlenir.)*
 
 ### 4. Örnek veriyi yükleme ve idempotency kontrolü
 
@@ -243,3 +243,9 @@ Rapor ekranları `/Reports/OpenServices` adresinden açılır. Kurulum, yetkiler
 Mevcut Razor formlarının tam servis akışı gerçek HTTP + PostgreSQL testleriyle doğrulanır. Testler ayrı geçici veritabanı ve sınırlı LOGIN'lerle çalışır; geliştirme verisi değiştirilmez. `dotnet test tests/TechnicalService.IntegrationTests` komutunu depo içinden çalıştırın. `dotnet run --project scripts/performance/Performance.csproj` ayrı DB'de 10.000 servis üretir ve indeks öncesi/sonrası EXPLAIN ANALYZE kanıtı yazar. Yerel yönetici bağlantısı ve araç yolları dahil önkoşullar: [Gün 16–18 backend](docs/day-16-18-backend.md). [Test sonuçları](docs/day16-18-test-results.md), [performans ölçümü](docs/performance/day17-results.md).
 
 Pull sonrası `dotnet ef database update --context ApplicationDbContext --project TechnicalService` ile yeni bileşik indeks migration'ını uygulayın.
+
+## Son teslim — Gün 19–20
+
+Yeni bilgisayar/boş DB kurulumu için [teslim paketi kılavuzunu](delivery/README.md) izleyin. Tam şema `delivery/schema.sql`, temiz örnek veri `delivery/demo-data.sql`, yetkiler `scripts/setup-db-permissions.sql` dosyalarındadır. [Son teknik rapor](docs/final-technical-report.md), [temiz kurulum sonucu](docs/day20-clean-install-results.md), [8–10 dakikalık demo sırası](docs/demo-script.md).
+
+`dotnet run --project scripts/release-check/ReleaseCheck.csproj` iki geçici DB üzerinde migration/seed → SQL dışa aktarma → SQL ile boş kurulum → sınırlı login/HTTP doğrulamasını tekrarlar. Yerel macOS PostgreSQL yönetici ve araç yolu önkoşulları gün 16–18 belgesindeki gibidir. `python3 scripts/build-delivery.py` kaynak, SQL, kılavuz ve kanıtları `artifacts/TechnicalService-delivery.zip` içinde paketler; user-secrets/.git/bin/obj ve kişisel DB verisi dahil edilmez. Arşivde dosya SHA-256 manifesti, yanında ZIP SHA-256 dosyası bulunur.

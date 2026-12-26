@@ -3,7 +3,9 @@
 Bu belge, **Teknik Servis ve Cihaz Tamir Takibi** projesinin PostgreSQL 17 üzerinde oluşturulan ilişkisel veritabanı şemasını, normalizasyon kararlarını, anahtar/bütünlük stratejisini ve kısıt matrisini VTYS değerlendirme kriterleri (**K1, K2, K3, K4**) doğrultusunda belgeler.
 
 - **Kaynak Migration:** `TechnicalService/Data/Migrations/20261129201325_InitialCreate.cs`
-- **İdempotent SQL Çıktısı:** `scripts/migrations/001-initial-schema.sql`
+- **Son tam SQL çıktısı:** `delivery/schema.sql` (dört migration, rutinler, view'lar ve son indeksler).
+- **Tarihsel ilk şema:** `scripts/migrations/001-initial-schema.sql`; tek başına son teslim kurulumu değildir.
+- **Son teknik rapor:** [Nesneler, indeksler ve kriter matrisi](final-technical-report.md)
 - **Canlı Doğrulama Scripti:** `scripts/verify-day2-constraints.sql`
 
 ---

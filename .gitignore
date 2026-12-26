@@ -499,3 +499,6 @@ CLAUDE.md
 PLAN*.md
 docs/day-1-contract.md
 docs/requirements.md
+
+# Generated delivery archives
+/artifacts/

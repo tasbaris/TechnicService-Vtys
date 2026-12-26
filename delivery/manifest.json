@@ -1,0 +1,1027 @@
+{
+  "format": 1,
+  "base_commit": "b21bb8619ee31b191abd41f32dc739acb84b0c67",
+  "contents": "Source working tree plus clean demo SQL; manifest hashes identify the exact submitted files.",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "sha256": "16e0d6d4d6faeba56275496c0e5d06637d6e36312d1aed43a7b75b99ac23756b"
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "8305992dd9f767460b4680651eb4316a65730d077e2f9038c948a35cab76a268"
+    },
+    {
+      "path": "README.md",
+      "sha256": "e0a84b6aeb8215bd654c6b34c340579802bff050329c1d224405908faf393e42"
+    },
+    {
+      "path": "TechnicalService/Constants/RoleNames.cs",
+      "sha256": "968554d1e802fe5dd65ffd3630b8d61f3bcf95bc067312a2fb5bd7685b986eb0"
+    },
+    {
+      "path": "TechnicalService/Constants/ServiceStatusNames.cs",
+      "sha256": "fba1e984e3c6688a5575843e092b4b69acc609f5827a29685ffc466bd6ce60a7"
+    },
+    {
+      "path": "TechnicalService/Controllers/AccountController.cs",
+      "sha256": "f48c5375b810f038c2b25c454847d1ce090f991fa141f089de99356fde0c59f3"
+    },
+    {
+      "path": "TechnicalService/Controllers/CustomersController.cs",
+      "sha256": "c6c5f703840cbd9b4f6b197cecaad31294f93c148d97a3852cc6f6d64b183fb6"
+    },
+    {
+      "path": "TechnicalService/Controllers/DevicesController.cs",
+      "sha256": "34d95352a0694058088e79621f4cc12102cabac3a8bf9bd4af6cdc07805b46c4"
+    },
+    {
+      "path": "TechnicalService/Controllers/HomeController.cs",
+      "sha256": "c15788ab6563565017a7afa022c6d6d38d7122cd7102af33cd0b140cf6278699"
+    },
+    {
+      "path": "TechnicalService/Controllers/ReportsController.cs",
+      "sha256": "64d1b61e357e56c6811ddd6b564a33b76971b4ca75838776171b43dcc662f3ec"
+    },
+    {
+      "path": "TechnicalService/Controllers/ServiceOrdersController.cs",
+      "sha256": "18ac6a348164dd4eb3c6f729637f1869937396826b8f476c8052628dfc46d8e7"
+    },
+    {
+      "path": "TechnicalService/Controllers/SparePartsController.cs",
+      "sha256": "8285e7d4165bcc1c5752c0a3955d48ca6291d22c8a3499f33b1596d227845cd7"
+    },
+    {
+      "path": "TechnicalService/Controllers/UsersController.cs",
+      "sha256": "d6a61432f6e65b38be92dd22c0f6ac6e235d16c42415ef258b8188c68912ac25"
+    },
+    {
+      "path": "TechnicalService/Data/ApplicationDbContext.cs",
+      "sha256": "13f8fc8ba6cd65361ee07f0ca8edc5fb22b04d1116f5eb21330a75806c42e40e"
+    },
+    {
+      "path": "TechnicalService/Data/Configurations/ApplicationUserConfiguration.cs",
+      "sha256": "d28d7262b25e6f4175e3a3d9d83b8ca880fa58abf321baa9d8a2b63a1dd002bb"
+    },
+    {
+      "path": "TechnicalService/Data/Configurations/CustomerConfiguration.cs",
+      "sha256": "475d34a091a3b31e710a0d689d1a7952da6015ad5dd9152b960ea967c37e9697"
+    },
+    {
+      "path": "TechnicalService/Data/Configurations/DeviceConfiguration.cs",
+      "sha256": "8a6140f136a64b3cff3342b4d12b76ebaf5fdedabe495510502a114168ebc9ec"
+    },
+    {
+      "path": "TechnicalService/Data/Configurations/OperationTypeConfiguration.cs",
+      "sha256": "1e850ba5ea69227c4727efc214537d3090bcf08cd47283d4b46713bf3fae930b"
+    },
+    {
+      "path": "TechnicalService/Data/Configurations/PartUsageConfiguration.cs",
+      "sha256": "22c5d3af926b9f3bd804c10d7ddf2295ab038c5d07b35b0f00d927ce27174c76"
+    },
+    {
+      "path": "TechnicalService/Data/Configurations/ServiceOperationConfiguration.cs",
+      "sha256": "f581132336b11de0a26fd28cfb7fddd4ebe495dbf8ab20149a2967b8092891c9"
+    },
+    {
+      "path": "TechnicalService/Data/Configurations/ServiceOrderConfiguration.cs",
+      "sha256": "ccb53dbf548ed74faf1bf2a32bed836754a822adfa99de223fecf219ce0af2b9"
+    },
+    {
+      "path": "TechnicalService/Data/Configurations/ServiceStatusHistoryConfiguration.cs",
+      "sha256": "29520ab99bb546d8200be6b20c3da746ff75a5edbc712bc583e95ce8e69d00d6"
+    },
+    {
+      "path": "TechnicalService/Data/Configurations/SparePartConfiguration.cs",
+      "sha256": "1bbcd53e29cb6b53eecf34357afa5322d86681a280c7e47b67f52d9dabee409c"
+    },
+    {
+      "path": "TechnicalService/Data/Configurations/StockMovementConfiguration.cs",
+      "sha256": "d17fe20733ba334863c7f4df52860161008d49663d1d73e698a321d026def45e"
+    },
+    {
+      "path": "TechnicalService/Data/DatabaseSeeder.cs",
+      "sha256": "e1b093a82bab3aec60948d48ce669cbb98fea6374dfbe250dbb4c30b752c0023"
+    },
+    {
+      "path": "TechnicalService/Data/IdentityInitializer.cs",
+      "sha256": "ad955b9ab099af6004f33cd47f1264cef4f6109fd8f722d3109cf8d0b5188ca9"
+    },
+    {
+      "path": "TechnicalService/Data/Migrations/20261129201325_InitialCreate.Designer.cs",
+      "sha256": "0457dd0a69197fb27ccdd1f973862c83ce9302dc382ba9db5a49521a44dc6be2"
+    },
+    {
+      "path": "TechnicalService/Data/Migrations/20261129201325_InitialCreate.cs",
+      "sha256": "080d15f3b66f8166d79fccc81179f5ff32665a61950d4ffe78f9527fe68e84b6"
+    },
+    {
+      "path": "TechnicalService/Data/Migrations/20261214000000_ServiceProcedures.cs",
+      "sha256": "43f9c54e34ee4dd58d81728a00324beb727fbeeaf5b7c8d3938b5bc831ff325c"
+    },
+    {
+      "path": "TechnicalService/Data/Migrations/20261215000000_Reports.cs",
+      "sha256": "a16a86835c3a8e476327ad7570f99e2edf7b9fac474f3e70603c9dbaf09cf85e"
+    },
+    {
+      "path": "TechnicalService/Data/Migrations/20261222090131_WorkflowQueryIndexes.Designer.cs",
+      "sha256": "32b0e44f3dd98d3507c6f1593db74b0db693649ae923550acf42e9274c8efa94"
+    },
+    {
+      "path": "TechnicalService/Data/Migrations/20261222090131_WorkflowQueryIndexes.cs",
+      "sha256": "30205ec52d9cf057667267854aa36e97bb6aa9255b0bd0f83ada15aac26c53d7"
+    },
+    {
+      "path": "TechnicalService/Data/Migrations/ApplicationDbContextModelSnapshot.cs",
+      "sha256": "31b34326bd9b9bbb603e66c9962d692d7a2743b7406a77da63f26d781bb8120a"
+    },
+    {
+      "path": "TechnicalService/Data/ReportingDbContext.cs",
+      "sha256": "432bbfeed05eb11aacce8a4a10d5610f9052c0f94b357fd6c63dedcff37df16a"
+    },
+    {
+      "path": "TechnicalService/Data/Sql/Reports.sql",
+      "sha256": "fa3694c2c148a289d15468e55033ce5c3f31aa1d31d3f873a1b4d000c5b5b259"
+    },
+    {
+      "path": "TechnicalService/Data/Sql/ServiceProcedures.sql",
+      "sha256": "554f0991e45e1dc64e61358c0cfa49e362a0e8b0ecf61f08772bd48283d2791e"
+    },
+    {
+      "path": "TechnicalService/Infrastructure/DatabaseErrors.cs",
+      "sha256": "a0a46e8afa6d1db9948ad8e1b4bf7b0c9151e974885693420a73082e9b28fc76"
+    },
+    {
+      "path": "TechnicalService/Infrastructure/UnhandledExceptionFilter.cs",
+      "sha256": "a67100af060a121db86939932b2619ef8bcf4a70d84b88a1b2097a2fd7f6907b"
+    },
+    {
+      "path": "TechnicalService/Models/Entities/Customer.cs",
+      "sha256": "28071d0db284b1cc5291a515c8c2b304967b0c1814d9bcd507968e0f48123758"
+    },
+    {
+      "path": "TechnicalService/Models/Entities/Device.cs",
+      "sha256": "bb0e2770bf21407837eb0de86c04abeaa7216b1f47654b9948c8a509966af0c6"
+    },
+    {
+      "path": "TechnicalService/Models/Entities/OperationType.cs",
+      "sha256": "be43f7c02c455b350a9b63ef1cfea8403b5af21b0e80038aa741d471ba5354d5"
+    },
+    {
+      "path": "TechnicalService/Models/Entities/PartUsage.cs",
+      "sha256": "6207360bb2aa1461d548c483e8de7c9490b276511f1f4fe7ffb3c2c84e6da7db"
+    },
+    {
+      "path": "TechnicalService/Models/Entities/ServiceOperation.cs",
+      "sha256": "c4456cf4799748c672e0d978051f7d6db31d848b7cca73da1e2fcfb08f70909d"
+    },
+    {
+      "path": "TechnicalService/Models/Entities/ServiceOrder.cs",
+      "sha256": "4c6f6b2c30b3a6af28a03bf345ab46180529807741854326f92f85fc58dfbcc0"
+    },
+    {
+      "path": "TechnicalService/Models/Entities/ServiceStatusHistory.cs",
+      "sha256": "7020ac35ab3320db9532870ede1f65ea5afe4d4ee6504ce4d8e772fa866e1d6d"
+    },
+    {
+      "path": "TechnicalService/Models/Entities/SparePart.cs",
+      "sha256": "a67669fd27eb43dc4720bd6dd48d597fe03d06a32797ea25fbb649f4c00e0700"
+    },
+    {
+      "path": "TechnicalService/Models/Entities/StockMovement.cs",
+      "sha256": "6fedbf5fdd89be1c54f9cf96593cdc3957f1a09f43d89b811d47de4d96fcecb0"
+    },
+    {
+      "path": "TechnicalService/Models/Enums/ServiceStatus.cs",
+      "sha256": "7e94f1f2c5304e02ac35fe97bfd265e07686a58a4d953661e958909b2d02fa99"
+    },
+    {
+      "path": "TechnicalService/Models/Enums/StockMovementType.cs",
+      "sha256": "50f54160852b63837e3ba03a7e9f04e1311122091cc9b13c8d59dc22e3eac474"
+    },
+    {
+      "path": "TechnicalService/Models/ErrorViewModel.cs",
+      "sha256": "eafd76f795e98e38981c1c67feb73ca4b2de625071e2d9871a82ff7316b7ba40"
+    },
+    {
+      "path": "TechnicalService/Models/Identity/ApplicationUser.cs",
+      "sha256": "44aacefdf93c4b21ed6d021e2a0f19856f8d9199476cc8a23d4eedb0aa511d8a"
+    },
+    {
+      "path": "TechnicalService/Program.cs",
+      "sha256": "16369bdc01b8eb10009c23236f9bc69559ebfb912f2f611cfb3cc6e2c644443b"
+    },
+    {
+      "path": "TechnicalService/Properties/launchSettings.json",
+      "sha256": "c7aad4738d3a07a814ac18239c6c291fff6983475168da61499356b8a608199d"
+    },
+    {
+      "path": "TechnicalService/Services/Common/ServiceResult.cs",
+      "sha256": "51102be14a662779ac570876b94c4268295eae6183a59c99fe9e7a5acafeb92e"
+    },
+    {
+      "path": "TechnicalService/Services/Customers/CustomerService.cs",
+      "sha256": "569a8e50fdec105f5f802a491bc5cb8665b7587050c480869bc29d7d36c32425"
+    },
+    {
+      "path": "TechnicalService/Services/Customers/ICustomerService.cs",
+      "sha256": "f5c7d7d075f3e89c388a937ddc41c05d43bf71beb6de71e0eb630bc4351be47c"
+    },
+    {
+      "path": "TechnicalService/Services/Devices/DeviceService.cs",
+      "sha256": "45351c50d4ce7a03993ac49c2aead7ea645a5b438011f6fc965b95539a44289d"
+    },
+    {
+      "path": "TechnicalService/Services/Devices/IDeviceService.cs",
+      "sha256": "fed9b44494753f28f20c301a9eaa341a22cad51c874a5944c908e3eb8b56d5aa"
+    },
+    {
+      "path": "TechnicalService/Services/Reports/ReportService.cs",
+      "sha256": "f8459b5fb5ff7c8c0bfe15019d9bbb8f64a0feb9184a92dafc58cf6d96f68c33"
+    },
+    {
+      "path": "TechnicalService/Services/ServiceOrders/ServiceCompletion.cs",
+      "sha256": "4a3f354ca0eac00bbb94532a2ac4cc1c56a7af71d1bd340507dfa98b116f897d"
+    },
+    {
+      "path": "TechnicalService/Services/ServiceOrders/ServiceOrderService.cs",
+      "sha256": "a12155ea73c9eedb0a3aa2673e195eea6fe1916328e39361c65ecd50df62fcf7"
+    },
+    {
+      "path": "TechnicalService/Services/ServiceOrders/ServiceWorkflow.cs",
+      "sha256": "76ae3aab454a10c2f95008183cce499e024468aa70f5b1bcb71bc94587ce8833"
+    },
+    {
+      "path": "TechnicalService/Services/SpareParts/SparePartService.cs",
+      "sha256": "88c83fd860cfa9b26dfe9d1fc9fe1a5a4c4e3bedff84496055d7dff0d9680c06"
+    },
+    {
+      "path": "TechnicalService/Services/Users/IUserManagementService.cs",
+      "sha256": "a5a0a1398996777b2cc7b913451d1ffdf4ca058208e0aebd21c9dd8fc7ab51c1"
+    },
+    {
+      "path": "TechnicalService/Services/Users/UserManagementService.cs",
+      "sha256": "4850e87b7fda8363ec6b10d412e664d5424dddf77ae6c69f9f4d42411296cbd4"
+    },
+    {
+      "path": "TechnicalService/TechnicalService.csproj",
+      "sha256": "a6806e48bb8ac8a9d337907f59c15514883f73669155dc3ab7769cd921c9d998"
+    },
+    {
+      "path": "TechnicalService/ViewModels/Account/LoginViewModel.cs",
+      "sha256": "ce9020e1706ac2a00667a39cf14ac5a20805648828548b045b3621e2907fee0c"
+    },
+    {
+      "path": "TechnicalService/ViewModels/Customers/CreateCustomerViewModel.cs",
+      "sha256": "d12728ffdc7d5fc9e6fd72f0f27a4b8db4084333facfc89a20d8594786f196b4"
+    },
+    {
+      "path": "TechnicalService/ViewModels/Customers/CustomerDetailViewModel.cs",
+      "sha256": "e5b5676c622c58d4bc843a4a357b3218b71d887d01afc876267846d180c2f3df"
+    },
+    {
+      "path": "TechnicalService/ViewModels/Customers/CustomerDeviceSummaryViewModel.cs",
+      "sha256": "438e181365811c392ea1a54486715e4df0a6c807624b7cdf65912c21b1b29701"
+    },
+    {
+      "path": "TechnicalService/ViewModels/Customers/CustomerListItemViewModel.cs",
+      "sha256": "585472a9e799bc1e9d3cf0d9b5195efd51ae07880b89d5cb925947a93408195c"
+    },
+    {
+      "path": "TechnicalService/ViewModels/Customers/CustomerListViewModel.cs",
+      "sha256": "9735f61a19e290a0cf33ed34f02ac43a3c4ac8066794bcf3b823da6c2b6e4ae7"
+    },
+    {
+      "path": "TechnicalService/ViewModels/Customers/EditCustomerViewModel.cs",
+      "sha256": "a5bfbc862221d5781f6a662509246942aacd838a2de51515f10b7e33e90b3480"
+    },
+    {
+      "path": "TechnicalService/ViewModels/Devices/CreateDeviceViewModel.cs",
+      "sha256": "12ddee380d0d707d2e52c743bde04908c381fb13bc093f0ce9afd64372117bf5"
+    },
+    {
+      "path": "TechnicalService/ViewModels/Devices/CustomerOptionViewModel.cs",
+      "sha256": "4a1b7698def30cefeea876124b54ce717d1e8b60510cc9c5a93e8eadbe4777a3"
+    },
+    {
+      "path": "TechnicalService/ViewModels/Devices/DeviceDetailViewModel.cs",
+      "sha256": "525c5a6908b1260524715e89bcd186df9f4310b1744a3ace8957bd933401fdd6"
+    },
+    {
+      "path": "TechnicalService/ViewModels/Devices/DeviceListItemViewModel.cs",
+      "sha256": "cefbb8269a8f324d1d6debc5a58bd4c7d57ce7a5cfca193c9533d951d44ce6b5"
+    },
+    {
+      "path": "TechnicalService/ViewModels/Devices/DeviceListViewModel.cs",
+      "sha256": "cdfcb1518f1c2b492248b4ad6674844695c6e706a9ed67ea50e925df70ae7a3b"
+    },
+    {
+      "path": "TechnicalService/ViewModels/Devices/DeviceServiceHistoryItemViewModel.cs",
+      "sha256": "9a35160fd52a9ebe1e4dfd4bc7740c83e7441610c1ebacb9fbb18919904bb99c"
+    },
+    {
+      "path": "TechnicalService/ViewModels/Devices/EditDeviceViewModel.cs",
+      "sha256": "943abe8bc8b76a23c5d25461ba6785a6e0e1a2a871d2af9b3ea924fa0ece88e6"
+    },
+    {
+      "path": "TechnicalService/ViewModels/Reports/ReportModels.cs",
+      "sha256": "fbf7f99d4ddc243b0ed8a4a64ff54f5c390167a025f48d9900922c1768002521"
+    },
+    {
+      "path": "TechnicalService/ViewModels/ServiceOrders/ServiceOrderViewModels.cs",
+      "sha256": "14d8d0b3ccb6faa0b01204d48ccfa3e2dd592b036c84e3d218ea9d84635cfd1a"
+    },
+    {
+      "path": "TechnicalService/ViewModels/ServiceOrders/ServiceWorkflowViewModels.cs",
+      "sha256": "4d59c68740ac34790346c8f994ab7dcba3d95fa3bd90a947ed3248de2e6df6d0"
+    },
+    {
+      "path": "TechnicalService/ViewModels/Shared/EmptyListViewModel.cs",
+      "sha256": "ce2b6b82c6814bd0f737c547d63d0b5c13d8a2aba6aa4d6e9c92437f259896f5"
+    },
+    {
+      "path": "TechnicalService/ViewModels/SpareParts/SparePartViewModels.cs",
+      "sha256": "4f99de4808093b2243e7a0f1488e704877ca55ce12941510f518be6639facc48"
+    },
+    {
+      "path": "TechnicalService/ViewModels/Users/AssignRoleViewModel.cs",
+      "sha256": "9b6474046da96804add33b61fe42aa7a477b9181c33ab7d41e5668ce5ae07025"
+    },
+    {
+      "path": "TechnicalService/ViewModels/Users/CreateUserViewModel.cs",
+      "sha256": "77e71619c44ca5a5e12317c2a1503f66ed8cd3754afb585fda074fd6114f3b53"
+    },
+    {
+      "path": "TechnicalService/ViewModels/Users/UserListItemViewModel.cs",
+      "sha256": "690febef1d1988f7411758b81d2dfbadb03d99c9e896859a03de8d7f44355050"
+    },
+    {
+      "path": "TechnicalService/Views/Account/AccessDenied.cshtml",
+      "sha256": "0abead726ca79770e7db3cd3fde568eb6918f283ef90628304b443ef61a3d9f4"
+    },
+    {
+      "path": "TechnicalService/Views/Account/Login.cshtml",
+      "sha256": "98e1074e48ba9a1187b079d4721cbcad77ca141f0ad238aec8fd167d7f8994c2"
+    },
+    {
+      "path": "TechnicalService/Views/Customers/Create.cshtml",
+      "sha256": "7d05991c1bf1b63448a1df53e2a78e6663729d1dc9688200e3e077ad4561643a"
+    },
+    {
+      "path": "TechnicalService/Views/Customers/Details.cshtml",
+      "sha256": "cdc9791ba618e72de4264f6b8df49fc6c17e986356dc71c66b895b8c1f45cb7b"
+    },
+    {
+      "path": "TechnicalService/Views/Customers/Edit.cshtml",
+      "sha256": "41fbb7112484e091866ad3159baf05d315d34cd07fecdb55af70c626515afbfb"
+    },
+    {
+      "path": "TechnicalService/Views/Customers/Index.cshtml",
+      "sha256": "a1d963056514d4e84923d7106739752467ccc4a93764091adb584630e655aaf0"
+    },
+    {
+      "path": "TechnicalService/Views/Devices/Create.cshtml",
+      "sha256": "bb1f3adc7e0b67915f6fb080cca2e9a3063d271cc9e4fb320afac3c8e5319bc3"
+    },
+    {
+      "path": "TechnicalService/Views/Devices/Details.cshtml",
+      "sha256": "60c4eec78bbb62f74b52309ee33ff74781b5a1fa64c75147160ba6d9e6290013"
+    },
+    {
+      "path": "TechnicalService/Views/Devices/Edit.cshtml",
+      "sha256": "5e7a28130302361dcda05d289725ac8907f58231f775df1250bb3954579f9627"
+    },
+    {
+      "path": "TechnicalService/Views/Devices/Index.cshtml",
+      "sha256": "e36eb089afcecb5daf8807689110cc62385f2caaa5aced200c3c74bd952e08e7"
+    },
+    {
+      "path": "TechnicalService/Views/Home/Index.cshtml",
+      "sha256": "70a650a4d3e2de352dd14ed98ffce57898a70d2ece49aeb8f448f29d1f415e9d"
+    },
+    {
+      "path": "TechnicalService/Views/Home/Privacy.cshtml",
+      "sha256": "53c81922270f89d2be4ea774dbcb3b73641b5764b940ed0aad6a785ede0d3b32"
+    },
+    {
+      "path": "TechnicalService/Views/Reports/CustomerHistory.cshtml",
+      "sha256": "75d16dc7e5f6769fc9316dbe55cc812a77a5d4e70f5ebd70c8b7543d89fe9b2c"
+    },
+    {
+      "path": "TechnicalService/Views/Reports/LowStock.cshtml",
+      "sha256": "a839c60e7d04bb324eb9430eeb599f4123b14abae387a509a223b50225123ccf"
+    },
+    {
+      "path": "TechnicalService/Views/Reports/MaskedCustomers.cshtml",
+      "sha256": "a49405209bd171ef1727f9f86a1bc3fcce7436918bbdeee0d48e8dbd340db6e7"
+    },
+    {
+      "path": "TechnicalService/Views/Reports/MonthlyTotals.cshtml",
+      "sha256": "28c8094982f12a4fb77e91d97f98aee0b8a80eb979bfdc51f595c190f8777fa0"
+    },
+    {
+      "path": "TechnicalService/Views/Reports/OpenServices.cshtml",
+      "sha256": "3ff1bdcf769c10cfcc487c4870ebd9c88df4c05130159fe0d9927092b217174b"
+    },
+    {
+      "path": "TechnicalService/Views/Reports/TechnicianWorkload.cshtml",
+      "sha256": "502e4f1bd87c28ad9d655b29ec92e35c32291fc098dd8b0ce90c990377483bae"
+    },
+    {
+      "path": "TechnicalService/Views/Reports/_ReportFilters.cshtml",
+      "sha256": "ee3b1dc81c3e517ddb1b9f4f2eae5ff311a2bc8c1dacb771f4a60447021fb0cf"
+    },
+    {
+      "path": "TechnicalService/Views/Reports/_ReportNavigation.cshtml",
+      "sha256": "9ad1e65c3c536f45a138de7aeaa28cb69da0e832e95c83db78c6ca9ef329f374"
+    },
+    {
+      "path": "TechnicalService/Views/Reports/_ReportPagination.cshtml",
+      "sha256": "1b8d16089bc71c8397ad8529c5f428f1294af4683dacb3311f5e0ec95109b597"
+    },
+    {
+      "path": "TechnicalService/Views/ServiceOrders/Create.cshtml",
+      "sha256": "55e5f839ac88a581ac412c15ba085f93cab8df2b6c09e128ec098b002cfc9563"
+    },
+    {
+      "path": "TechnicalService/Views/ServiceOrders/Details.cshtml",
+      "sha256": "1571530d05911153ab7be0e736d029a7d95abe088a314bd6159e96e7f288d569"
+    },
+    {
+      "path": "TechnicalService/Views/ServiceOrders/Index.cshtml",
+      "sha256": "8573e7d867aaf47e2791e1bc5155d4ea09c9e3b55409cc0f34c654f1de7b8972"
+    },
+    {
+      "path": "TechnicalService/Views/ServiceOrders/_PartUsage.cshtml",
+      "sha256": "2880176ddad21f10aff2bbecb953309181315c153948a34abc1bfbf295606ce4"
+    },
+    {
+      "path": "TechnicalService/Views/ServiceOrders/_ServiceCompletion.cshtml",
+      "sha256": "706a10810d2ba7940e29e4bcec958714a780b1d2426275ce6d2115d46887ee25"
+    },
+    {
+      "path": "TechnicalService/Views/Shared/Error.cshtml",
+      "sha256": "f5faef825fda0b99d690e3b8402529ad693f7fceb9681c9ef2199bc6401e9172"
+    },
+    {
+      "path": "TechnicalService/Views/Shared/_EmptyList.cshtml",
+      "sha256": "e548cc563e5339a0a25ab64ad5d6933531893394038e33715856474cd52050d8"
+    },
+    {
+      "path": "TechnicalService/Views/Shared/_Layout.cshtml",
+      "sha256": "bf05242213ff241b64820d812e4c9f5c4250f2baa3d9c855069826327e05c6e9"
+    },
+    {
+      "path": "TechnicalService/Views/Shared/_Notifications.cshtml",
+      "sha256": "44e86cafb88182e5be1f86afde522fa822a644c5b48ea8f22052333333ec532b"
+    },
+    {
+      "path": "TechnicalService/Views/Shared/_RecordActivation.cshtml",
+      "sha256": "b029c387775eef21a75a6620baaa3128e3a999c0a3343bc7510f7ea49f86afcf"
+    },
+    {
+      "path": "TechnicalService/Views/Shared/_RecordPagination.cshtml",
+      "sha256": "bcb5e1ca61b8fc4c8fec71315a3c7872170def1dbafed60883123a1c37398132"
+    },
+    {
+      "path": "TechnicalService/Views/Shared/_RecordStatus.cshtml",
+      "sha256": "5c0c3cb210400c158129b4437ca02a5573bc0a249aa99be1274d7ae243400a80"
+    },
+    {
+      "path": "TechnicalService/Views/Shared/_ServiceStatus.cshtml",
+      "sha256": "b311c0266aa9c5e9b4433d848d938dea198bc4f253238dad8d8d33c055142b62"
+    },
+    {
+      "path": "TechnicalService/Views/Shared/_ValidationScriptsPartial.cshtml",
+      "sha256": "574f31f5a9a43cd72f4e0bc199fffdb27204b0d0b537ac9cd5fad49d8203dfd5"
+    },
+    {
+      "path": "TechnicalService/Views/SpareParts/Details.cshtml",
+      "sha256": "68f5690afa12dd45d871dfe3b8a5063673c31e862587f201445971aff839af0e"
+    },
+    {
+      "path": "TechnicalService/Views/SpareParts/Form.cshtml",
+      "sha256": "7b6f7fbeb8eef93312671e92ee7582f3037992e48904a838959a44c9feafb57f"
+    },
+    {
+      "path": "TechnicalService/Views/SpareParts/Index.cshtml",
+      "sha256": "a1ca1a5b0ff377bd64c1fae721238028d1eaea1a1605a8badb62f60d8a28f82b"
+    },
+    {
+      "path": "TechnicalService/Views/Users/Create.cshtml",
+      "sha256": "49c3fc5bef6b26de7ce3ac6ad9bf76a9a2af414ec5e280666bdd6fe0747953d2"
+    },
+    {
+      "path": "TechnicalService/Views/Users/Index.cshtml",
+      "sha256": "235876ed3aaf76d6d0973511c88a55d1ead178c72e08af6edc99678497afda9e"
+    },
+    {
+      "path": "TechnicalService/Views/_ViewImports.cshtml",
+      "sha256": "31e6198d94ad7a7dba44c19f574641850e5043d626f52d898823593a0434ece6"
+    },
+    {
+      "path": "TechnicalService/Views/_ViewStart.cshtml",
+      "sha256": "47e02b4da20d198892b7b1b00b12944068797c438ef2e82d20ff70b4d56bad39"
+    },
+    {
+      "path": "TechnicalService/appsettings.Development.json",
+      "sha256": "ec0f8d4e317d6c73fcacbbacbb00e893b3e7918c23899e4d12f49ed8e67947d8"
+    },
+    {
+      "path": "TechnicalService/appsettings.json",
+      "sha256": "200332b434757a0054a3d356c91cde01f2c48712be8aa2bcb0f3e973619f06e3"
+    },
+    {
+      "path": "TechnicalService/wwwroot/css/site.css",
+      "sha256": "1c167a1ff45b3a9ead58c5dd39df6a69f8e742399751ac456d78f697501e6328"
+    },
+    {
+      "path": "TechnicalService/wwwroot/favicon.ico",
+      "sha256": "26dc5ff4bfb9213291735808465e156d4a4691135f3815e3613761243e1f69c3"
+    },
+    {
+      "path": "TechnicalService/wwwroot/js/site.js",
+      "sha256": "b0dc28341d7b717a574725a701536e01da55881af3ba3bfeed759f341999a525"
+    },
+    {
+      "path": "TechnicalService/wwwroot/lib/bootstrap/dist/css/bootstrap-grid.css",
+      "sha256": "632e7f841a919a6536309d532b03f6697a133baf8e8f3acb98922c0b65b2e07f"
+    },
+    {
+      "path": "TechnicalService/wwwroot/lib/bootstrap/dist/css/bootstrap-grid.css.map",
+      "sha256": "c404fe9f6e4513986f3a38f67c6e1874ec2bd5b97822500904d83a3db84b4f61"
+    },
+    {
+      "path": "TechnicalService/wwwroot/lib/bootstrap/dist/css/bootstrap-grid.min.css",
+      "sha256": "e670c73068b27d91e5dd45de3ee84b0d047d9dc3df051d4725e64b5f224d576e"
+    },
+    {
+      "path": "TechnicalService/wwwroot/lib/bootstrap/dist/css/bootstrap-grid.min.css.map",
+      "sha256": "9202fec7056633c20eb35e659e81edf5d691d8b44c8811bf7188143dc290398e"
+    },
+    {
+      "path": "TechnicalService/wwwroot/lib/bootstrap/dist/css/bootstrap-grid.rtl.css",
+      "sha256": "099c6817cce368b97256472f5420e573c09e411d70d5132bbe0631df472cf243"
+    },
+    {
+      "path": "TechnicalService/wwwroot/lib/bootstrap/dist/css/bootstrap-grid.rtl.css.map",
+      "sha256": "fec890500f325fcdf48fe70be1a98a1d8df206d9f79fccf7120f95675e5ff749"
+    },
+    {
+      "path": "TechnicalService/wwwroot/lib/bootstrap/dist/css/bootstrap-grid.rtl.min.css",
+      "sha256": "bccc5372f902e0bcbb2e2013dc6f32132f44a53afb1607b849ccd6a74effa779"
+    },
+    {
+      "path": "TechnicalService/wwwroot/lib/bootstrap/dist/css/bootstrap-grid.rtl.min.css.map",
+      "sha256": "ec674e970ed4ff083269e52d166c4fcf9fcca6176f5523ed54e3a54e7f5cdf74"
+    },
+    {
+      "path": "TechnicalService/wwwroot/lib/bootstrap/dist/css/bootstrap-reboot.css",
+      "sha256": "968f5823cd8e174defa2376ef97391dfe0d1acb229321a7364d9876cce420cc0"
+    },
+    {
+      "path": "TechnicalService/wwwroot/lib/bootstrap/dist/css/bootstrap-reboot.css.map",
+      "sha256": "45727f4198817c75e83ed5d1d84802f9b168da97b71ad6d93bbdb646d88b1b34"
+    },
+    {
+      "path": "TechnicalService/wwwroot/lib/bootstrap/dist/css/bootstrap-reboot.min.css",
+      "sha256": "97cbede68a33bfde7c78c77d4c5b0f016825f4924af5829f6d54acf2672143ce"
+    },
+    {
+      "path": "TechnicalService/wwwroot/lib/bootstrap/dist/css/bootstrap-reboot.min.css.map",
+      "sha256": "d1ea954fada4a912c987da13a8b7881f852742c92a56389bf219767d7c65e258"
+    },
+    {
+      "path": "TechnicalService/wwwroot/lib/bootstrap/dist/css/bootstrap-reboot.rtl.css",
+      "sha256": "57ca6c9c7a094bf30f9425d6c1cfc9ded1ada7d7378061519aab08420a67f868"
+    },
+    {
+      "path": "TechnicalService/wwwroot/lib/bootstrap/dist/css/bootstrap-reboot.rtl.css.map",
+      "sha256": "3a8415c21ec0ae9edb5682b66624f1d92fff2ab9cfad23f33d9f770aa08c85ef"
+    },
+    {
+      "path": "TechnicalService/wwwroot/lib/bootstrap/dist/css/bootstrap-reboot.rtl.min.css",
+      "sha256": "ffc8e1f217043052b24ba8285aa9cdbbbb7713364f0867506603bab02908f2d2"
+    },
+    {
+      "path": "TechnicalService/wwwroot/lib/bootstrap/dist/css/bootstrap-reboot.rtl.min.css.map",
+      "sha256": "f75d33c3eacc75c8342ece3c013a7ae6f127f2b7791ef3f138a9b6c77fc20482"
+    },
+    {
+      "path": "TechnicalService/wwwroot/lib/bootstrap/dist/css/bootstrap-utilities.css",
+      "sha256": "d81b9b80d50f950485ff4c0b15c45743f623ce4f6fb146c301e2b640cfa1fb2a"
+    },
+    {
+      "path": "TechnicalService/wwwroot/lib/bootstrap/dist/css/bootstrap-utilities.css.map",
+      "sha256": "35f8eb73852bf45bf6a0112cc10588c819cd0cff7dabe2e12fecfde79dced1c6"
+    },
+    {
+      "path": "TechnicalService/wwwroot/lib/bootstrap/dist/css/bootstrap-utilities.min.css",
+      "sha256": "2b213dc5b28ef42b98c741d7a482a0b1622f5e401f213b62435ef68f6eb0991b"
+    },
+    {
+      "path": "TechnicalService/wwwroot/lib/bootstrap/dist/css/bootstrap-utilities.min.css.map",
+      "sha256": "ac70e68a9e09673b9a18e71243541242b21b1b411bdd98daf7086a485d736085"
+    },
+    {
+      "path": "TechnicalService/wwwroot/lib/bootstrap/dist/css/bootstrap-utilities.rtl.css",
+      "sha256": "1fac2405b4b08ee6b6bde2684e1268e2ecb5eb58e9f833a2653968525719eaa4"
+    },
+    {
+      "path": "TechnicalService/wwwroot/lib/bootstrap/dist/css/bootstrap-utilities.rtl.css.map",
+      "sha256": "a74055ab955efdda2104875f6eb66ca1036ed36252b0a875834c1bca242251a5"
+    },
+    {
+      "path": "TechnicalService/wwwroot/lib/bootstrap/dist/css/bootstrap-utilities.rtl.min.css",
+      "sha256": "18052e9ba163c10f07ad719aa054671d3a9040ba658d719abd3ee6057f04f6a5"
+    },
+    {
+      "path": "TechnicalService/wwwroot/lib/bootstrap/dist/css/bootstrap-utilities.rtl.min.css.map",
+      "sha256": "a3c5cadf699c63f15f70e4350f61c9bd5b99d184d74944590cb5c22b47e741e0"
+    },
+    {
+      "path": "TechnicalService/wwwroot/lib/bootstrap/dist/css/bootstrap.css",
+      "sha256": "18a105d7cb38e01e5ed0ca255c092992a2e211b39594a7fa57262bfc6fc4ea9c"
+    },
+    {
+      "path": "TechnicalService/wwwroot/lib/bootstrap/dist/css/bootstrap.css.map",
+      "sha256": "2b3355477a7b51919b6bde1d9c2b6573a8d78cae6ead23e267f78d9ca4e60e4c"
+    },
+    {
+      "path": "TechnicalService/wwwroot/lib/bootstrap/dist/css/bootstrap.min.css",
+      "sha256": "3c8f27e6009ccfd710a905e6dcf12d0ee3c6f2ac7da05b0572d3e0d12e736fc8"
+    },
+    {
+      "path": "TechnicalService/wwwroot/lib/bootstrap/dist/css/bootstrap.min.css.map",
+      "sha256": "f12338536350a422c64d02d6e43ff1dea493c3156ad823fe19761cdd5d56c05b"
+    },
+    {
+      "path": "TechnicalService/wwwroot/lib/bootstrap/dist/css/bootstrap.rtl.css",
+      "sha256": "8f91385c88f5a7590d9c38b4c75b5e5fd457a21d7f14d94fbc230bf589918764"
+    },
+    {
+      "path": "TechnicalService/wwwroot/lib/bootstrap/dist/css/bootstrap.rtl.css.map",
+      "sha256": "ddb61652289560c65fbf6c2ae499d722c1e540a8122acfd57118af823819d61a"
+    },
+    {
+      "path": "TechnicalService/wwwroot/lib/bootstrap/dist/css/bootstrap.rtl.min.css",
+      "sha256": "879944ecd9bc4a4788a411c763137df6ca4fdd5b8614a97935982ca1c8a5ef39"
+    },
+    {
+      "path": "TechnicalService/wwwroot/lib/bootstrap/dist/css/bootstrap.rtl.min.css.map",
+      "sha256": "ad3cd79677a971bfef80502207e53b3834007ce9492df337818e8853b78800d9"
+    },
+    {
+      "path": "TechnicalService/wwwroot/lib/bootstrap/dist/js/bootstrap.bundle.js",
+      "sha256": "9a4a11a15db88d5fab08f59c1c34796b03f1f15bb3cc928dd226e1c59f7f59a3"
+    },
+    {
+      "path": "TechnicalService/wwwroot/lib/bootstrap/dist/js/bootstrap.bundle.js.map",
+      "sha256": "5aae1a596d6b41d27eea8020cb525073d2018c72fd4f730a7d74c136a3afd367"
+    },
+    {
+      "path": "TechnicalService/wwwroot/lib/bootstrap/dist/js/bootstrap.bundle.min.js",
+      "sha256": "0833b2e9c3a26c258476c46266e6877fc75218625162e0460be9a3a098a61c6c"
+    },
+    {
+      "path": "TechnicalService/wwwroot/lib/bootstrap/dist/js/bootstrap.bundle.min.js.map",
+      "sha256": "5e3e0763164143baaa1ca0706b6100ba0452f911d6ce9713b48e3dbe07b35125"
+    },
+    {
+      "path": "TechnicalService/wwwroot/lib/bootstrap/dist/js/bootstrap.esm.js",
+      "sha256": "7b189764d243c2e7177ee8dedc26d73dbb92ebe12bcb7cfdb0ffa9826be1f270"
+    },
+    {
+      "path": "TechnicalService/wwwroot/lib/bootstrap/dist/js/bootstrap.esm.js.map",
+      "sha256": "10f44b829a9691a84bc449fa0948dd33be91218230d71747c136de1ecb2e8ffe"
+    },
+    {
+      "path": "TechnicalService/wwwroot/lib/bootstrap/dist/js/bootstrap.esm.min.js",
+      "sha256": "4197454f564d765cb8ae681406d5e65c54bd054d454dafac3deea1efde2c1514"
+    },
+    {
+      "path": "TechnicalService/wwwroot/lib/bootstrap/dist/js/bootstrap.esm.min.js.map",
+      "sha256": "4ec6eff33e9594d815113f31bf3ff22e8fefe622474c08f62788648633f5ac73"
+    },
+    {
+      "path": "TechnicalService/wwwroot/lib/bootstrap/dist/js/bootstrap.js",
+      "sha256": "f945bcd36c2055f9e36926ddc321cb954ec056995bd164e83a5bcdd429f321a7"
+    },
+    {
+      "path": "TechnicalService/wwwroot/lib/bootstrap/dist/js/bootstrap.js.map",
+      "sha256": "f56afb1f17bc802243a081e1e713f6f65757bc2de43761a489f423f5cf2f631e"
+    },
+    {
+      "path": "TechnicalService/wwwroot/lib/bootstrap/dist/js/bootstrap.min.js",
+      "sha256": "de040986d9a3ed89d5d5f9ad6d5727015e9e238c2cd13af8f1b55909386d0864"
+    },
+    {
+      "path": "TechnicalService/wwwroot/lib/bootstrap/dist/js/bootstrap.min.js.map",
+      "sha256": "648d357bf9ece3bdc62af0021b831c82025dc6f15f148c38c6ca704221bc61ee"
+    },
+    {
+      "path": "TechnicalService/wwwroot/lib/jquery-validation-unobtrusive/LICENSE.txt",
+      "sha256": "d7a68596ab69b06f51ca278a6545148e4269a9381c26d597c13df5d88e08cf5b"
+    },
+    {
+      "path": "TechnicalService/wwwroot/lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.js",
+      "sha256": "7582808e4866e50095ce6db40c43e1d478dd53b441b07e02d2cf46488ab80040"
+    },
+    {
+      "path": "TechnicalService/wwwroot/lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.js",
+      "sha256": "6096bb5bc12241d429924f778861238e72d25164694496d27f37d4461d64c73e"
+    },
+    {
+      "path": "TechnicalService/wwwroot/lib/jquery-validation/LICENSE.md",
+      "sha256": "81e1c4930fd618f75a1d0311ab91ee358f6c9e588dcd4ff2d8e5bcc9c9e1197c"
+    },
+    {
+      "path": "TechnicalService/wwwroot/lib/jquery-validation/dist/additional-methods.js",
+      "sha256": "5cbeb239fe2c7c6da0d795bc681ef8e13e0295b8831b820c1a5da68b4b5bceed"
+    },
+    {
+      "path": "TechnicalService/wwwroot/lib/jquery-validation/dist/additional-methods.min.js",
+      "sha256": "8e1bca471668e9e5bf3f209efb8ae304bcea7ac26513cae7c901848e4f25da4f"
+    },
+    {
+      "path": "TechnicalService/wwwroot/lib/jquery-validation/dist/jquery.validate.js",
+      "sha256": "9112fcdb7ef6babe58ad54e3156a7d9ae6a8f72794f00a0b889c526f97a49878"
+    },
+    {
+      "path": "TechnicalService/wwwroot/lib/jquery-validation/dist/jquery.validate.min.js",
+      "sha256": "ba66d3685c4fdf516fe8ed62b692d2ff7fafe5f3805832ce533966bce19a295e"
+    },
+    {
+      "path": "TechnicalService/wwwroot/lib/jquery/LICENSE.txt",
+      "sha256": "86320192f9a0c505db3572b707d610dedd3a4702ee4124330bf769bee07f94c9"
+    },
+    {
+      "path": "TechnicalService/wwwroot/lib/jquery/dist/jquery.js",
+      "sha256": "78a85aca2f0b110c29e0d2b137e09f0a1fb7a8e554b499f740d6744dc8962cfe"
+    },
+    {
+      "path": "TechnicalService/wwwroot/lib/jquery/dist/jquery.min.js",
+      "sha256": "fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a"
+    },
+    {
+      "path": "TechnicalService/wwwroot/lib/jquery/dist/jquery.min.map",
+      "sha256": "cf74d51c62d299189989130ebb423b30453532fdc8988d8e2b71b1b9165a80b8"
+    },
+    {
+      "path": "TechnicalService/wwwroot/lib/jquery/dist/jquery.slim.js",
+      "sha256": "520bef37cbc19203b496e3d2525dacf13225392611a061405f88e50889bd01d7"
+    },
+    {
+      "path": "TechnicalService/wwwroot/lib/jquery/dist/jquery.slim.min.js",
+      "sha256": "9261efb3407e3a9096e4654750d8eff6b3a663422f48845c7fbcc65034c340cf"
+    },
+    {
+      "path": "TechnicalService/wwwroot/lib/jquery/dist/jquery.slim.min.map",
+      "sha256": "f45626720b71f2a668d4e3cf88fb7f049feccf4108f1244d518b052d90c412de"
+    },
+    {
+      "path": "delivery/README.md",
+      "sha256": "5457eab8adeff5c2a3e6da5439d0ec8e548c51a225d7da5b54e560cf74276487"
+    },
+    {
+      "path": "delivery/demo-data.sql",
+      "sha256": "67adc7883693552aa048ea7078dc462ff46a97bd9d3b79506bf6644f65293ba4"
+    },
+    {
+      "path": "delivery/schema.sql",
+      "sha256": "aa2ef6d1b341e5cd31d1391b2a9a58be525fb04e05f4cae622dd3fe40fc61b21"
+    },
+    {
+      "path": "docs/day-1-contract.md",
+      "sha256": "09cf32c08194dc6da32871a55ef4f834d2e8c1b350c25b5d23696e5d5c2e01e7"
+    },
+    {
+      "path": "docs/day-11-13-backend.md",
+      "sha256": "7031994192321e02f630d89b97ed059b7480e66df825f5bd4c5759169a0ea9d9"
+    },
+    {
+      "path": "docs/day-14-15-backend.md",
+      "sha256": "8a0d0b752a488f64c59a58098e9a5c710aa65e6df167ed44098ad221e112dc09"
+    },
+    {
+      "path": "docs/day-16-18-backend.md",
+      "sha256": "f8432b5667b97768bb02a80008dd511cdfc177d6d6eee5950118f7ef31810dae"
+    },
+    {
+      "path": "docs/day-2-verification.md",
+      "sha256": "5395c60989a6e5fdbdeffef6ceb5d92ac921bb8a3c63eb304eb6ec414caed1b3"
+    },
+    {
+      "path": "docs/day-3-verification.md",
+      "sha256": "5709ec58d1c9b6d7c1319ebc423f6d0dd07267a643eee546cc24611db2db218a"
+    },
+    {
+      "path": "docs/day-4-verification.md",
+      "sha256": "66a3858de1450a57624e6a495b3de5def57641117048ed6bfdaa53ee0eca6760"
+    },
+    {
+      "path": "docs/day-5-verification.md",
+      "sha256": "b21f00296b4ac102b2cf6c73f04ba5c7cb63c57180e77d04ff8f32407460d3f6"
+    },
+    {
+      "path": "docs/day-6-7-backend.md",
+      "sha256": "646ca62f65b27fafd5dd5bd33b39b6762ba989feeec5c30b412d27da2742d918"
+    },
+    {
+      "path": "docs/day-8-10-backend.md",
+      "sha256": "030222303683803ce32ed7eeadf868acf43661f269ce2d49a00c3660c152139c"
+    },
+    {
+      "path": "docs/day16-18-test-results.md",
+      "sha256": "3664ef2f768c7b25ecdbca86de4851f325d6a65f05c0c252581ab0bf4caba10d"
+    },
+    {
+      "path": "docs/day20-clean-install-results.md",
+      "sha256": "da11141d245d415674ece0331fb203c57952dead1d883574b93e58648f090847"
+    },
+    {
+      "path": "docs/demo-script.md",
+      "sha256": "aa914e7f67b1f64e077aa031ecec9a9ae6a4ac87a9b2f908973f095eb8f50d3b"
+    },
+    {
+      "path": "docs/er-diagram-and-normalization.md",
+      "sha256": "97b8a3b3a0281e30ab5c40425d886188eb2b0f81b78c271b19e02709609d917d"
+    },
+    {
+      "path": "docs/final-technical-report.md",
+      "sha256": "e2aab02bc5d4b4a397f85e44f4f1a97b484bc218e96eed4f1458ecce9376089c"
+    },
+    {
+      "path": "docs/final-validation.md",
+      "sha256": "87d807c1f5589e09cb5f611bbeabd2d324a8a2353f0be797f77354674b3c2c07"
+    },
+    {
+      "path": "docs/images/day19/cihaz.png",
+      "sha256": "6c74dbca6851b39e08f5b93cad63b2065c41dc85cdb549c5b595f2755ff68113"
+    },
+    {
+      "path": "docs/images/day19/giris.png",
+      "sha256": "046743a13d34329f937bf420259bb7afcde2d8b8237fcc926313435eeb2573d3"
+    },
+    {
+      "path": "docs/images/day19/maskeli-rapor.png",
+      "sha256": "4847036bc79bb2ff7a52105c77532dabb709158ba6e8f74c8cccb80592d29528"
+    },
+    {
+      "path": "docs/images/day19/musteri.png",
+      "sha256": "3037b211fdf72b33c7cab123e4efee4b42bdc5ab55a6cf70629b8e87aefb5e74"
+    },
+    {
+      "path": "docs/images/day19/parca-ve-tamamlama.png",
+      "sha256": "a511e6299fed27eca391bd2d963fd31efa9c7ad1590005c10ff951f9bded9b56"
+    },
+    {
+      "path": "docs/images/day19/rapor.png",
+      "sha256": "5c79c43278def1946f97e380b0e587e48fcdd3c251db2c3db0e4d3982d68f850"
+    },
+    {
+      "path": "docs/images/day19/servis-ac.png",
+      "sha256": "1b5835d4b3d5e41593df4f954ee4661a5f72210db615d2f4d53f523767c295c6"
+    },
+    {
+      "path": "docs/images/day19/servis-islemleri.png",
+      "sha256": "6d6f1d032bffa2d5bd0bf0141409d5cc69b93a58d5d1c39d579be6aef21ac42a"
+    },
+    {
+      "path": "docs/images/day19/stok.png",
+      "sha256": "27d220f3407485c22db60f787ee5de6ae3d6bfb276eff45df43b3b873b1dfa7d"
+    },
+    {
+      "path": "docs/images/day19/teslim.png",
+      "sha256": "9162fbca22c0a242a73a22edda4f667395566d16afe879dc41a32e86efc5a151"
+    },
+    {
+      "path": "docs/images/day19/yetki-reddi.png",
+      "sha256": "817aea8b02190bbcc6d79dc172557769c27633476a6c3f02f7294bd358633789"
+    },
+    {
+      "path": "docs/kullanici-kilavuzu.md",
+      "sha256": "c1729b7c3dc29595db070d4c8fa102015e3f09103f961f8f6a5e5e02ff15e1d0"
+    },
+    {
+      "path": "docs/performance/day17-results.md",
+      "sha256": "81f3b612167badb773b4da01865ca6c8fdebb67e4d1f66ca446b3c077e595008"
+    },
+    {
+      "path": "docs/requirements.md",
+      "sha256": "6972d63b140c16c598508d7efdc723f14fff7afccf14438b3cb5489fa3422ad1"
+    },
+    {
+      "path": "global.json",
+      "sha256": "ce61f5ae207d33d00594c77c5999c7f0dc66434e85a85f38090335d588438974"
+    },
+    {
+      "path": "scripts/build-delivery.py",
+      "sha256": "0040909251075e48d24fcac86ee1b11a7d32b81151d622fc407b84fc35818518"
+    },
+    {
+      "path": "scripts/day11-13/Program.cs",
+      "sha256": "03706829c4335ecc4df721ed640aa04297d4a6e0a06e8afe4a54199985e36986"
+    },
+    {
+      "path": "scripts/day11-13/Verifier.csproj",
+      "sha256": "ed9feb683a002bf0d8676b2029a5dccd7951929111aa9d43a8c53cc49a87bffc"
+    },
+    {
+      "path": "scripts/day14-15/Program.cs",
+      "sha256": "feb9a8dfce9dbd4035faf29389aa114c0928a7272d6e07f4b85ad9c6af014647"
+    },
+    {
+      "path": "scripts/day14-15/Verifier.csproj",
+      "sha256": "ed9feb683a002bf0d8676b2029a5dccd7951929111aa9d43a8c53cc49a87bffc"
+    },
+    {
+      "path": "scripts/day6-7/Program.cs",
+      "sha256": "9dfccb27b255e754b24cc9725fa2548e9e2888952f50c50d07888fc5d19cc435"
+    },
+    {
+      "path": "scripts/day6-7/Verifier.csproj",
+      "sha256": "ed9feb683a002bf0d8676b2029a5dccd7951929111aa9d43a8c53cc49a87bffc"
+    },
+    {
+      "path": "scripts/day8-10/Program.cs",
+      "sha256": "9f67b8bf994368b0dfe3abbab540540885aede77ca61661dc3a3239d5b39988d"
+    },
+    {
+      "path": "scripts/day8-10/Verifier.csproj",
+      "sha256": "ed9feb683a002bf0d8676b2029a5dccd7951929111aa9d43a8c53cc49a87bffc"
+    },
+    {
+      "path": "scripts/migrations/001-initial-schema.sql",
+      "sha256": "6694ed3d69267c096c84c7b263871da7601fb111ead76f4195d867acdf10fe72"
+    },
+    {
+      "path": "scripts/migrations/day11-13.sql",
+      "sha256": "7e85c5e6ddbda0dfab6b9d4e8b713e00bf36d39119d307ae5cf79098077a8fe6"
+    },
+    {
+      "path": "scripts/migrations/day14-15.sql",
+      "sha256": "475e30fc7b4e1cfa6006aeddaf4be45d8e738379c50915f84fd0ae615a7a9eca"
+    },
+    {
+      "path": "scripts/migrations/day17-indexes.sql",
+      "sha256": "814cc2f40c4053fcde9515d77067da133dad3bdcdccf0cf80796b9d395bef0c7"
+    },
+    {
+      "path": "scripts/performance/Performance.csproj",
+      "sha256": "2f9f6668f13ebfd061d8dfb8baade57ea951e47632907e392dd18cf46550a624"
+    },
+    {
+      "path": "scripts/performance/Program.cs",
+      "sha256": "6f55fe0967c3b775d35da336d55ad7c42462f3b034d08a7289bdacfa100aa561"
+    },
+    {
+      "path": "scripts/release-check/Program.cs",
+      "sha256": "aa369b9ea6dfc9ef832b658f04435ddaabddff3b88912327c24065582bb8685b"
+    },
+    {
+      "path": "scripts/release-check/ReleaseCheck.csproj",
+      "sha256": "2f9f6668f13ebfd061d8dfb8baade57ea951e47632907e392dd18cf46550a624"
+    },
+    {
+      "path": "scripts/setup-db-permissions.sql",
+      "sha256": "3833e65344a6e92323b2800bf988b79f6857c50587d848c79c87795de4961ee9"
+    },
+    {
+      "path": "scripts/setup-local-db.sql",
+      "sha256": "edb4868d21bdd06bd9bf083c771804b2f0bbfa49381510909253a8026b39e484"
+    },
+    {
+      "path": "scripts/verification-support/IsolatedDatabase.cs",
+      "sha256": "126b29e5635024ce0e051ec00ef337c0167a4af5583f5b2832f2a30dd525d9db"
+    },
+    {
+      "path": "scripts/verify-day2-constraints.sql",
+      "sha256": "e85b773f58162ae2b9d9665fc918d087a6cb4ca6490cd71a9b5beece585df88d"
+    },
+    {
+      "path": "scripts/verify-day3-auth.sh",
+      "sha256": "6f5ca3fe730d12db1e2238faf3d52b7ab738d0a55f5d42cd7838802c4e9df858"
+    },
+    {
+      "path": "scripts/verify-day4-customers.sh",
+      "sha256": "43de20ce34c894a44df0f9bfa4b522fd7888d01ac3cbd2230b536c58f50f6700"
+    },
+    {
+      "path": "scripts/verify-day5-devices.sh",
+      "sha256": "5e782f80701672aed4bd795d10e54908e2efc134bb6e8b27a54c58430e590c2a"
+    },
+    {
+      "path": "tests/TechnicalService.IntegrationTests/HttpWorkflowTests.cs",
+      "sha256": "3088e91bd9be4332027d94979af5eec5fb68a80b8f70b651bdf809268f2b9e12"
+    },
+    {
+      "path": "tests/TechnicalService.IntegrationTests/TechnicalService.IntegrationTests.csproj",
+      "sha256": "6ca92d01d157d83ab86298daac06356e033d0cc82f8eb27a86be1f7f0ad039c6"
+    },
+    {
+      "path": "tests/TechnicalService.IntegrationTests/WorkflowTests.cs",
+      "sha256": "9ea53f2a379b31124d4cf558494f5787068db3cf0e3b4010a257b2d041e40c78"
+    }
+  ]
+}

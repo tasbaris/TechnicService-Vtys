@@ -26,7 +26,7 @@ public sealed class IsolatedDatabase : IAsyncDisposable
     private NpgsqlConnection? administrator;
     private readonly List<string> logins = [];
     public ApplicationDbContext Open(bool runtime = true) => new(new DbContextOptionsBuilder<ApplicationDbContext>().UseNpgsql(runtime ? Runtime : Owner).Options);
-    public async Task InitializeAsync(string? targetMigration = null)
+    public async Task InitializeAsync(string? targetMigration = null, bool seedFixtures = true, bool migrate = true)
     {
         var root=new DirectoryInfo(Directory.GetCurrentDirectory());
         while(root is not null && !Directory.Exists(Path.Combine(root.FullName,"TechnicalService")))root=root.Parent;
@@ -39,10 +39,12 @@ public sealed class IsolatedDatabase : IAsyncDisposable
         var quote = new NpgsqlCommandBuilder();
         await Execute(administrator,$"CREATE DATABASE {quote.QuoteIdentifier(Name)} OWNER {quote.QuoteIdentifier(connection.Username!)}");
         connection.Database=Name; connection.Pooling=false; Owner=connection.ConnectionString; Runtime=Owner;
+        if (!migrate) return;
         await using(var db=Open(false))
         {
             if(targetMigration is null) await db.Database.MigrateAsync();
             else await db.GetService<Microsoft.EntityFrameworkCore.Migrations.IMigrator>().MigrateAsync(targetMigration);
+            if (!seedFixtures) return;
             foreach(var (role,id,email) in new[]{("Admin","verify-admin","admin@technicalservice.local"),("Advisor","verify-advisor","danisman@technicalservice.local"),("Technician","verify-tech","teknisyen@technicalservice.local"),("Technician","verify-other","other@technicalservice.local")})
             {
                 if(!await db.Roles.AnyAsync(r=>r.Id==role)) db.Roles.Add(new(){Id=role,Name=role,NormalizedName=role.ToUpperInvariant()});
