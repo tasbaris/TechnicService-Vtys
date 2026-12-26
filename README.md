@@ -13,7 +13,11 @@ Teknik servis işletmelerinde müşteri, cihaz ve onarım süreçlerini tek uygu
 
 Temel akış: **Müşteri → Cihaz → Servis kaydı → Teknisyen atama → Arıza tespiti → İşçilik/parça → Tamamlama → Teslim**.
 
-**Mevcut geliştirme durumu (Gün 2–5):** EF Core 10 + Npgsql 10 veri erişim katmanı, 3NF uyumlu 9 iş tablosu + 7 Identity tablosu, ilk migration (`20261129201325_InitialCreate`), idempotent SQL şema çıktısı (`scripts/migrations/001-initial-schema.sql`), idempotent örnek veri yükleyici (`--seed`) ve PostgreSQL kısıt doğrulama scripti (`scripts/verify-day2-constraints.sql`) tamamlanmıştır. Gün 3 kapsamında ASP.NET Core Identity giriş/çıkış ve erişim reddi akışı (`/Account/Login`, `/Account/Logout`, `/Account/AccessDenied`), yönetici kullanıcı yönetimi (`/Users`), anlık pasif kullanıcı ve `SecurityStamp` çerez doğrulaması (`OnValidatePrincipal`) ile 10 senaryolu canlı doğrulama scripti (`scripts/verify-day3-auth.sh`) eklenip doğrulanmıştır. Gün 4 **Backend** kapsamında Müşteri Yönetimi katmanı (`CustomersController`, `ICustomerService`/`CustomerService`, `ViewModels/Customers`) ve 11 senaryolu görünümsüz doğrulama scripti (`scripts/verify-day4-customers.sh`), Gün 5 **Backend** kapsamında ise Cihaz Yönetimi katmanı (`DevicesController`, `IDeviceService`/`DeviceService`, `ViewModels/Devices`) ve 11 senaryolu görünümsüz doğrulama scripti (`scripts/verify-day5-devices.sh`) tamamlanıp doğrulanmıştır; müşteri ve cihaz Razor görünümleri (`Views/Customers`, `Views/Devices`) Frontend kapsamında ayrıca geliştirilecektir. Servis, stok ve rapor modülleri sonraki günlerde eklenecektir.
+Giriş ve rol denetimi, müşteri-cihaz yönetimi, servis açılışından teslime kadar olan iş akışı, stok hareketleri ve rapor ekranları uygulamaya bağlıdır. Veritabanı şeması, örnek veri yükleme ve test komutları bu belgenin kurulum ve doğrulama bölümlerinde yer alır.
+
+## Kullanıcı kılavuzu
+
+Giriş, müşteri ve cihaz kaydı, servis, stok ve rapor işlemleri ekran görüntüleriyle açıklanır. [Kullanıcı kılavuzunu aç](docs/kullanici-kilavuzu.md)
 
 ## Teknolojiler
 
