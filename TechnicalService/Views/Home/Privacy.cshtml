@@ -1,6 +1,12 @@
-﻿@{
-    ViewData["Title"] = "Privacy Policy";
+@{
+    ViewData["Title"] = "Veri erişimi";
 }
-<h1>@ViewData["Title"]</h1>
 
-<p>Use this page to detail your site's privacy policy.</p>
+<section class="access-notice" aria-labelledby="data-access-title">
+    <div>
+        <h1 id="data-access-title" class="page-title">Veri erişimi</h1>
+        <p>Müşteri, cihaz ve servis kayıtlarına erişim, oturumunuzdaki role göre belirlenir. Maskeli müşteri raporunda telefon ve e-posta bilgileri kısmen gizlenir.</p>
+        <p>Hesabınızın yetkileri veya bir kaydın kullanımıyla ilgili sorular için sistem yöneticinizle iletişime geçin.</p>
+        <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary action-button">Ana sayfaya dön</a>
+    </div>
+</section>

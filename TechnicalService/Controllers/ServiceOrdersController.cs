@@ -57,21 +57,21 @@ public sealed class ServiceOrdersController(ServiceOrderService service) : Contr
 
     [HttpPost, ValidateAntiForgeryToken, Authorize(Roles = "Admin,Advisor")]
     public Task<IActionResult> Assign(int id, [Bind(Prefix = "Assignment")] AssignTechnicianInput input, CancellationToken ct) =>
-        HandleAsync(id, input, "Assignment", () => service.AssignAsync(id, input, User, ct), ct);
+        HandleAsync(id, input, "Assignment", "Teknisyen ataması kaydedildi.", () => service.AssignAsync(id, input, User, ct), ct);
 
     [HttpPost, ValidateAntiForgeryToken]
     public Task<IActionResult> Diagnose(int id, [Bind(Prefix = "DiagnosisForm")] DiagnosisInput input, CancellationToken ct) =>
-        HandleAsync(id, input, "DiagnosisForm", () => service.DiagnoseAsync(id, input, User, ct), ct);
+        HandleAsync(id, input, "DiagnosisForm", "Arıza tespiti kaydedildi.", () => service.DiagnoseAsync(id, input, User, ct), ct);
 
     [HttpPost, ValidateAntiForgeryToken]
     public Task<IActionResult> AddOperation(int id, [Bind(Prefix = "Operation")] AddOperationInput input, CancellationToken ct) =>
-        HandleAsync(id, input, "Operation", () => service.AddOperationAsync(id, input, User, ct), ct);
+        HandleAsync(id, input, "Operation", "İşçilik kaydedildi.", () => service.AddOperationAsync(id, input, User, ct), ct);
 
     [HttpPost, ValidateAntiForgeryToken]
     public Task<IActionResult> ChangeStatus(int id, [Bind(Prefix = "Transition")] ChangeStatusInput input, CancellationToken ct) =>
-        HandleAsync(id, input, "Transition", () => service.ChangeStatusAsync(id, input, User, ct), ct);
+        HandleAsync(id, input, "Transition", "Servis durumu güncellendi.", () => service.ChangeStatusAsync(id, input, User, ct), ct);
 
-    private async Task<IActionResult> HandleAsync(int id, object input, string prefix,
+    private async Task<IActionResult> HandleAsync(int id, object input, string prefix, string successMessage,
         Func<Task<TechnicalService.Services.Common.ServiceResult>> action, CancellationToken ct)
     {
         // Check record access even for invalid input, before returning any detail metadata.
@@ -83,7 +83,7 @@ public sealed class ServiceOrdersController(ServiceOrderService service) : Contr
             if (result.IsNotFound) return NotFound();
             if (result.Succeeded)
             {
-                TempData["SuccessMessage"] = "Servis güncellendi.";
+                TempData["SuccessMessage"] = successMessage;
                 return RedirectToAction(nameof(Details), new { id });
             }
             // Refresh the detail after a failed mutation to reflect concurrent status or stock changes.
@@ -100,15 +100,15 @@ public sealed class ServiceOrdersController(ServiceOrderService service) : Contr
     }
     [HttpPost, ValidateAntiForgeryToken, Authorize(Roles = "Admin,Advisor")]
     public Task<IActionResult> AssignTechnician(int id, AssignTechnicianInput input, CancellationToken ct) =>
-        HandleAsync(id, input, "", () => service.AssignAsync(id, input, User, ct), ct);
+        HandleAsync(id, input, "", "Teknisyen ataması kaydedildi.", () => service.AssignAsync(id, input, User, ct), ct);
 
     [HttpPost, ValidateAntiForgeryToken]
     public Task<IActionResult> UsePart(int id, [Bind(Prefix = "Part")] UsePartInput input, CancellationToken ct) =>
-        HandleAsync(id, input, "Part", () => service.UsePartAsync(id, input, User, ct), ct);
+        HandleAsync(id, input, "Part", "Parça kullanımı kaydedildi.", () => service.UsePartAsync(id, input, User, ct), ct);
     [HttpPost, ValidateAntiForgeryToken]
     public Task<IActionResult> Complete(int id, CancellationToken ct) =>
-        HandleAsync(id, new object(), "", () => service.CompleteAsync(id, User, ct), ct);
+        HandleAsync(id, new object(), "", "Servis tamamlandı.", () => service.CompleteAsync(id, User, ct), ct);
     [HttpPost, ValidateAntiForgeryToken, Authorize(Roles = "Admin,Advisor")]
     public Task<IActionResult> Deliver(int id, CancellationToken ct) =>
-        HandleAsync(id, new object(), "", () => service.DeliverAsync(id, User, ct), ct);
+        HandleAsync(id, new object(), "", "Cihaz teslim edildi.", () => service.DeliverAsync(id, User, ct), ct);
 }
