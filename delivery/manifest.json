@@ -1,15 +1,15 @@
 {
   "format": 1,
-  "base_commit": "b21bb8619ee31b191abd41f32dc739acb84b0c67",
+  "base_commit": "cf15583b9566121c9979bebcbbd6d4e8f24e52bc",
   "contents": "Source working tree plus clean demo SQL; manifest hashes identify the exact submitted files.",
   "files": [
     {
       "path": ".gitattributes",
-      "sha256": "16e0d6d4d6faeba56275496c0e5d06637d6e36312d1aed43a7b75b99ac23756b"
+      "sha256": "dcc54686149b59a27569a6b829c5caae7992926025adbfb448d5439f272b02d3"
     },
     {
       "path": ".gitignore",
-      "sha256": "8305992dd9f767460b4680651eb4316a65730d077e2f9038c948a35cab76a268"
+      "sha256": "a5abd3e5efc60a59d7ff470d5c5544dc550d6f5dc413e18bb876ba34b6d9494e"
     },
     {
       "path": "README.md",
@@ -37,7 +37,7 @@
     },
     {
       "path": "TechnicalService/Controllers/HomeController.cs",
-      "sha256": "c15788ab6563565017a7afa022c6d6d38d7122cd7102af33cd0b140cf6278699"
+      "sha256": "25f6408a73914b115e43dfb4c88a04f76eebf285517490481e6afa5fd189f5df"
     },
     {
       "path": "TechnicalService/Controllers/ReportsController.cs",
@@ -201,7 +201,7 @@
     },
     {
       "path": "TechnicalService/Models/ErrorViewModel.cs",
-      "sha256": "eafd76f795e98e38981c1c67feb73ca4b2de625071e2d9871a82ff7316b7ba40"
+      "sha256": "f999782652000ab50ad0e9566fd686c86b63ce1e98c076b7b50121e9dbf98f47"
     },
     {
       "path": "TechnicalService/Models/Identity/ApplicationUser.cs",
@@ -265,7 +265,7 @@
     },
     {
       "path": "TechnicalService/TechnicalService.csproj",
-      "sha256": "a6806e48bb8ac8a9d337907f59c15514883f73669155dc3ab7769cd921c9d998"
+      "sha256": "0e6be3277104fb7fe03e9e378a8df95093579a429aac023d691fc1e210fb27f9"
     },
     {
       "path": "TechnicalService/ViewModels/Account/LoginViewModel.cs",
@@ -337,11 +337,11 @@
     },
     {
       "path": "TechnicalService/ViewModels/Shared/EmptyListViewModel.cs",
-      "sha256": "ce2b6b82c6814bd0f737c547d63d0b5c13d8a2aba6aa4d6e9c92437f259896f5"
+      "sha256": "ff9af56781f732b7d76eedb18d3bce48328689830c318fbaceccc83517030f09"
     },
     {
       "path": "TechnicalService/ViewModels/SpareParts/SparePartViewModels.cs",
-      "sha256": "4f99de4808093b2243e7a0f1488e704877ca55ce12941510f518be6639facc48"
+      "sha256": "e2d54805bd82e36c758f81eef1890e4bc67fb972e407343e3563381b245f489a"
     },
     {
       "path": "TechnicalService/ViewModels/Users/AssignRoleViewModel.cs",
@@ -465,7 +465,7 @@
     },
     {
       "path": "TechnicalService/Views/Shared/_EmptyList.cshtml",
-      "sha256": "e548cc563e5339a0a25ab64ad5d6933531893394038e33715856474cd52050d8"
+      "sha256": "8162df583ba892bb572f364ea039ff29a6c937b8582a4f4f1b49317273bbb59d"
     },
     {
       "path": "TechnicalService/Views/Shared/_Layout.cshtml",
@@ -473,7 +473,7 @@
     },
     {
       "path": "TechnicalService/Views/Shared/_Notifications.cshtml",
-      "sha256": "44e86cafb88182e5be1f86afde522fa822a644c5b48ea8f22052333333ec532b"
+      "sha256": "808611f04581ffb5b1ae809d6dbddaf764d5b19dfed7ec28009b6ee9ae162b13"
     },
     {
       "path": "TechnicalService/Views/Shared/_RecordActivation.cshtml",
@@ -493,7 +493,7 @@
     },
     {
       "path": "TechnicalService/Views/Shared/_ValidationScriptsPartial.cshtml",
-      "sha256": "574f31f5a9a43cd72f4e0bc199fffdb27204b0d0b537ac9cd5fad49d8203dfd5"
+      "sha256": "48fed6ed616ba43ee237ff7c36ff2cd11b68db5cd00fa08c177e27aef2fe599e"
     },
     {
       "path": "TechnicalService/Views/SpareParts/Details.cshtml",
@@ -517,11 +517,11 @@
     },
     {
       "path": "TechnicalService/Views/_ViewImports.cshtml",
-      "sha256": "31e6198d94ad7a7dba44c19f574641850e5043d626f52d898823593a0434ece6"
+      "sha256": "8a123847ae5b5969a8ce7082d363fe943e3360775adb0b1c53699f1265783be9"
     },
     {
       "path": "TechnicalService/Views/_ViewStart.cshtml",
-      "sha256": "47e02b4da20d198892b7b1b00b12944068797c438ef2e82d20ff70b4d56bad39"
+      "sha256": "f6dceb9e6258ad80525250b5faf8454ab7688b0f5d58a253529149f42d4ec50c"
     },
     {
       "path": "TechnicalService/appsettings.Development.json",
@@ -529,11 +529,11 @@
     },
     {
       "path": "TechnicalService/appsettings.json",
-      "sha256": "200332b434757a0054a3d356c91cde01f2c48712be8aa2bcb0f3e973619f06e3"
+      "sha256": "2d8bb40059df22089b94c025be8baad5a869b72d4d755d199c872f03bfe6f225"
     },
     {
       "path": "TechnicalService/wwwroot/css/site.css",
-      "sha256": "1c167a1ff45b3a9ead58c5dd39df6a69f8e742399751ac456d78f697501e6328"
+      "sha256": "677c8bd71cc6e4a05a1c884b982c0973f75ccd7e879d74d720006f64f8857c1f"
     },
     {
       "path": "TechnicalService/wwwroot/favicon.ico",
@@ -545,7 +545,7 @@
     },
     {
       "path": "TechnicalService/wwwroot/lib/bootstrap/dist/css/bootstrap-grid.css",
-      "sha256": "632e7f841a919a6536309d532b03f6697a133baf8e8f3acb98922c0b65b2e07f"
+      "sha256": "7f873c615d6aaebe914a255858c413ed1e56d8e913fa25e61391faf7fb91bc64"
     },
     {
       "path": "TechnicalService/wwwroot/lib/bootstrap/dist/css/bootstrap-grid.css.map",
@@ -553,7 +553,7 @@
     },
     {
       "path": "TechnicalService/wwwroot/lib/bootstrap/dist/css/bootstrap-grid.min.css",
-      "sha256": "e670c73068b27d91e5dd45de3ee84b0d047d9dc3df051d4725e64b5f224d576e"
+      "sha256": "84ddadb4c1bf2b7c10945acddd26d0d58178b48247084e2860ff9089b4f7bce6"
     },
     {
       "path": "TechnicalService/wwwroot/lib/bootstrap/dist/css/bootstrap-grid.min.css.map",
@@ -561,7 +561,7 @@
     },
     {
       "path": "TechnicalService/wwwroot/lib/bootstrap/dist/css/bootstrap-grid.rtl.css",
-      "sha256": "099c6817cce368b97256472f5420e573c09e411d70d5132bbe0631df472cf243"
+      "sha256": "335e5f1d329f30ae9c4daaece5cdbc3cd84dea10f4a9e51bdc73f339da0fc027"
     },
     {
       "path": "TechnicalService/wwwroot/lib/bootstrap/dist/css/bootstrap-grid.rtl.css.map",
@@ -569,7 +569,7 @@
     },
     {
       "path": "TechnicalService/wwwroot/lib/bootstrap/dist/css/bootstrap-grid.rtl.min.css",
-      "sha256": "bccc5372f902e0bcbb2e2013dc6f32132f44a53afb1607b849ccd6a74effa779"
+      "sha256": "fab186deeeb748c9072fcd066b8d8b01ac0f523ee2f2f691d8ab9e9ea96d6b61"
     },
     {
       "path": "TechnicalService/wwwroot/lib/bootstrap/dist/css/bootstrap-grid.rtl.min.css.map",
@@ -577,7 +577,7 @@
     },
     {
       "path": "TechnicalService/wwwroot/lib/bootstrap/dist/css/bootstrap-reboot.css",
-      "sha256": "968f5823cd8e174defa2376ef97391dfe0d1acb229321a7364d9876cce420cc0"
+      "sha256": "ae3bacc424732a3ced09c7e039576e01cddedd9ecabe29891a890949e0033661"
     },
     {
       "path": "TechnicalService/wwwroot/lib/bootstrap/dist/css/bootstrap-reboot.css.map",
@@ -585,7 +585,7 @@
     },
     {
       "path": "TechnicalService/wwwroot/lib/bootstrap/dist/css/bootstrap-reboot.min.css",
-      "sha256": "97cbede68a33bfde7c78c77d4c5b0f016825f4924af5829f6d54acf2672143ce"
+      "sha256": "cbbd9b4f94ca98599fbf0ddb344ccf44d65affce7de71b6c79921c0545743dd3"
     },
     {
       "path": "TechnicalService/wwwroot/lib/bootstrap/dist/css/bootstrap-reboot.min.css.map",
@@ -593,7 +593,7 @@
     },
     {
       "path": "TechnicalService/wwwroot/lib/bootstrap/dist/css/bootstrap-reboot.rtl.css",
-      "sha256": "57ca6c9c7a094bf30f9425d6c1cfc9ded1ada7d7378061519aab08420a67f868"
+      "sha256": "8112881d590182708f52cfe1999b17ca767d649a6fb04efb89db658c392b5862"
     },
     {
       "path": "TechnicalService/wwwroot/lib/bootstrap/dist/css/bootstrap-reboot.rtl.css.map",
@@ -601,7 +601,7 @@
     },
     {
       "path": "TechnicalService/wwwroot/lib/bootstrap/dist/css/bootstrap-reboot.rtl.min.css",
-      "sha256": "ffc8e1f217043052b24ba8285aa9cdbbbb7713364f0867506603bab02908f2d2"
+      "sha256": "5246a378f6cccc68fccbbdc89a47777565a72c9af4bf60ab0422ccad532578ff"
     },
     {
       "path": "TechnicalService/wwwroot/lib/bootstrap/dist/css/bootstrap-reboot.rtl.min.css.map",
@@ -609,7 +609,7 @@
     },
     {
       "path": "TechnicalService/wwwroot/lib/bootstrap/dist/css/bootstrap-utilities.css",
-      "sha256": "d81b9b80d50f950485ff4c0b15c45743f623ce4f6fb146c301e2b640cfa1fb2a"
+      "sha256": "b88cce4788082e836308636bc88b169e41063b7052c116bf30b8ebef7b43a1d1"
     },
     {
       "path": "TechnicalService/wwwroot/lib/bootstrap/dist/css/bootstrap-utilities.css.map",
@@ -617,7 +617,7 @@
     },
     {
       "path": "TechnicalService/wwwroot/lib/bootstrap/dist/css/bootstrap-utilities.min.css",
-      "sha256": "2b213dc5b28ef42b98c741d7a482a0b1622f5e401f213b62435ef68f6eb0991b"
+      "sha256": "6415db605f0e66b17518338b30bbd6ff344fb71d517de303623e43d966fff63a"
     },
     {
       "path": "TechnicalService/wwwroot/lib/bootstrap/dist/css/bootstrap-utilities.min.css.map",
@@ -625,7 +625,7 @@
     },
     {
       "path": "TechnicalService/wwwroot/lib/bootstrap/dist/css/bootstrap-utilities.rtl.css",
-      "sha256": "1fac2405b4b08ee6b6bde2684e1268e2ecb5eb58e9f833a2653968525719eaa4"
+      "sha256": "33015c920f186d8d96aef78d4275e47d42e4a6b62114eabeb75047f7603b1ac2"
     },
     {
       "path": "TechnicalService/wwwroot/lib/bootstrap/dist/css/bootstrap-utilities.rtl.css.map",
@@ -633,7 +633,7 @@
     },
     {
       "path": "TechnicalService/wwwroot/lib/bootstrap/dist/css/bootstrap-utilities.rtl.min.css",
-      "sha256": "18052e9ba163c10f07ad719aa054671d3a9040ba658d719abd3ee6057f04f6a5"
+      "sha256": "ecc6043141601c47350a3adf00afd3955df43cec60a315e4d9bfaf02cff5e375"
     },
     {
       "path": "TechnicalService/wwwroot/lib/bootstrap/dist/css/bootstrap-utilities.rtl.min.css.map",
@@ -641,7 +641,7 @@
     },
     {
       "path": "TechnicalService/wwwroot/lib/bootstrap/dist/css/bootstrap.css",
-      "sha256": "18a105d7cb38e01e5ed0ca255c092992a2e211b39594a7fa57262bfc6fc4ea9c"
+      "sha256": "0b39840abb5757c05293ffbc486f91c3b16bfb7842b766d2d9b1244b8603dcf4"
     },
     {
       "path": "TechnicalService/wwwroot/lib/bootstrap/dist/css/bootstrap.css.map",
@@ -649,7 +649,7 @@
     },
     {
       "path": "TechnicalService/wwwroot/lib/bootstrap/dist/css/bootstrap.min.css",
-      "sha256": "3c8f27e6009ccfd710a905e6dcf12d0ee3c6f2ac7da05b0572d3e0d12e736fc8"
+      "sha256": "b0a21045f42b8884ae43d97fe386f5cc77d09e21972611a89d5b41d8b952b88b"
     },
     {
       "path": "TechnicalService/wwwroot/lib/bootstrap/dist/css/bootstrap.min.css.map",
@@ -657,7 +657,7 @@
     },
     {
       "path": "TechnicalService/wwwroot/lib/bootstrap/dist/css/bootstrap.rtl.css",
-      "sha256": "8f91385c88f5a7590d9c38b4c75b5e5fd457a21d7f14d94fbc230bf589918764"
+      "sha256": "feb71e354308d1194526e811ce3b9af35e5b817c1ac042411813e1e15c77af7f"
     },
     {
       "path": "TechnicalService/wwwroot/lib/bootstrap/dist/css/bootstrap.rtl.css.map",
@@ -665,7 +665,7 @@
     },
     {
       "path": "TechnicalService/wwwroot/lib/bootstrap/dist/css/bootstrap.rtl.min.css",
-      "sha256": "879944ecd9bc4a4788a411c763137df6ca4fdd5b8614a97935982ca1c8a5ef39"
+      "sha256": "ac8d70d860f164f0abefb6e9648190f2652f315b44afe801b5a865e5120f2690"
     },
     {
       "path": "TechnicalService/wwwroot/lib/bootstrap/dist/css/bootstrap.rtl.min.css.map",
@@ -673,7 +673,7 @@
     },
     {
       "path": "TechnicalService/wwwroot/lib/bootstrap/dist/js/bootstrap.bundle.js",
-      "sha256": "9a4a11a15db88d5fab08f59c1c34796b03f1f15bb3cc928dd226e1c59f7f59a3"
+      "sha256": "6cda23c8153d3370affcae18a9d2a4ab8c5e68091c864912ec75cfef9e78cfd6"
     },
     {
       "path": "TechnicalService/wwwroot/lib/bootstrap/dist/js/bootstrap.bundle.js.map",
@@ -681,7 +681,7 @@
     },
     {
       "path": "TechnicalService/wwwroot/lib/bootstrap/dist/js/bootstrap.bundle.min.js",
-      "sha256": "0833b2e9c3a26c258476c46266e6877fc75218625162e0460be9a3a098a61c6c"
+      "sha256": "eb37e4d8bf11df00a045b673a64122ed4602d9b73a7d81888057cd7aac8e5a74"
     },
     {
       "path": "TechnicalService/wwwroot/lib/bootstrap/dist/js/bootstrap.bundle.min.js.map",
@@ -689,7 +689,7 @@
     },
     {
       "path": "TechnicalService/wwwroot/lib/bootstrap/dist/js/bootstrap.esm.js",
-      "sha256": "7b189764d243c2e7177ee8dedc26d73dbb92ebe12bcb7cfdb0ffa9826be1f270"
+      "sha256": "89d2730969dd588865e1966f5dbb8b4537b9c2ab917f29176c4883a4eed9b059"
     },
     {
       "path": "TechnicalService/wwwroot/lib/bootstrap/dist/js/bootstrap.esm.js.map",
@@ -697,7 +697,7 @@
     },
     {
       "path": "TechnicalService/wwwroot/lib/bootstrap/dist/js/bootstrap.esm.min.js",
-      "sha256": "4197454f564d765cb8ae681406d5e65c54bd054d454dafac3deea1efde2c1514"
+      "sha256": "4448d27a279529dd349c02b077a76fecc321b952af29cb4f98b23888346cfdc7"
     },
     {
       "path": "TechnicalService/wwwroot/lib/bootstrap/dist/js/bootstrap.esm.min.js.map",
@@ -705,7 +705,7 @@
     },
     {
       "path": "TechnicalService/wwwroot/lib/bootstrap/dist/js/bootstrap.js",
-      "sha256": "f945bcd36c2055f9e36926ddc321cb954ec056995bd164e83a5bcdd429f321a7"
+      "sha256": "bea2bc2b0115b9689dc740dd9b99b92f206b88f0cf97d4dc8eb2994219054950"
     },
     {
       "path": "TechnicalService/wwwroot/lib/bootstrap/dist/js/bootstrap.js.map",
@@ -713,7 +713,7 @@
     },
     {
       "path": "TechnicalService/wwwroot/lib/bootstrap/dist/js/bootstrap.min.js",
-      "sha256": "de040986d9a3ed89d5d5f9ad6d5727015e9e238c2cd13af8f1b55909386d0864"
+      "sha256": "6824c8ab0f68a745d01989cd7b5eb8f55edf9e2840083e3c38fdccf013f6c553"
     },
     {
       "path": "TechnicalService/wwwroot/lib/bootstrap/dist/js/bootstrap.min.js.map",
@@ -725,15 +725,15 @@
     },
     {
       "path": "TechnicalService/wwwroot/lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.js",
-      "sha256": "7582808e4866e50095ce6db40c43e1d478dd53b441b07e02d2cf46488ab80040"
+      "sha256": "93bc57e4ef36b1692d7c1b9e91caf431e9ba224ecc96d68378cf2bca69a43080"
     },
     {
       "path": "TechnicalService/wwwroot/lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.js",
-      "sha256": "6096bb5bc12241d429924f778861238e72d25164694496d27f37d4461d64c73e"
+      "sha256": "44558558820fb230780ee711e23ab0c535b0d77666b48facead551d8b2666579"
     },
     {
       "path": "TechnicalService/wwwroot/lib/jquery-validation/LICENSE.md",
-      "sha256": "81e1c4930fd618f75a1d0311ab91ee358f6c9e588dcd4ff2d8e5bcc9c9e1197c"
+      "sha256": "f398878cab338b869638bdac1aeae76bf3ac11b2b89da6e0b68bc1a645733440"
     },
     {
       "path": "TechnicalService/wwwroot/lib/jquery-validation/dist/additional-methods.js",
@@ -745,11 +745,11 @@
     },
     {
       "path": "TechnicalService/wwwroot/lib/jquery-validation/dist/jquery.validate.js",
-      "sha256": "9112fcdb7ef6babe58ad54e3156a7d9ae6a8f72794f00a0b889c526f97a49878"
+      "sha256": "d06c68529de8b552e7780e4000ae9deae52ceb818561830e27c56b1cfb38c4a0"
     },
     {
       "path": "TechnicalService/wwwroot/lib/jquery-validation/dist/jquery.validate.min.js",
-      "sha256": "ba66d3685c4fdf516fe8ed62b692d2ff7fafe5f3805832ce533966bce19a295e"
+      "sha256": "e0d0b016543fc188974bf4e2b9e68a1c564d0fa0226d7d04e4d101c7d8b76abd"
     },
     {
       "path": "TechnicalService/wwwroot/lib/jquery/LICENSE.txt",
@@ -757,11 +757,11 @@
     },
     {
       "path": "TechnicalService/wwwroot/lib/jquery/dist/jquery.js",
-      "sha256": "78a85aca2f0b110c29e0d2b137e09f0a1fb7a8e554b499f740d6744dc8962cfe"
+      "sha256": "eb8e34a840daaa32aaac855f938c76d67783055b1b79fe97511e5d502281bff1"
     },
     {
       "path": "TechnicalService/wwwroot/lib/jquery/dist/jquery.min.js",
-      "sha256": "fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a"
+      "sha256": "7aa6b0e08f48a0f95d8df7ea89e4cbfe1ef3d1e8c0f7373f7f25edfb4e4a325e"
     },
     {
       "path": "TechnicalService/wwwroot/lib/jquery/dist/jquery.min.map",
@@ -769,11 +769,11 @@
     },
     {
       "path": "TechnicalService/wwwroot/lib/jquery/dist/jquery.slim.js",
-      "sha256": "520bef37cbc19203b496e3d2525dacf13225392611a061405f88e50889bd01d7"
+      "sha256": "01782e81fee460d0e5e40491ffc658d7721de47703b534e6b1c3a6e33c189f81"
     },
     {
       "path": "TechnicalService/wwwroot/lib/jquery/dist/jquery.slim.min.js",
-      "sha256": "9261efb3407e3a9096e4654750d8eff6b3a663422f48845c7fbcc65034c340cf"
+      "sha256": "6b8c4f44cec8d08bbde5e9ab8c61513d6b4d7e7df57fb3d18ea553e4c21032e7"
     },
     {
       "path": "TechnicalService/wwwroot/lib/jquery/dist/jquery.slim.min.map",
@@ -790,10 +790,6 @@
     {
       "path": "delivery/schema.sql",
       "sha256": "aa2ef6d1b341e5cd31d1391b2a9a58be525fb04e05f4cae622dd3fe40fc61b21"
-    },
-    {
-      "path": "docs/day-1-contract.md",
-      "sha256": "09cf32c08194dc6da32871a55ef4f834d2e8c1b350c25b5d23696e5d5c2e01e7"
     },
     {
       "path": "docs/day-11-13-backend.md",
@@ -833,15 +829,15 @@
     },
     {
       "path": "docs/day16-18-test-results.md",
-      "sha256": "3664ef2f768c7b25ecdbca86de4851f325d6a65f05c0c252581ab0bf4caba10d"
+      "sha256": "d45620ae49b2560f63719bd1b9a07fbcc374dbb0bca3d120da003b9d56892b94"
     },
     {
       "path": "docs/day20-clean-install-results.md",
-      "sha256": "da11141d245d415674ece0331fb203c57952dead1d883574b93e58648f090847"
+      "sha256": "2dd8a2c5985c25a8d1102035fd45f3413963b07644819eeb7077cc2461b9e189"
     },
     {
       "path": "docs/demo-script.md",
-      "sha256": "aa914e7f67b1f64e077aa031ecec9a9ae6a4ac87a9b2f908973f095eb8f50d3b"
+      "sha256": "005ca0ac98567b8eba6db22b22116f4af20a3e346e1830ccf7283dd081ac07f9"
     },
     {
       "path": "docs/er-diagram-and-normalization.md",
@@ -908,16 +904,12 @@
       "sha256": "81f3b612167badb773b4da01865ca6c8fdebb67e4d1f66ca446b3c077e595008"
     },
     {
-      "path": "docs/requirements.md",
-      "sha256": "6972d63b140c16c598508d7efdc723f14fff7afccf14438b3cb5489fa3422ad1"
-    },
-    {
       "path": "global.json",
       "sha256": "ce61f5ae207d33d00594c77c5999c7f0dc66434e85a85f38090335d588438974"
     },
     {
       "path": "scripts/build-delivery.py",
-      "sha256": "0040909251075e48d24fcac86ee1b11a7d32b81151d622fc407b84fc35818518"
+      "sha256": "98790d686b3407feb51769ee192fba4245cf55853603b9595ff4df6806448f9c"
     },
     {
       "path": "scripts/day11-13/Program.cs",
@@ -925,7 +917,7 @@
     },
     {
       "path": "scripts/day11-13/Verifier.csproj",
-      "sha256": "ed9feb683a002bf0d8676b2029a5dccd7951929111aa9d43a8c53cc49a87bffc"
+      "sha256": "5736361d2dde72cd2da1242be9147226db82af73b8d44ed2a9ca3701d998011a"
     },
     {
       "path": "scripts/day14-15/Program.cs",
@@ -933,7 +925,7 @@
     },
     {
       "path": "scripts/day14-15/Verifier.csproj",
-      "sha256": "ed9feb683a002bf0d8676b2029a5dccd7951929111aa9d43a8c53cc49a87bffc"
+      "sha256": "5736361d2dde72cd2da1242be9147226db82af73b8d44ed2a9ca3701d998011a"
     },
     {
       "path": "scripts/day6-7/Program.cs",
@@ -941,7 +933,7 @@
     },
     {
       "path": "scripts/day6-7/Verifier.csproj",
-      "sha256": "ed9feb683a002bf0d8676b2029a5dccd7951929111aa9d43a8c53cc49a87bffc"
+      "sha256": "5736361d2dde72cd2da1242be9147226db82af73b8d44ed2a9ca3701d998011a"
     },
     {
       "path": "scripts/day8-10/Program.cs",
@@ -949,7 +941,7 @@
     },
     {
       "path": "scripts/day8-10/Verifier.csproj",
-      "sha256": "ed9feb683a002bf0d8676b2029a5dccd7951929111aa9d43a8c53cc49a87bffc"
+      "sha256": "5736361d2dde72cd2da1242be9147226db82af73b8d44ed2a9ca3701d998011a"
     },
     {
       "path": "scripts/migrations/001-initial-schema.sql",
@@ -969,7 +961,7 @@
     },
     {
       "path": "scripts/performance/Performance.csproj",
-      "sha256": "2f9f6668f13ebfd061d8dfb8baade57ea951e47632907e392dd18cf46550a624"
+      "sha256": "b03812c7ffb1c573ebb710d11a1244810fd897fffc7f96b753e87da36a8a69f5"
     },
     {
       "path": "scripts/performance/Program.cs",
@@ -981,7 +973,7 @@
     },
     {
       "path": "scripts/release-check/ReleaseCheck.csproj",
-      "sha256": "2f9f6668f13ebfd061d8dfb8baade57ea951e47632907e392dd18cf46550a624"
+      "sha256": "b03812c7ffb1c573ebb710d11a1244810fd897fffc7f96b753e87da36a8a69f5"
     },
     {
       "path": "scripts/setup-db-permissions.sql",
@@ -1001,15 +993,15 @@
     },
     {
       "path": "scripts/verify-day3-auth.sh",
-      "sha256": "6f5ca3fe730d12db1e2238faf3d52b7ab738d0a55f5d42cd7838802c4e9df858"
+      "sha256": "8d32a00db2801c408db5241666c19d4a255e84cf63c124a149c1ff871c51d8ae"
     },
     {
       "path": "scripts/verify-day4-customers.sh",
-      "sha256": "43de20ce34c894a44df0f9bfa4b522fd7888d01ac3cbd2230b536c58f50f6700"
+      "sha256": "993ffeffe77577e6e4b2bffe1f71437e23ded69081358884cde596c76e231178"
     },
     {
       "path": "scripts/verify-day5-devices.sh",
-      "sha256": "5e782f80701672aed4bd795d10e54908e2efc134bb6e8b27a54c58430e590c2a"
+      "sha256": "ef054f772658f3b179bb5203549d6cb9f2c2aaf526fe48a9a60625da2fbd7d5f"
     },
     {
       "path": "tests/TechnicalService.IntegrationTests/HttpWorkflowTests.cs",
@@ -1017,7 +1009,7 @@
     },
     {
       "path": "tests/TechnicalService.IntegrationTests/TechnicalService.IntegrationTests.csproj",
-      "sha256": "6ca92d01d157d83ab86298daac06356e033d0cc82f8eb27a86be1f7f0ad039c6"
+      "sha256": "2b6cd9c639d02740f0263f60b2f01df06bdbf2421aa71dedf3c398b38653c0c7"
     },
     {
       "path": "tests/TechnicalService.IntegrationTests/WorkflowTests.cs",

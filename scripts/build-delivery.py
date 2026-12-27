@@ -30,7 +30,7 @@ for path in (root / "TechnicalService").glob("appsettings*.json"):
     config = json.loads(path.read_text(encoding="utf-8-sig"))
     if any(config.get("ConnectionStrings", {}).values()):
         raise RuntimeError("Move local connection strings to user-secrets before packaging: " + path.name)
-revision = subprocess.check_output(["/usr/bin/git", "rev-parse", "HEAD"], cwd=root, text=True).strip()
+revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip()
 manifest = {"format": 1, "base_commit": revision, "contents": "Source working tree plus clean demo SQL; manifest hashes identify the exact submitted files.",
             "files": [{"path": path.as_posix(), "sha256": hashlib.sha256((root / path).read_bytes()).hexdigest()} for path in files]}
 manifest_path = root / "delivery/manifest.json"

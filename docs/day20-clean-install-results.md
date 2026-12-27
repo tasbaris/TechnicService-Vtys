@@ -45,3 +45,11 @@ Customers=3, Devices=3, ServiceOrders=3, OperationTypes=4, ServiceOperations=2, 
 - PASS: Ana akış sonrası stok mutabakatı korunur
 
 Üç demo oturumu, sınırlı runtime/report login'leri ve gerçek Kestrel kullanıldı. Geçici DB/login'ler dispose ile silinir. Bu kontrol insanlarla yapılacak 8–10 dakikalık sunum provasının yerine geçmez.
+
+## Windows uygulama provası
+
+Mevcut geliştirme veritabanında ayrı ve başlangıçta boş bir test şeması kullanıldı. EF Core dört migration’ı uyguladı. Uygulamanın Development modundaki seed komutu iki kez çalıştı. Üç rol, üç hesap ve dokuz iş tablosundaki satır sayıları ikinci çalıştırmada korundu.
+
+Gerçek Kestrel sunucusunda giriş ve statik CSS doğrulandı. Danışman müşteri ve cihaz oluşturup servis açtı ve teknisyen atadı. Teknisyen inceleme, arıza tespiti, işçilik ve parça kullanımını kaydedip servisi tamamladı. Yönetici stok girişini ve stok hareketini kontrol etti. Danışman teslimi kaydetti ve altı rapor açıldı. Hatalı ücret, yetersiz stok ve teknisyenin yetkisiz rotaları da kontrol edildi.
+
+Kurulum, iki seed çalıştırması ve otomatik HTTP senaryosu birlikte **55,4 saniye** sürdü. Kestrel durduruldu ve geçici şema temizlendi. Bu Windows provası şema sahibi bağlantısıyla çalıştı. Sınırlı runtime ve rapor bağlantılarıyla yapılan ayrı doğrulamalar üstteki 33 kontrol listesinde yer alır.

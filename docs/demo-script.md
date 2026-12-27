@@ -29,4 +29,6 @@ Demo verisinde SRV-000001 teslim edilmiş, SRV-000002 tamirde, SRV-000003 atanma
 - Küçük ekran, uzun metin ve onay pencereleri sunum cihazında okunuyor mu?
 - Akış 8–10 dakika içinde iki kişiyle kesintisiz tamamlanıyor mu?
 
-Otomatik temiz kurulum/HTTP kontrolü yapıldı; iki kişinin sunum süresi, konuşma geçişleri ve sunum cihazındaki görsel kontrol henüz insan provası gerektirir. Sorunda önce kullanıcı/DB/portu doğrulayın; sunum verisini silmek yerine yeni servis açın. Canlı örnek akış sorun çıkarırsa önceden teslim edilmiş SRV-000001 ve kullanıcı kılavuzu ekranlarını teknik kanıtla birlikte gösterebilirsiniz.
+Windows üzerinde temiz kurulum ve Kestrel akışı tekrar doğrulandı. [Prova sonuçları](day20-clean-install-results.md)
+
+İki kişilik konuşma geçişlerini, toplam sunum süresini ve sunum cihazındaki görünümü insanlı provada ölçün. Sorunda önce kullanıcı/DB/portu doğrulayın; sunum verisini silmek yerine yeni servis açın. Canlı örnek akış sorun çıkarırsa önceden teslim edilmiş SRV-000001 ve kullanıcı kılavuzu ekranlarını teknik kanıtla birlikte gösterebilirsiniz.
